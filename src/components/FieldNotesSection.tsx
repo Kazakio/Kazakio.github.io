@@ -44,18 +44,18 @@ export function FieldNotesSection({ lang }: FieldNotesSectionProps) {
     <section
       id="runbooks"
       aria-labelledby="runbooks-heading"
-      className="scroll-mt-20 border-b py-16 sm:py-24"
+      className="scroll-mt-24 border-b py-16 sm:py-22 lg:scroll-mt-8"
       style={{ borderColor: 'var(--border-subtle)' }}
     >
-      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto max-w-[1160px] px-4 sm:px-8 lg:px-12">
         {/* Header */}
-        <div className="mb-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-3">
-            <p className="font-mono text-xs tracking-wider uppercase" style={{ color: 'var(--accent)' }}>
-              {lang === 'en' ? '05 / Field Notes' : '05 / Fiches Terrain'}
+        <div className="mb-12 grid grid-cols-1 gap-6 xl:grid-cols-12 xl:items-end">
+          <div className="xl:col-span-3">
+            <p className="font-mono text-xs font-semibold tracking-wider uppercase" style={{ color: 'var(--accent)' }}>
+              {lang === 'en' ? 'P06 / Field Notes' : 'P06 / Fiches Terrain'}
             </p>
           </div>
-          <div className="lg:col-span-9">
+          <div className="xl:col-span-9">
             <h2
               id="runbooks-heading"
               className="text-3xl font-extrabold tracking-tight uppercase sm:text-5xl"

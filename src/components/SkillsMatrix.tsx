@@ -24,18 +24,18 @@ export function SkillsMatrix({ lang }: SkillsMatrixProps) {
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="scroll-mt-20 border-b py-16 sm:py-24"
+      className="scroll-mt-24 border-b py-16 sm:py-22 lg:scroll-mt-8"
       style={{ borderColor: 'var(--border-subtle)' }}
     >
-      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto max-w-[1160px] px-4 sm:px-8 lg:px-12">
         {/* Header */}
-        <div className="mb-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-3">
-            <p className="font-mono text-xs tracking-wider uppercase" style={{ color: 'var(--accent)' }}>
-              {lang === 'en' ? '04 / Specifications' : '04 / Compétences'}
+        <div className="mb-12 grid grid-cols-1 gap-6 xl:grid-cols-12 xl:items-end">
+          <div className="xl:col-span-3">
+            <p className="font-mono text-xs font-semibold tracking-wider uppercase" style={{ color: 'var(--accent)' }}>
+              {lang === 'en' ? 'P05 / Specifications' : 'P05 / Compétences'}
             </p>
           </div>
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between lg:col-span-9">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between xl:col-span-9">
             <div>
               <h2
                 id="skills-heading"

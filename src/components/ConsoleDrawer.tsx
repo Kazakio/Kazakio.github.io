@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useRef, useState } from 'react'
 import { Terminal, X } from 'lucide-react'
 import { CERTIFICATIONS, Lang, PROFILE, PROJECTS } from '../data/portfolioData'
+import { calculateCidr } from '../utils/cidr'
 
 interface ConsoleDrawerProps {
   open: boolean
@@ -17,7 +18,7 @@ interface LogLine {
   text: string
 }
 
-const QUICK_COMMANDS = ['help', 'whoami', 'show vlan', 'show projects', 'show certs', 'cat philosophy', 'open cv']
+const QUICK_COMMANDS = ['help', 'whoami', 'show vlan', 'subnet 10.10.20.12/26', 'show projects', 'show certs', 'open cv']
 
 export function ConsoleDrawer({
   open,
@@ -89,6 +90,7 @@ export function ConsoleDrawer({
         { kind: 'accent', text: 'Available commands:' },
         { kind: 'out', text: '  whoami            Profile summary & active internship' },
         { kind: 'out', text: '  show vlan         Catalyst 3750 / FortiGate VLAN table' },
+        { kind: 'out', text: '  subnet <cidr>     IPv4 CIDR & Cisco wildcard calculator' },
         { kind: 'out', text: '  show projects     List engineering projects & labs' },
         { kind: 'out', text: '  show certs        List verified certifications & prep' },
         { kind: 'out', text: '  cat philosophy    Print working methodology' },
@@ -122,6 +124,23 @@ export function ConsoleDrawer({
         { kind: 'out', text: '30    TEST_KALI     10.10.30.0/24   Isolated Kali Nmap / Hydra Drills' },
         { kind: 'out', text: '99    NATIVE_MGMT   10.10.99.0/24   Catalyst 3750 SSHv2 Management' },
       ])
+      return
+    }
+
+    if (cmd.startsWith('subnet ')) {
+      const target = trimmed.slice(7).trim()
+      const res = calculateCidr(target)
+      if ('error' in res) {
+        pushLines([{ kind: 'error', text: res.error }])
+      } else {
+        pushLines([
+          { kind: 'accent', text: `CIDR Analysis: ${res.input}` },
+          { kind: 'out', text: `  Network   : ${res.network}/${res.prefix}   Broadcast : ${res.broadcast}` },
+          { kind: 'out', text: `  Netmask   : ${res.subnetMask}   Wildcard  : ${res.wildcardMask}` },
+          { kind: 'out', text: `  Host Range: ${res.firstHost} – ${res.lastHost} (${res.usableHosts.toLocaleString()} usable)` },
+          { kind: 'out', text: `  Cisco ACL : ${res.ciscoAcl}` },
+        ])
+      }
       return
     }
 

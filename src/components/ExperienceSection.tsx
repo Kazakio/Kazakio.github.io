@@ -29,18 +29,18 @@ export function ExperienceSection({ lang }: ExperienceSectionProps) {
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="scroll-mt-20 border-b py-16 sm:py-24"
+      className="scroll-mt-24 border-b py-16 sm:py-22 lg:scroll-mt-8"
       style={{ borderColor: 'var(--border-subtle)' }}
     >
-      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto max-w-[1160px] px-4 sm:px-8 lg:px-12">
         {/* Editorial Header */}
-        <div className="mb-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-3">
-            <p className="font-mono text-xs tracking-wider uppercase" style={{ color: 'var(--accent)' }}>
-              {lang === 'en' ? '03 / Curriculum' : '03 / Parcours'}
+        <div className="mb-12 grid grid-cols-1 gap-6 xl:grid-cols-12 xl:items-end">
+          <div className="xl:col-span-3">
+            <p className="font-mono text-xs font-semibold tracking-wider uppercase" style={{ color: 'var(--accent)' }}>
+              {lang === 'en' ? 'P04 / Curriculum' : 'P04 / Parcours'}
             </p>
           </div>
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between lg:col-span-9">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between xl:col-span-9">
             <div>
               <h2
                 id="experience-heading"

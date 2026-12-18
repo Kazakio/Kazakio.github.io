@@ -535,7 +535,7 @@ export const PROJECTS: ProjectItem[] = [
     id: 'ai-soc-agent',
     indexNum: '01',
     featured: true,
-    image: '/images/work-ai-soc.jpg',
+    image: '/images/work-v2-ai-soc.jpg',
     category: 'soc',
     period: '2026 – 2027',
     context: {
@@ -595,7 +595,6 @@ export const PROJECTS: ProjectItem[] = [
     id: 'virtualized-soc-lab',
     indexNum: '02',
     featured: true,
-    image: '/images/work-soc-rack.jpg',
     category: 'soc',
     period: 'April 2026',
     context: {
@@ -654,7 +653,6 @@ def notify_soc_channel(bot_token: str, chat_id: str, event: dict) -> None:
     id: 'usb-field-kit',
     indexNum: '03',
     featured: true,
-    image: '/images/work-usb-kit.jpg',
     category: 'automation',
     period: '2026',
     context: {

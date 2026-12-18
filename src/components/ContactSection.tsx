@@ -77,17 +77,17 @@ export function ContactSection({ lang }: ContactSectionProps) {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="scroll-mt-20 py-16 sm:py-24"
+      className="scroll-mt-24 py-16 sm:py-22 lg:scroll-mt-8"
     >
-      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto max-w-[1160px] px-4 sm:px-8 lg:px-12">
         {/* Monumental Editorial Invitation */}
-        <div className="mb-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-3">
+        <div className="mb-12 grid grid-cols-1 gap-6 xl:grid-cols-12">
+          <div className="xl:col-span-3">
             <p className="font-mono text-xs font-semibold tracking-wider uppercase" style={{ color: 'var(--accent)' }}>
-              {lang === 'en' ? '06 / Contact' : '06 / Contact'}
+              {lang === 'en' ? 'P07 / Direct Dispatch' : 'P07 / Contact'}
             </p>
           </div>
-          <div className="lg:col-span-9">
+          <div className="xl:col-span-9">
             <h2
               id="contact-heading"
               className="text-3xl font-extrabold tracking-tight uppercase sm:text-5xl lg:text-6xl"

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowUp, Terminal } from 'lucide-react'
 import { Lang, PROFILE } from './data/portfolioData'
-import { Navbar } from './components/Navbar'
+import { PatchbaySpine } from './components/PatchbaySpine'
 import { Hero } from './components/Hero'
 import { SpecMarquee } from './components/SpecMarquee'
 import { ProjectsSection } from './components/ProjectsSection'
@@ -51,7 +51,7 @@ export default function App() {
     document.documentElement.classList.toggle('dark', theme === 'dark')
     const metaTheme = document.querySelector('meta[name="theme-color"]')
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#0A0A0B' : '#EFECE6')
+      metaTheme.setAttribute('content', theme === 'dark' ? '#0A1A36' : '#EEF2F7')
     }
   }, [theme])
 
@@ -66,6 +66,7 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKey)
   }, [])
 
+  // Smooth active-port tracking for the physical catenary Patchbay Spine
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -76,7 +77,7 @@ export default function App() {
           setActiveSection(visible[0].target.id)
         }
       },
-      { rootMargin: '-22% 0px -58% 0px', threshold: [0.05, 0.25, 0.5] },
+      { rootMargin: '-18% 0px -56% 0px', threshold: [0.05, 0.25, 0.5] },
     )
 
     SECTION_IDS.forEach((id) => {
@@ -99,7 +100,7 @@ export default function App() {
         {lang === 'en' ? 'Skip to content' : 'Aller au contenu'}
       </a>
 
-      <Navbar
+      <PatchbaySpine
         lang={lang}
         onToggleLang={() => setLang((prev) => (prev === 'en' ? 'fr' : 'en'))}
         theme={theme}
@@ -109,83 +110,86 @@ export default function App() {
         onOpenResume={() => setResumeOpen(true)}
       />
 
-      <main id="main-content" className="no-print">
-        <Hero lang={lang} theme={theme} onOpenResume={() => setResumeOpen(true)} />
-        <SpecMarquee />
-        <ProjectsSection lang={lang} />
-        <Reveal>
-          <SocTopologySimulator lang={lang} />
-        </Reveal>
-        <Reveal>
-          <ExperienceSection lang={lang} />
-        </Reveal>
-        <Reveal>
-          <SkillsMatrix lang={lang} />
-        </Reveal>
-        <Reveal>
-          <FieldNotesSection lang={lang} />
-        </Reveal>
-        <Reveal>
-          <ContactSection lang={lang} />
-        </Reveal>
-      </main>
+      {/* Right Fluid Blueprint Drafting Canvas (offset by 264px Patchbay Spine on Desktop lg+) */}
+      <div className="lg:pl-[264px]">
+        <main id="main-content" className="no-print">
+          <Hero lang={lang} theme={theme} onOpenResume={() => setResumeOpen(true)} />
+          <SpecMarquee />
+          <ProjectsSection lang={lang} />
+          <Reveal>
+            <SocTopologySimulator lang={lang} />
+          </Reveal>
+          <Reveal>
+            <ExperienceSection lang={lang} />
+          </Reveal>
+          <Reveal>
+            <SkillsMatrix lang={lang} />
+          </Reveal>
+          <Reveal>
+            <FieldNotesSection lang={lang} />
+          </Reveal>
+          <Reveal>
+            <ContactSection lang={lang} />
+          </Reveal>
+        </main>
 
-      <footer
-        className="no-print border-t py-8"
-        style={{
-          borderColor: 'var(--border-subtle)',
-          backgroundColor: 'var(--bg-surface)',
-        }}
-      >
-        <div className="mx-auto flex max-w-[1380px] flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-10">
-          <div>
-            <p className="font-mono text-xs font-semibold uppercase" style={{ color: 'var(--ink-primary)' }}>
-              {PROFILE.name} / {PROFILE.handle} — {PROFILE.location[lang]}
-            </p>
-            <p className="mt-1 font-mono text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-              © 2026 {PROFILE.name}. React, TypeScript &amp; Tailwind CSS.
-            </p>
-          </div>
+        <footer
+          className="no-print border-t py-8"
+          style={{
+            borderColor: 'var(--border-subtle)',
+            backgroundColor: 'var(--bg-surface)',
+          }}
+        >
+          <div className="mx-auto flex max-w-[1160px] flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-8 lg:px-12">
+            <div>
+              <p className="font-mono text-xs font-semibold uppercase" style={{ color: 'var(--ink-primary)' }}>
+                {PROFILE.name} / {PROFILE.handle} — {PROFILE.location[lang]}
+              </p>
+              <p className="mt-1 font-mono text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+                © 2026 {PROFILE.name}. Blueprint Patchbay Edition — React, TypeScript &amp; Tailwind CSS.
+              </p>
+            </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <a
-              href={PROFILE.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[36px] items-center border px-3 py-1.5 font-mono text-[11px] uppercase transition-colors hover:border-[var(--accent)] hover:text-[var(--ink-primary)]"
-              style={{
-                borderColor: 'var(--border-subtle)',
-                color: 'var(--ink-secondary)',
-              }}
-            >
-              GitHub ↗
-            </a>
-            <button
-              type="button"
-              onClick={() => setResumeOpen(true)}
-              className="min-h-[36px] cursor-pointer border px-3 py-1.5 font-mono text-[11px] uppercase transition-colors hover:border-[var(--accent)]"
-              style={{
-                borderColor: 'var(--border-subtle)',
-                color: 'var(--ink-secondary)',
-              }}
-            >
-              CV 2026–2027
-            </button>
-            <button
-              type="button"
-              onClick={() => setConsoleOpen(true)}
-              className="inline-flex min-h-[36px] cursor-pointer items-center gap-2 border px-3 py-1.5 font-mono text-[11px] uppercase transition-colors hover:border-[var(--accent)]"
-              style={{
-                borderColor: 'var(--border-subtle)',
-                color: 'var(--ink-secondary)',
-              }}
-            >
-              <Terminal className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
-              <span>CLI (Ctrl+K)</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href={PROFILE.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[36px] items-center border px-3 py-1.5 font-mono text-[11px] uppercase transition-colors hover:border-[var(--accent)] hover:text-[var(--ink-primary)]"
+                style={{
+                  borderColor: 'var(--border-subtle)',
+                  color: 'var(--ink-secondary)',
+                }}
+              >
+                GitHub ↗
+              </a>
+              <button
+                type="button"
+                onClick={() => setResumeOpen(true)}
+                className="min-h-[36px] cursor-pointer border px-3 py-1.5 font-mono text-[11px] uppercase transition-colors hover:border-[var(--accent)]"
+                style={{
+                  borderColor: 'var(--border-subtle)',
+                  color: 'var(--ink-secondary)',
+                }}
+              >
+                CV (ATS / FR)
+              </button>
+              <button
+                type="button"
+                onClick={() => setConsoleOpen(true)}
+                className="inline-flex min-h-[36px] cursor-pointer items-center gap-2 border px-3 py-1.5 font-mono text-[11px] uppercase transition-colors hover:border-[var(--accent)]"
+                style={{
+                  borderColor: 'var(--border-subtle)',
+                  color: 'var(--ink-secondary)',
+                }}
+              >
+                <Terminal className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
+                <span>CLI (Ctrl+K)</span>
+              </button>
+            </div>
           </div>
-        </div>
-      </footer>
+        </footer>
+      </div>
 
       <ConsoleDrawer
         open={consoleOpen}

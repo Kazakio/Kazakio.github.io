@@ -2,50 +2,53 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --font-display: 'Archivo', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, serif;
-  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: 'Syne', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Light Theme — Archival Drafting Paper (Dieter Rams / Swiss Print) */
-  --bg-canvas: #EFECE6;
-  --bg-surface: #F9F8F4;
-  --bg-surface-2: #E5E1D8;
-  --border-subtle: #C9C4B8;
-  --border-strong: #8F8A7E;
+  /* Light Mode — Illuminated Architectural Vellum & Prussian Ink */
+  --bg-canvas: #EEF2F7;
+  --bg-surface: #F8FAFC;
+  --bg-surface-2: #E2E9F2;
+  --border-subtle: rgba(10, 26, 54, 0.14);
+  --border-strong: rgba(10, 26, 54, 0.30);
 
-  --ink-primary: #111110;
-  --ink-secondary: #34332F;
-  --ink-muted: #52504B;
+  --ink-primary: #0A1A36;
+  --ink-secondary: #2C4164;
+  --ink-muted: #50668A;
 
-  --accent: #D9380E;
-  --accent-soft: rgba(217, 56, 14, 0.11);
+  --accent: #9F6210;
+  --accent-soft: rgba(159, 98, 16, 0.12);
   --accent-ink: #FFFFFF;
   --signal-ok: #0F766E;
   --signal-warn: #B45309;
-  --signal-crit: #D9380E;
+  --signal-crit: #C23A2B;
 
+  --grid-hairline: rgba(10, 26, 54, 0.055);
   --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .dark {
-  /* Dark Theme — Anodized Matte Carbon & Patch-Cable International Orange */
-  --bg-canvas: #0A0A0B;
-  --bg-surface: #121215;
-  --bg-surface-2: #1A1A1E;
-  --border-subtle: #28282E;
-  --border-strong: #44444D;
+  /* Flagship Mode — Prussian Architectural Blueprint Cobalt & Machined Brass Gold */
+  --bg-canvas: #0A1A36;
+  --bg-surface: #0F2347;
+  --bg-surface-2: #142C57;
+  --border-subtle: rgba(246, 243, 234, 0.14);
+  --border-strong: rgba(246, 243, 234, 0.30);
 
-  --ink-primary: #F5F3EE;
-  --ink-secondary: #C2C0B9;
-  --ink-muted: #96938C;
+  --ink-primary: #F6F3EA;
+  --ink-secondary: #C9D6EC;
+  --ink-muted: #8FA7CE;
 
-  --accent: #FF4D1C;
-  --accent-soft: rgba(255, 77, 28, 0.12);
-  --accent-ink: #0A0A0B;
-  --signal-ok: #34D399;
-  --signal-warn: #FBBF24;
-  --signal-crit: #FF4D1C;
+  --accent: #E8B05C;
+  --accent-soft: rgba(232, 176, 92, 0.14);
+  --accent-ink: #071426;
+  --signal-ok: #5CE1B8;
+  --signal-warn: #F4C46A;
+  --signal-crit: #FF6B57;
+
+  --grid-hairline: rgba(246, 243, 234, 0.048);
 }
 
 @layer base {
@@ -64,13 +67,13 @@
     min-height: 100vh;
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
-    line-height: 1.6;
+    line-height: 1.62;
     overflow-x: clip;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.025em;
   }
 
   code, pre, kbd, .font-mono {
@@ -92,36 +95,54 @@
   font-family: var(--font-serif);
 }
 
-/* Tactile fine photographic grain overlay */
+/* Subtle Architectural Drafting Sheet Hairline Grid */
+.blueprint-drafting {
+  background-image:
+    linear-gradient(to right, var(--grid-hairline) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-hairline) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Tactile architectural cyanotype paper grain */
 .film-grain {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 60;
-  opacity: 0.032;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.026;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-.dark .film-grain {
-  opacity: 0.04;
+/* Chamfered architectural blueprint corner geometry */
+.chamfer-plate {
+  clip-path: polygon(
+    18px 0%,
+    calc(100% - 18px) 0%,
+    100% 18px,
+    100% calc(100% - 18px),
+    calc(100% - 18px) 100%,
+    18px 100%,
+    0% calc(100% - 18px),
+    0% 18px
+  );
 }
 
-/* Editorial portrait hover: crisp studio monochrome -> natural color */
-.portrait-editorial {
-  filter: grayscale(100%) contrast(1.08) brightness(0.96);
-  transition: filter 420ms var(--ease-editorial), transform 520ms var(--ease-editorial);
+/* Cyanotype duotone portrait warming smoothly into natural color */
+.portrait-cyanotype {
+  filter: grayscale(100%) contrast(1.06) brightness(0.95) sepia(12%) hue-rotate(175deg);
+  transition: filter 460ms var(--ease-editorial), transform 560ms var(--ease-editorial);
 }
 
-.group:hover .portrait-editorial,
-.portrait-editorial:hover {
+.group:hover .portrait-cyanotype,
+.portrait-cyanotype:hover {
   filter: grayscale(0%) contrast(1.02) brightness(1);
 }
 
-/* Single restrained hero choreography */
+/* Hero editorial choreography */
 @keyframes riseIn {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -130,18 +151,17 @@
 }
 
 .rise-1 {
-  animation: riseIn 620ms var(--ease-editorial) both;
+  animation: riseIn 600ms var(--ease-editorial) both;
 }
 
 .rise-2 {
-  animation: riseIn 680ms var(--ease-editorial) 110ms both;
+  animation: riseIn 660ms var(--ease-editorial) 100ms both;
 }
 
 .rise-3 {
-  animation: riseIn 720ms var(--ease-editorial) 210ms both;
+  animation: riseIn 700ms var(--ease-editorial) 190ms both;
 }
 
-/* Drawer / sheet entrance */
 @keyframes sheetSlide {
   from {
     opacity: 0;
@@ -172,7 +192,7 @@
   animation: modalFade 220ms var(--ease-editorial) both;
 }
 
-/* Signal flow inside the hardware rack analyzer */
+/* Signal flow inside the blueprint SOC instrument */
 @keyframes signalDash {
   to {
     stroke-dashoffset: -44;
@@ -193,7 +213,7 @@
   animation-play-state: paused !important;
 }
 
-/* Understated Swiss hardware spec ticker */
+/* Understated hardware spec ticker */
 @keyframes marqueeScroll {
   from {
     transform: translateX(0);
@@ -204,14 +224,13 @@
 }
 
 .marquee-track {
-  animation: marqueeScroll 38s linear infinite;
+  animation: marqueeScroll 40s linear infinite;
 }
 
 .marquee-wrapper:hover .marquee-track {
   animation-play-state: paused;
 }
 
-/* Hide scrollbars on touch horizontal jump rails */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -221,7 +240,7 @@
   scrollbar-width: none;
 }
 
-/* Subtle anodized border sheen on desktop pointer hover */
+/* Subtle warm brass light sheen on exhibition plates (desktop pointer) */
 .plate-sheen {
   position: relative;
 }
@@ -235,8 +254,8 @@
     opacity: 0;
     transition: opacity 280ms var(--ease-editorial);
     background: radial-gradient(
-      360px circle at var(--mx, 50%) var(--my, 50%),
-      color-mix(in srgb, var(--accent) 11%, transparent),
+      380px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in srgb, var(--accent) 14%, transparent),
       transparent 65%
     );
   }
@@ -246,7 +265,6 @@
   }
 }
 
-/* Minimal scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -277,7 +295,7 @@
   }
 }
 
-/* Print / Save as PDF layout for CV Dossier */
+/* Exact 1-Page A4 Print / Save as PDF rules for CV Dossier */
 @media print {
   @page {
     size: A4;

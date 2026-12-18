@@ -1,6 +1,7 @@
 import { MouseEvent, useEffect, useState } from 'react'
 import { ArrowUpRight, Check, Copy, X } from 'lucide-react'
 import { Lang, PROJECTS, ProjectCategory, ProjectItem, UI_COPY } from '../data/portfolioData'
+import { BlueprintPlateArt } from './BlueprintPlateArt'
 import { Reveal } from './Reveal'
 
 interface ProjectsSectionProps {
@@ -25,6 +26,28 @@ function formatProjectPeriod(period: string, lang: Lang): string {
 function extractYear(period: string): string {
   const match = period.match(/\d{4}/)
   return match ? match[0] : period
+}
+
+function ProjectVisual({ project, lang }: { project: ProjectItem; lang: Lang }) {
+  if (project.image) {
+    return (
+      <div className="aspect-[16/10] w-full overflow-hidden">
+        <img
+          src={project.image}
+          alt={project.title[lang]}
+          loading="lazy"
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+        />
+      </div>
+    )
+  }
+  if (project.schematicId === 'soc-lab') {
+    return <BlueprintPlateArt variant="soc-rack" />
+  }
+  if (project.schematicId === 'usb-kit') {
+    return <BlueprintPlateArt variant="usb-kit" />
+  }
+  return null
 }
 
 export function ProjectsSection({ lang }: ProjectsSectionProps) {
@@ -78,18 +101,18 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="scroll-mt-20 border-b py-16 sm:py-24"
+      className="scroll-mt-24 border-b py-16 sm:py-22 lg:scroll-mt-8"
       style={{ borderColor: 'var(--border-subtle)' }}
     >
-      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
-        {/* Editorial Section Header */}
-        <div className="mb-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-3">
-            <p className="font-mono text-xs tracking-wider uppercase" style={{ color: 'var(--accent)' }}>
-              {lang === 'en' ? '01 / Selected Works' : '01 / Projets Choisis'}
+      <div className="mx-auto max-w-[1160px] px-4 sm:px-8 lg:px-12">
+        {/* Section Header */}
+        <div className="mb-12 grid grid-cols-1 gap-6 xl:grid-cols-12 xl:items-end">
+          <div className="xl:col-span-3">
+            <p className="font-mono text-xs font-semibold tracking-wider uppercase" style={{ color: 'var(--accent)' }}>
+              {lang === 'en' ? 'P02 / Selected Works' : 'P02 / Projets Choisis'}
             </p>
           </div>
-          <div className="lg:col-span-9">
+          <div className="xl:col-span-9">
             <h2
               id="projects-heading"
               className="text-3xl font-extrabold tracking-tight uppercase sm:text-5xl"
@@ -97,158 +120,142 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
             >
               {lang === 'en' ? 'Built in the Lab. Proven in the Field.' : 'Conçus en Lab. Éprouvés sur le Terrain.'}
             </h2>
-            <p className="mt-3 max-w-[64ch] text-sm leading-relaxed sm:text-base" style={{ color: 'var(--ink-secondary)' }}>
+            <p className="mt-3 max-w-[62ch] text-sm leading-relaxed sm:text-base" style={{ color: 'var(--ink-secondary)' }}>
               {UI_COPY.projects.subtitle[lang]}
             </p>
           </div>
         </div>
 
-        {/* FLAGSHIP SPREAD 01 — Full-Width Asymmetric Editorial Feature */}
+        {/* PLATE I — Crown Octagram AI SOC Sculpture Feature */}
         {leadProject && (
           <Reveal>
             <article
-              className="group mb-12 grid cursor-pointer grid-cols-1 gap-6 border-t pt-8 lg:grid-cols-12 lg:gap-10"
+              className="group mb-12 grid cursor-pointer grid-cols-1 gap-6 border-t pt-8 xl:grid-cols-12 xl:gap-10"
               style={{ borderColor: 'var(--border-subtle)' }}
               onClick={() => openProject(leadProject)}
             >
               <div
                 onMouseMove={handlePlatePointer}
-                className="plate-sheen overflow-hidden border lg:col-span-7"
-                style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}
+                className="plate-sheen overflow-hidden border xl:col-span-7"
+                style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--bg-surface)' }}
               >
-                {leadProject.image && (
-                  <div className="aspect-[16/10] w-full overflow-hidden">
-                    <img
-                      src={leadProject.image}
-                      alt={leadProject.title[lang]}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                    />
+                <ProjectVisual project={leadProject} lang={lang} />
+              </div>
+
+              <div className="flex flex-col justify-between xl:col-span-5">
+                <div>
+                  <div className="flex items-center justify-between font-mono text-xs" style={{ color: 'var(--ink-muted)' }}>
+                    <span className="font-semibold" style={{ color: 'var(--accent)' }}>
+                      PLATE {leadProject.indexNum}
+                    </span>
+                    <span>{formatProjectPeriod(leadProject.period, lang)}</span>
                   </div>
-                )}
-              </div>
-
-            <div className="flex flex-col justify-between lg:col-span-5">
-              <div>
-                <div className="flex items-center justify-between font-mono text-xs" style={{ color: 'var(--ink-muted)' }}>
-                  <span style={{ color: 'var(--accent)' }}>PLATE {leadProject.indexNum}</span>
-                  <span>{formatProjectPeriod(leadProject.period, lang)}</span>
+                  <p className="mt-4 font-mono text-[11px] uppercase" style={{ color: 'var(--ink-muted)' }}>
+                    {leadProject.context[lang]}
+                  </p>
+                  <h3
+                    className="mt-2 text-2xl font-extrabold tracking-tight transition-colors group-hover:text-[var(--accent)] sm:text-3xl"
+                    style={{ color: 'var(--ink-primary)' }}
+                  >
+                    {leadProject.title[lang]}
+                  </h3>
+                  <p className="mt-4 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--ink-secondary)' }}>
+                    {leadProject.description[lang]}
+                  </p>
                 </div>
-                <p className="mt-4 font-mono text-[11px] uppercase" style={{ color: 'var(--ink-muted)' }}>
-                  {leadProject.context[lang]}
-                </p>
-                <h3
-                  className="mt-2 text-2xl font-extrabold tracking-tight transition-colors group-hover:text-[var(--accent)] sm:text-4xl"
-                  style={{ color: 'var(--ink-primary)' }}
-                >
-                  {leadProject.title[lang]}
-                </h3>
-                <p className="mt-4 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--ink-secondary)' }}>
-                  {leadProject.description[lang]}
-                </p>
-              </div>
 
-              <div className="mt-6 border-t pt-4" style={{ borderColor: 'var(--border-subtle)' }}>
-                <p className="font-mono text-[11px] leading-relaxed" style={{ color: 'var(--ink-muted)' }}>
-                  {leadProject.stack.join(' / ')}
-                </p>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    openProject(leadProject)
-                  }}
-                  className="mt-4 inline-flex min-h-[42px] cursor-pointer items-center gap-2 font-mono text-xs font-semibold uppercase transition-colors hover:text-[var(--accent)]"
-                  style={{ color: 'var(--ink-primary)' }}
-                >
-                  <span>{UI_COPY.projects.inspectCase[lang]}</span>
-                  <ArrowUpRight className="h-4 w-4" style={{ color: 'var(--accent)' }} />
-                </button>
+                <div className="mt-6 border-t pt-4" style={{ borderColor: 'var(--border-subtle)' }}>
+                  <p className="font-mono text-[11px] leading-relaxed" style={{ color: 'var(--ink-muted)' }}>
+                    {leadProject.stack.join(' / ')}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      openProject(leadProject)
+                    }}
+                    className="mt-4 inline-flex min-h-[42px] cursor-pointer items-center gap-2 font-mono text-xs font-bold uppercase transition-colors hover:text-[var(--accent)]"
+                    style={{ color: 'var(--ink-primary)' }}
+                  >
+                    <span>{UI_COPY.projects.inspectCase[lang]}</span>
+                    <ArrowUpRight className="h-4 w-4" style={{ color: 'var(--accent)' }} />
+                  </button>
+                </div>
               </div>
-            </div>
-          </article>
+            </article>
           </Reveal>
         )}
 
-        {/* FLAGSHIP SPREAD 02 & 03 — Two-Column Exhibition Plates */}
+        {/* PLATES II & III — Cyanotype Architectural Elevation Drawings */}
         <Reveal delayMs={80}>
-        <div
-          className="mb-16 grid grid-cols-1 gap-10 border-t pt-10 md:grid-cols-2"
-          style={{ borderColor: 'var(--border-subtle)' }}
-        >
-          {secondaryFeatured.map((project) => (
-            <article
-              key={project.id}
-              className="group flex cursor-pointer flex-col"
-              onClick={() => openProject(project)}
-            >
-              <div
-                onMouseMove={handlePlatePointer}
-                className="plate-sheen overflow-hidden border"
-                style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface)' }}
+          <div
+            className="mb-14 grid grid-cols-1 gap-10 border-t pt-10 md:grid-cols-2"
+            style={{ borderColor: 'var(--border-subtle)' }}
+          >
+            {secondaryFeatured.map((project) => (
+              <article
+                key={project.id}
+                className="group flex cursor-pointer flex-col"
+                onClick={() => openProject(project)}
               >
-                {project.image && (
-                  <div className="aspect-[16/10] w-full overflow-hidden">
-                    <img
-                      src={project.image}
-                      alt={project.title[lang]}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                    />
-                  </div>
-                )}
-              </div>
-
-              <div className="mt-4 flex items-center justify-between font-mono text-xs" style={{ color: 'var(--ink-muted)' }}>
-                <span style={{ color: 'var(--accent)' }}>PLATE {project.indexNum}</span>
-                <span>{formatProjectPeriod(project.period, lang)}</span>
-              </div>
-
-              <p className="mt-2 font-mono text-[11px] uppercase" style={{ color: 'var(--ink-muted)' }}>
-                {project.context[lang]}
-              </p>
-
-              <h3
-                className="mt-1.5 text-xl font-extrabold tracking-tight transition-colors group-hover:text-[var(--accent)] sm:text-2xl"
-                style={{ color: 'var(--ink-primary)' }}
-              >
-                {project.title[lang]}
-              </h3>
-
-              <p className="mt-2.5 flex-1 text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                {project.tagline[lang]}
-              </p>
-
-              <div className="mt-4 flex items-center justify-between border-t pt-3" style={{ borderColor: 'var(--border-subtle)' }}>
-                <span className="truncate pr-4 font-mono text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-                  {project.stack.slice(0, 4).join(' / ')}
-                </span>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    openProject(project)
-                  }}
-                  className="inline-flex shrink-0 cursor-pointer items-center gap-1 font-mono text-xs font-semibold uppercase"
-                  style={{ color: 'var(--accent)' }}
+                <div
+                  onMouseMove={handlePlatePointer}
+                  className="plate-sheen overflow-hidden border"
+                  style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--bg-surface)' }}
                 >
-                  <span>{lang === 'en' ? 'Dossier' : 'Détail'}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </button>
-              </div>
-            </article>
-          ))}
-        </div>
+                  <ProjectVisual project={project} lang={lang} />
+                </div>
+
+                <div className="mt-4 flex items-center justify-between font-mono text-xs" style={{ color: 'var(--ink-muted)' }}>
+                  <span className="font-semibold" style={{ color: 'var(--accent)' }}>
+                    PLATE {project.indexNum}
+                  </span>
+                  <span>{formatProjectPeriod(project.period, lang)}</span>
+                </div>
+
+                <p className="mt-2 font-mono text-[11px] uppercase" style={{ color: 'var(--ink-muted)' }}>
+                  {project.context[lang]}
+                </p>
+
+                <h3
+                  className="mt-1.5 text-xl font-extrabold tracking-tight transition-colors group-hover:text-[var(--accent)] sm:text-2xl"
+                  style={{ color: 'var(--ink-primary)' }}
+                >
+                  {project.title[lang]}
+                </h3>
+
+                <p className="mt-2.5 flex-1 text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+                  {project.tagline[lang]}
+                </p>
+
+                <div className="mt-4 flex items-center justify-between border-t pt-3" style={{ borderColor: 'var(--border-subtle)' }}>
+                  <span className="truncate pr-4 font-mono text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+                    {project.stack.slice(0, 4).join(' / ')}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      openProject(project)
+                    }}
+                    className="inline-flex shrink-0 cursor-pointer items-center gap-1 font-mono text-xs font-bold uppercase"
+                    style={{ color: 'var(--accent)' }}
+                  >
+                    <span>{lang === 'en' ? 'Dossier' : 'Détail'}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
         </Reveal>
 
-        {/* COMPLETE TECHNICAL INDEX (Full-Width Hairline Ruled Table — Zero Card Bloat) */}
+        {/* Engraved Complete Engineering Schedule (01–07) */}
         <div>
           <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="font-mono text-xs uppercase" style={{ color: 'var(--ink-muted)' }}>
-                {lang === 'en' ? 'Complete Engineering Archive (01–07)' : 'Archive Technique Complète (01–07)'}
-              </p>
-            </div>
+            <p className="font-mono text-xs font-semibold uppercase" style={{ color: 'var(--ink-muted)' }}>
+              {lang === 'en' ? 'Complete Engineering Archive (01–07)' : 'Archive Technique Complète (01–07)'}
+            </p>
 
             <div
               role="tablist"
@@ -264,7 +271,7 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
                     type="button"
                     aria-selected={active}
                     onClick={() => setFilter(item.id)}
-                    className="min-h-[38px] cursor-pointer border px-3 py-1 font-mono text-[11px] font-medium uppercase transition-colors"
+                    className="min-h-[38px] cursor-pointer border px-3 py-1 font-mono text-[11px] font-semibold uppercase transition-colors"
                     style={{
                       backgroundColor: active ? 'var(--accent)' : 'transparent',
                       borderColor: active ? 'var(--accent)' : 'var(--border-subtle)',
@@ -296,7 +303,7 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
 
                 <span className="col-span-10 sm:col-span-5">
                   <span
-                    className="block text-base font-bold transition-transform duration-200 group-hover:translate-x-1 sm:text-xl"
+                    className="block text-base font-bold transition-transform duration-200 group-hover:translate-x-1 sm:text-lg"
                     style={{ fontFamily: 'var(--font-display)', color: 'var(--ink-primary)' }}
                   >
                     {project.title[lang]}
@@ -332,7 +339,7 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
         </div>
       </div>
 
-      {/* Architectural Side Dossier Drawer (Responsive: Full-screen on phone, 680px sheet on tablet/desktop) */}
+      {/* Architectural Side Dossier Drawer */}
       {activeProject && (
         <div
           className="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-xs"
@@ -349,13 +356,12 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
             }}
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Drawer Header */}
             <div
               className="flex items-start justify-between gap-4 border-b px-5 py-4 sm:px-7"
               style={{ borderColor: 'var(--border-subtle)' }}
             >
               <div>
-                <p className="font-mono text-xs uppercase" style={{ color: 'var(--accent)' }}>
+                <p className="font-mono text-xs font-semibold uppercase" style={{ color: 'var(--accent)' }}>
                   DOSSIER {activeProject.indexNum} / {formatProjectPeriod(activeProject.period, lang)}
                 </p>
                 <h3
@@ -370,25 +376,17 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
                 type="button"
                 onClick={() => setActiveProject(null)}
                 className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center border transition-colors hover:border-[var(--accent)]"
-                style={{
-                  borderColor: 'var(--border-subtle)',
-                  color: 'var(--ink-primary)',
-                }}
+                style={{ borderColor: 'var(--border-subtle)', color: 'var(--ink-primary)' }}
                 aria-label={lang === 'en' ? 'Close project dossier' : 'Fermer le dossier'}
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            {/* Scrollable Body */}
             <div className="flex-1 space-y-7 overflow-y-auto px-5 py-6 sm:px-7">
-              {activeProject.image && (
-                <div className="overflow-hidden border" style={{ borderColor: 'var(--border-subtle)' }}>
-                  <img
-                    src={activeProject.image}
-                    alt={activeProject.title[lang]}
-                    className="aspect-[16/9] w-full object-cover"
-                  />
+              {(activeProject.image || activeProject.schematicId === 'soc-lab' || activeProject.schematicId === 'usb-kit') && (
+                <div className="overflow-hidden border" style={{ borderColor: 'var(--border-strong)' }}>
+                  <ProjectVisual project={activeProject} lang={lang} />
                 </div>
               )}
 
@@ -421,7 +419,7 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
                       className="flex items-start gap-3 text-sm leading-relaxed"
                       style={{ color: 'var(--ink-secondary)' }}
                     >
-                      <span className="mt-1 font-mono text-[11px]" style={{ color: 'var(--accent)' }}>
+                      <span className="mt-1 font-mono text-[11px] font-semibold" style={{ color: 'var(--accent)' }}>
                         0{idx + 1}
                       </span>
                       <span>{outcome[lang]}</span>
@@ -430,7 +428,6 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
                 </ul>
               </div>
 
-              {/* Representative Technical Config / Script */}
               <div className="border-t pt-5" style={{ borderColor: 'var(--border-subtle)' }}>
                 <div className="mb-2.5 flex items-center justify-between gap-2">
                   <span className="font-mono text-xs font-semibold uppercase" style={{ color: 'var(--ink-primary)' }}>
@@ -440,10 +437,7 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
                     type="button"
                     onClick={() => handleCopySnippet(activeProject.codeSnippet)}
                     className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 border px-2.5 font-mono text-[11px] uppercase transition-colors hover:border-[var(--accent)]"
-                    style={{
-                      borderColor: 'var(--border-subtle)',
-                      color: 'var(--ink-secondary)',
-                    }}
+                    style={{ borderColor: 'var(--border-subtle)', color: 'var(--ink-secondary)' }}
                   >
                     {copiedCode ? (
                       <>
