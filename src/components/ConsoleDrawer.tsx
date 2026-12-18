@@ -1,0 +1,321 @@
+import { FormEvent, useEffect, useRef, useState } from 'react'
+import { Terminal, X } from 'lucide-react'
+import { CERTIFICATIONS, Lang, PROFILE, PROJECTS } from '../data/portfolioData'
+
+interface ConsoleDrawerProps {
+  open: boolean
+  onClose: () => void
+  lang: Lang
+  onSetLang: (next: Lang) => void
+  onSetTheme: (next: 'dark' | 'light') => void
+  onOpenResume: () => void
+}
+
+interface LogLine {
+  id: number
+  kind: 'cmd' | 'out' | 'accent' | 'error'
+  text: string
+}
+
+const QUICK_COMMANDS = ['help', 'whoami', 'show vlan', 'show projects', 'show certs', 'cat philosophy', 'open cv']
+
+export function ConsoleDrawer({
+  open,
+  onClose,
+  lang,
+  onSetLang,
+  onSetTheme,
+  onOpenResume,
+}: ConsoleDrawerProps) {
+  const [input, setInput] = useState('')
+  const [lines, setLines] = useState<LogLine[]>([
+    {
+      id: 1,
+      kind: 'accent',
+      text: 'kazaki-cli v2.6 — Kacem Zaki Network & SOC Portfolio Inspector',
+    },
+    {
+      id: 2,
+      kind: 'out',
+      text: 'Type "help" or tap a command below to inspect VLANs, projects, certs, or switch language/theme.',
+    },
+  ])
+  const inputRef = useRef<HTMLInputElement | null>(null)
+  const scrollRef = useRef<HTMLDivElement | null>(null)
+  const nextId = useRef(3)
+
+  useEffect(() => {
+    if (!open) return
+    const timer = window.setTimeout(() => inputRef.current?.focus(), 40)
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      window.clearTimeout(timer)
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [open, onClose])
+
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = scrollRef.current.scrollHeight
+    }
+  }, [lines])
+
+  if (!open) return null
+
+  const pushLines = (entries: Array<{ kind: LogLine['kind']; text: string }>) => {
+    setLines((prev) => [
+      ...prev,
+      ...entries.map((entry) => ({ id: nextId.current++, ...entry })),
+    ])
+  }
+
+  const executeCommand = (raw: string) => {
+    const trimmed = raw.trim()
+    if (!trimmed) return
+    const cmd = trimmed.toLowerCase()
+
+    pushLines([{ kind: 'cmd', text: `kazaki@soc-lab:~$ ${trimmed}` }])
+
+    if (cmd === 'clear') {
+      setLines([])
+      return
+    }
+
+    if (cmd === 'help') {
+      pushLines([
+        { kind: 'accent', text: 'Available commands:' },
+        { kind: 'out', text: '  whoami            Profile summary & active internship' },
+        { kind: 'out', text: '  show vlan         Catalyst 3750 / FortiGate VLAN table' },
+        { kind: 'out', text: '  show projects     List engineering projects & labs' },
+        { kind: 'out', text: '  show certs        List verified certifications & prep' },
+        { kind: 'out', text: '  cat philosophy    Print working methodology' },
+        { kind: 'out', text: '  ping kazaki       Contact reachability summary' },
+        { kind: 'out', text: '  lang en | fr      Switch interface language' },
+        { kind: 'out', text: '  theme dark|light  Switch color theme' },
+        { kind: 'out', text: '  open cv           Open print-ready 2026–2027 CV dossier' },
+        { kind: 'out', text: '  clear             Clear console output' },
+      ])
+      return
+    }
+
+    if (cmd === 'whoami') {
+      pushLines([
+        { kind: 'accent', text: `${PROFILE.name} (${PROFILE.handle}) — ${PROFILE.role[lang]}` },
+        { kind: 'out', text: `Location : ${PROFILE.location[lang]}` },
+        { kind: 'out', text: `Status   : ${PROFILE.availability[lang]}` },
+        { kind: 'out', text: 'Degree   : EURELEC Casablanca — Bachelor Réseaux & Sécurité (Bac+3, 2026–2027)' },
+        { kind: 'out', text: 'Diploma  : CMC Rabat-Salé-Kénitra — DTS Infrastructure Digitale (Mention Bien)' },
+        { kind: 'out', text: `GitHub   : ${PROFILE.github}` },
+      ])
+      return
+    }
+
+    if (cmd === 'show vlan' || cmd === 'show vlan brief') {
+      pushLines([
+        { kind: 'accent', text: 'VLAN  Name          Subnet          Role' },
+        { kind: 'out', text: '----  ------------  --------------  -----------------------------------' },
+        { kind: 'out', text: '10    SOC_MGMT      10.10.10.0/24   Wazuh SIEM, ELK, TheHive, AI Agent' },
+        { kind: 'out', text: '20    DMZ_SRV       10.10.20.0/24   Zabbix + Grafana, Monitored Hosts' },
+        { kind: 'out', text: '30    TEST_KALI     10.10.30.0/24   Isolated Kali Nmap / Hydra Drills' },
+        { kind: 'out', text: '99    NATIVE_MGMT   10.10.99.0/24   Catalyst 3750 SSHv2 Management' },
+      ])
+      return
+    }
+
+    if (cmd === 'show projects') {
+      pushLines([
+        { kind: 'accent', text: `Indexed ${PROJECTS.length} engineering projects:` },
+        ...PROJECTS.map((p) => ({
+          kind: 'out' as const,
+          text: `  ${p.indexNum}. ${p.title[lang]} [${p.period}]`,
+        })),
+      ])
+      return
+    }
+
+    if (cmd === 'show certs') {
+      pushLines([
+        { kind: 'accent', text: 'Certifications & Credentials:' },
+        ...CERTIFICATIONS.map((c) => ({
+          kind: 'out' as const,
+          text: `  [${c.status === 'earned' ? 'OK' : 'PREP'}] ${c.title} — ${c.issuer} (${c.date[lang]})`,
+        })),
+      ])
+      return
+    }
+
+    if (cmd === 'cat philosophy') {
+      pushLines([
+        { kind: 'accent', text: `"${PROFILE.philosophyQuote[lang]}"` },
+        { kind: 'out', text: 'Loop: 01 Diagnose -> 02 Implement -> 03 Validate -> 04 Document (Odoo / Runbooks)' },
+      ])
+      return
+    }
+
+    if (cmd === 'ping kazaki') {
+      pushLines([
+        { kind: 'out', text: `PING kazaki.casablanca (${PROFILE.email}): 56 data bytes` },
+        { kind: 'out', text: `64 bytes from Casablanca, MA: phone=${PROFILE.phone} linkedin=/in/kacem-zaki github=/Kazakio` },
+        { kind: 'accent', text: '--- 1 packet transmitted, 1 received, 0% packet loss ---' },
+      ])
+      return
+    }
+
+    if (cmd === 'lang en' || cmd === 'lang fr') {
+      const next = cmd === 'lang fr' ? 'fr' : 'en'
+      onSetLang(next)
+      pushLines([{ kind: 'accent', text: `Language switched to ${next.toUpperCase()}.` }])
+      return
+    }
+
+    if (cmd === 'theme dark' || cmd === 'theme light') {
+      const next = cmd === 'theme light' ? 'light' : 'dark'
+      onSetTheme(next)
+      pushLines([{ kind: 'accent', text: `Theme switched to ${next}.` }])
+      return
+    }
+
+    if (cmd === 'open cv' || cmd === 'export cv') {
+      onClose()
+      onOpenResume()
+      return
+    }
+
+    pushLines([
+      {
+        kind: 'error',
+        text: `Unknown command "${trimmed}". Type "help" to view available commands.`,
+      },
+    ])
+  }
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault()
+    executeCommand(input)
+    setInput('')
+  }
+
+  return (
+    <div
+      className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 backdrop-blur-xs sm:p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cli-modal-title"
+      onClick={onClose}
+    >
+      <div
+        className="modal-enter flex max-h-[84vh] w-full max-w-2xl flex-col overflow-hidden border"
+        style={{
+          backgroundColor: 'var(--bg-surface)',
+          borderColor: 'var(--border-strong)',
+        }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div
+          className="flex items-center justify-between border-b px-4 py-3"
+          style={{
+            backgroundColor: 'var(--bg-surface-2)',
+            borderColor: 'var(--border-subtle)',
+          }}
+        >
+          <div className="flex items-center gap-2">
+            <Terminal className="h-4 w-4" style={{ color: 'var(--accent)' }} />
+            <h2
+              id="cli-modal-title"
+              className="font-mono text-xs font-semibold uppercase"
+              style={{ color: 'var(--ink-primary)' }}
+            >
+              kazaki@soc-lab — CLI Inspector
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center border"
+            style={{
+              borderColor: 'var(--border-subtle)',
+              color: 'var(--ink-primary)',
+            }}
+            aria-label="Close console"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div
+          ref={scrollRef}
+          className="min-h-[240px] flex-1 space-y-1.5 overflow-y-auto p-4 font-mono text-xs leading-relaxed"
+          style={{ backgroundColor: 'var(--bg-canvas)' }}
+        >
+          {lines.map((line) => (
+            <div
+              key={line.id}
+              className="whitespace-pre-wrap break-words"
+              style={{
+                color:
+                  line.kind === 'cmd'
+                    ? 'var(--ink-primary)'
+                    : line.kind === 'accent'
+                      ? 'var(--accent)'
+                      : line.kind === 'error'
+                        ? 'var(--signal-crit)'
+                        : 'var(--ink-secondary)',
+              }}
+            >
+              {line.text}
+            </div>
+          ))}
+        </div>
+
+        <div
+          className="flex flex-wrap gap-1.5 border-t px-4 py-2.5"
+          style={{
+            backgroundColor: 'var(--bg-surface)',
+            borderColor: 'var(--border-subtle)',
+          }}
+        >
+          {QUICK_COMMANDS.map((cmd) => (
+            <button
+              key={cmd}
+              type="button"
+              onClick={() => executeCommand(cmd)}
+              className="min-h-[30px] cursor-pointer border px-2 py-1 font-mono text-[11px] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink-primary)]"
+              style={{
+                borderColor: 'var(--border-subtle)',
+                color: 'var(--ink-secondary)',
+              }}
+            >
+              {cmd}
+            </button>
+          ))}
+        </div>
+
+        <form
+          onSubmit={handleSubmit}
+          className="flex items-center gap-2 border-t px-4 py-3 font-mono text-xs"
+          style={{
+            backgroundColor: 'var(--bg-surface-2)',
+            borderColor: 'var(--border-subtle)',
+          }}
+        >
+          <span className="shrink-0 font-semibold" style={{ color: 'var(--signal-ok)' }}>
+            kazaki@soc-lab:~$
+          </span>
+          <input
+            ref={inputRef}
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="help"
+            aria-label="Enter console command"
+            className="w-full bg-transparent text-xs focus:outline-none"
+            style={{ color: 'var(--ink-primary)' }}
+          />
+        </form>
+      </div>
+    </div>
+  )
+}
