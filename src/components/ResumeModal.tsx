@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Printer, X } from 'lucide-react'
+import { Download, Printer, X } from 'lucide-react'
 import { Lang, PROFILE } from '../data/portfolioData'
 
 interface ResumeModalProps {
@@ -110,7 +110,7 @@ const FRENCH_CV = {
 
 const ENGLISH_ATS_CV = {
   subtitle: 'IT Networks, Systems Administration & SOC Cybersecurity',
-  contactLine: 'Casablanca, Morocco  |  +212 778 405 769  |  kacemzaaki@gmail.com  |  linkedin.com/in/kacem-zaki',
+  contactLine: 'Casablanca, Morocco  |  +212 778 405 769  |  kacemzaaki@gmail.com  |  linkedin.com/in/kacem-zaki  |  github.com/Kazakio  |  kazakio.github.io',
   summary:
     "Bachelor's student in Computer Networks & Security at EURELEC (Casablanca), holding a Specialized Technician Diploma (DTS) in Digital Infrastructure — Systems & Networks track (Honors / Mention Bien), currently interning in Systems & Networks at Soon Tech. Curious, autonomous, and methodical: when facing a technical issue, I research root causes, implement and validate fixes, and document procedures to accelerate future resolution. Seeking to grow hands-on networking, systems, and security skills within a professional IT team.",
   education: [
@@ -298,6 +298,19 @@ export function ResumeModal({ open, onClose, lang }: ResumeModalProps) {
                 FR
               </button>
             </div>
+
+            <a
+              href="/CV-Kacem-Zaki-EN-ATS.pdf"
+              download
+              className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 border px-3 py-1.5 font-mono text-[11px] font-semibold uppercase transition-colors hover:border-[var(--accent)]"
+              style={{
+                borderColor: 'var(--border-strong)',
+                color: 'var(--ink-primary)',
+              }}
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span>{lang === 'en' ? 'PDF' : 'PDF'}</span>
+            </a>
 
             <button
               type="button"
@@ -527,6 +540,7 @@ export function ResumeModal({ open, onClose, lang }: ResumeModalProps) {
                     <p>{PROFILE.phone}</p>
                     <p>{PROFILE.email}</p>
                     <p>linkedin.com/in/kacem-zaki</p>
+                    <p>github.com/Kazakio · kazakio.github.io</p>
                   </div>
                 </div>
                 <img

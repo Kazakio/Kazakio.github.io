@@ -468,6 +468,21 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
                 <p className="font-mono text-[11px] leading-relaxed" style={{ color: 'var(--ink-muted)' }}>
                   {activeProject.stack.join('  /  ')}
                 </p>
+                {activeProject.repoUrl && (
+                  <a
+                    href={activeProject.repoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-4 inline-flex min-h-[38px] items-center gap-2 border px-3.5 py-2 font-mono text-xs font-bold uppercase transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                    style={{
+                      borderColor: 'var(--border-strong)',
+                      color: 'var(--ink-primary)',
+                    }}
+                  >
+                    <span>{lang === 'en' ? 'View Verified Repository on GitHub' : 'Voir le Dépôt Vérifié sur GitHub'}</span>
+                    <ArrowUpRight className="h-4 w-4" style={{ color: 'var(--accent)' }} />
+                  </a>
+                )}
               </div>
             </div>
           </div>

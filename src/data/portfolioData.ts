@@ -53,6 +53,7 @@ export interface ProjectItem {
   stack: string[]
   codeLabel: string
   codeSnippet: string
+  repoUrl?: string
   schematicId:
     | 'ai-soc'
     | 'soc-lab'
@@ -728,31 +729,23 @@ USB-02 [FIRMWARE-CONSOLE]
     },
     outcomes: [
       {
-        en: 'Hardened Catalyst 3750 baseline: VLAN segmentation, SSHv2 crypto keys, and port security active',
-        fr: 'Configuration durcie sur Catalyst 3750 : VLANs, accès SSHv2 et port-security actifs',
+        en: 'Hardened Catalyst 3750/2960 baselines verified via cisco_audit.py (0/100 F -> 100/100 A across 19/19 L2 & SSHv2 controls)',
+        fr: 'Configurations Catalyst 3750/2960 durcies et auditées via cisco_audit.py (0/100 F -> 100/100 A sur 19 contrôles L2 & SSHv2)',
       },
       {
-        en: 'Repeatable GNS3 / EVE-NG / PNETLab lab templates ready for rapid troubleshooting drills',
-        fr: 'Modèles de labs réutilisables sous GNS3 / EVE-NG / PNETLab pour l’entraînement au dépannage',
+        en: 'Open-source Python auditors (cisco_audit.py, acl_lint.py, pcap_triage.py, net_preflight.py) enforced via GitHub Actions CI',
+        fr: 'Outils d’audit Python open-source (cisco_audit.py, acl_lint.py, pcap_triage.py, net_preflight.py) validés en continu par GitHub Actions',
       },
     ],
-    stack: ['Cisco IOS', 'Catalyst 3750', 'GNS3', 'EVE-NG', 'PNETLab', 'VLANs', 'STP', 'Port Security', 'SSH'],
-    codeLabel: 'catalyst-3750-baseline.ios',
-    codeSnippet: `hostname SW-CORE-3750
-ip domain-name lab.kazaki.local
-crypto key generate rsa modulus 2048
-ip ssh version 2
+    stack: ['Cisco IOS', 'Catalyst 3750', 'GNS3 / PNETLab', 'VLANs', 'Port Security', 'DHCP Snooping', 'DAI', 'Python CI'],
+    codeLabel: 'cisco_audit.py',
+    codeSnippet: `$ python tools/cisco_audit.py labs/03-switch-layer2-hardening/configs/SW-ACCESS.txt \\
+    --overlay labs/03-switch-layer2-hardening/security/hardening-SW-ACCESS.txt --role switch
 
-vlan 10
- name SOC_MGMT
-vlan 20
- name DMZ_SRV
-vlan 30
- name TEST_KALI
-
-line vty 0 4
- transport input ssh
- login local`,
+Cisco IOS Security Audit :: SW-ACCESS (SWITCH)
+Score  : 100/100  |  Grade: A  |  PASS: 19  FAIL: 0
+[PASS] SSHv2 · VTY ACL · Port Security · BPDU Guard · DHCP Snooping · DAI · Native VLAN 99`,
+    repoUrl: 'https://github.com/Kazakio/network-security-labs',
     schematicId: 'cisco-lab',
   },
   {
@@ -880,25 +873,22 @@ networks:
     },
     outcomes: [
       {
-        en: 'Reduced repetitive manual verification across lab hosts and alert delivery channels',
-        fr: 'Réduction des vérifications manuelles répétitives sur les hôtes de lab et les alertes',
+        en: 'Open-source security-preflight-kit: IDPI & secret sentinel, pre-push GitHub gate, Windows host auditor, and AI shell firewall',
+        fr: 'Suite open-source security-preflight-kit : scanner IDPI/secrets, garde pre-push GitHub, audit hôte Windows et pare-feu shell IA',
       },
       {
-        en: 'Combines native CLI scripting (Bash/PowerShell) with visual n8n webhook orchestration',
-        fr: 'Combine scripts CLI natifs (Bash/PowerShell) et orchestration visuelle par webhooks n8n',
+        en: 'Combines zero-dependency CLI scripts (Python/PowerShell/Node.js) with n8n workflows and GitHub Actions CI',
+        fr: 'Combine scripts CLI sans dépendance (Python/PowerShell/Node.js), workflows n8n et CI GitHub Actions',
       },
     ],
-    stack: ['Python', 'PowerShell', 'Bash', 'n8n', 'Docker', 'smtplib', 'Telegram API'],
-    codeLabel: 'health_probe.sh',
-    codeSnippet: `#!/usr/bin/env bash
-TARGETS=("10.10.0.1" "10.10.10.10" "10.10.20.12")
-for host in "\${TARGETS[@]}"; do
-  if ping -c 1 -W 1 "$host" >/dev/null 2>&1; then
-    printf "[UP]   %s\\n" "$host"
-  else
-    printf "[DOWN] %s — trigger alert\\n" "$host"
-  fi
-done`,
+    stack: ['Python', 'PowerShell', 'Node.js', 'Bash', 'n8n', 'GitHub Actions', 'Gitleaks', 'Telegram API'],
+    codeLabel: 'pre-push-gate.ps1',
+    codeSnippet: `PS> .\\scripts\\pre-push-gate.ps1 -RepoPath ..\\network-security-labs -Push
+[PASS] 1/5 Sensitive files (.env / .pem / .key / .pcap) clean
+[PASS] 2/5 Skill & Repo Sentinel: CRITICAL=0 HIGH=0 MEDIUM=0
+[PASS] 3/5 Unit tests + Gitleaks secret scan green
+[SHIP] Verified commit pushed cleanly to GitHub`,
+    repoUrl: 'https://github.com/Kazakio/security-preflight-kit',
     schematicId: 'ops-automation',
   },
 ]
