@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { FileText, Menu, Moon, Sun, Terminal, X } from 'lucide-react'
+import { ArrowUpRight, Menu, Moon, Sun, Terminal, X } from 'lucide-react'
 import { Lang, UI_COPY } from '../data/portfolioData'
 
 interface StealthNavProps {
@@ -9,7 +9,6 @@ interface StealthNavProps {
   onToggleTheme: () => void
   activeSection: string
   onOpenConsole: () => void
-  onOpenResume: () => void
 }
 
 const NAV_ITEMS: Array<{ id: string; num: string; key: keyof typeof UI_COPY.nav }> = [
@@ -29,7 +28,6 @@ export function StealthNav({
   onToggleTheme,
   activeSection,
   onOpenConsole,
-  onOpenResume,
 }: StealthNavProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
 
@@ -145,14 +143,13 @@ export function StealthNav({
             )}
           </button>
 
-          <button
-            type="button"
-            onClick={onOpenResume}
-            className="btn-chrome inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-bold sm:h-9 sm:px-4"
+          <a
+            href="#contact"
+            className="btn-chrome inline-flex h-8 cursor-pointer items-center gap-1 rounded-full px-3 text-xs font-bold whitespace-nowrap sm:h-9 sm:px-4"
           >
-            <FileText className="h-3.5 w-3.5" />
-            <span>CV</span>
-          </button>
+            <span>{UI_COPY.nav.contact[lang]}</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
 
           <button
             type="button"

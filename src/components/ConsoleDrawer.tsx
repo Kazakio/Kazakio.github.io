@@ -9,7 +9,6 @@ interface ConsoleDrawerProps {
   lang: Lang
   onSetLang: (next: Lang) => void
   onSetTheme: (next: 'dark' | 'light') => void
-  onOpenResume: () => void
 }
 
 interface LogLine {
@@ -18,7 +17,7 @@ interface LogLine {
   text: string
 }
 
-const QUICK_COMMANDS = ['help', 'whoami', 'show vlan', 'subnet 10.10.20.12/26', 'show projects', 'cat security.txt', 'open cv']
+const QUICK_COMMANDS = ['help', 'whoami', 'show vlan', 'subnet 10.10.20.12/26', 'show projects', 'show certs', 'cat security.txt']
 
 export function ConsoleDrawer({
   open,
@@ -26,7 +25,6 @@ export function ConsoleDrawer({
   lang,
   onSetLang,
   onSetTheme,
-  onOpenResume,
 }: ConsoleDrawerProps) {
   const [input, setInput] = useState('')
   const [lines, setLines] = useState<LogLine[]>([
@@ -98,7 +96,6 @@ export function ConsoleDrawer({
         { kind: 'out', text: '  ping kazaki       Contact reachability summary' },
         { kind: 'out', text: '  lang en | fr      Switch interface language' },
         { kind: 'out', text: '  theme dark|light  Switch color theme' },
-        { kind: 'out', text: '  open cv           Open print-ready 2026–2027 CV dossier' },
         { kind: 'out', text: '  clear             Clear console output' },
       ])
       return
@@ -189,7 +186,7 @@ export function ConsoleDrawer({
     if (cmd === 'ping kazaki') {
       pushLines([
         { kind: 'out', text: `PING kazaki.casablanca (${PROFILE.email}): 56 data bytes` },
-        { kind: 'out', text: `64 bytes from Casablanca, MA: phone=${PROFILE.phone} linkedin=/in/kacem-zaki github=/Kazakio` },
+        { kind: 'out', text: '64 bytes from Casablanca, MA: linkedin=/in/kacem-zaki github=/Kazakio' },
         { kind: 'accent', text: '--- 1 packet transmitted, 1 received, 0% packet loss ---' },
       ])
       return
@@ -210,8 +207,9 @@ export function ConsoleDrawer({
     }
 
     if (cmd === 'open cv' || cmd === 'export cv') {
-      onClose()
-      onOpenResume()
+      pushLines([
+        { kind: 'accent', text: 'Privacy policy: Full CV is shared privately upon request via #contact or LinkedIn.' },
+      ])
       return
     }
 

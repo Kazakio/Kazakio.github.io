@@ -10,7 +10,6 @@ export interface ProfileData {
   handle: string
   avatar: string
   location: BilingualText
-  phone: string
   email: string
   linkedin: string
   github: string
@@ -179,7 +178,6 @@ export const PROFILE: ProfileData = {
     en: 'Casablanca, Morocco',
     fr: 'Casablanca, Maroc',
   },
-  phone: '+212 778 405 769',
   email: 'kacemzaaki@gmail.com',
   linkedin: 'https://linkedin.com/in/kacem-zaki',
   github: 'https://github.com/Kazakio',

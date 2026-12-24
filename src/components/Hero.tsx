@@ -6,7 +6,6 @@ import { ObsidianFiberStage } from './ObsidianFiberStage'
 interface HeroProps {
   lang: Lang
   theme: 'dark' | 'light'
-  onOpenResume: () => void
 }
 
 interface FiberLayer {
@@ -84,7 +83,7 @@ function getCasablancaTime(): string {
   }
 }
 
-export function Hero({ lang, theme, onOpenResume }: HeroProps) {
+export function Hero({ lang, theme }: HeroProps) {
   const [activeId, setActiveId] = useState<string>('soc')
   const [casaTime, setCasaTime] = useState<string>(() => getCasablancaTime())
 
@@ -284,15 +283,16 @@ export function Hero({ lang, theme, onOpenResume }: HeroProps) {
                 <span>{lang === 'en' ? 'SOC Lab & CIDR Tool' : 'Lab SOC & Outil CIDR'}</span>
               </a>
 
-              <button
-                type="button"
-                onClick={onOpenResume}
-                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 px-2 text-sm font-semibold underline-offset-4 hover:underline"
+              <a
+                href={PROFILE.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-1.5 px-2 text-sm font-semibold underline-offset-4 hover:underline"
                 style={{ color: 'var(--accent)' }}
               >
-                <span>{lang === 'en' ? 'View CV (ATS & FR)' : 'Voir CV (FR & ATS)'}</span>
+                <span>{lang === 'en' ? 'GitHub Repos' : 'Dépôts GitHub'}</span>
                 <ArrowUpRight className="h-4 w-4" />
-              </button>
+              </a>
             </div>
           </div>
 

@@ -10,7 +10,6 @@ import { SkillsMatrix } from './components/SkillsMatrix'
 import { FieldNotesSection } from './components/FieldNotesSection'
 import { ContactSection } from './components/ContactSection'
 import { ConsoleDrawer } from './components/ConsoleDrawer'
-import { ResumeModal } from './components/ResumeModal'
 
 const SECTION_IDS = ['overview', 'projects', 'soc-lab', 'experience', 'skills', 'runbooks', 'contact']
 
@@ -28,7 +27,6 @@ export default function App() {
 
   const [activeSection, setActiveSection] = useState<string>('overview')
   const [consoleOpen, setConsoleOpen] = useState(false)
-  const [resumeOpen, setResumeOpen] = useState(false)
   const [showTopBtn, setShowTopBtn] = useState(false)
 
   useEffect(() => {
@@ -102,11 +100,10 @@ export default function App() {
         onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
         activeSection={activeSection}
         onOpenConsole={() => setConsoleOpen(true)}
-        onOpenResume={() => setResumeOpen(true)}
       />
 
       <main id="main-content" className="no-print">
-        <Hero lang={lang} theme={theme} onOpenResume={() => setResumeOpen(true)} />
+        <Hero lang={lang} theme={theme} />
         <ProjectsSection lang={lang} />
         <SocTopologySimulator lang={lang} />
         <ExperienceSection lang={lang} />
@@ -155,13 +152,6 @@ export default function App() {
             </a>
             <button
               type="button"
-              onClick={() => setResumeOpen(true)}
-              className="btn-stealth min-h-[36px] cursor-pointer rounded-full px-3.5 font-mono text-xs font-medium"
-            >
-              CV (ATS / FR)
-            </button>
-            <button
-              type="button"
               onClick={() => setConsoleOpen(true)}
               className="btn-stealth inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full px-3.5 font-mono text-xs font-medium"
             >
@@ -178,10 +168,7 @@ export default function App() {
         lang={lang}
         onSetLang={setLang}
         onSetTheme={setTheme}
-        onOpenResume={() => setResumeOpen(true)}
       />
-
-      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} lang={lang} />
 
       {showTopBtn && (
         <button

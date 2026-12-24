@@ -11,7 +11,7 @@ const WEB3FORMS_ACCESS_KEY = (
 )?.trim() ?? ''
 
 export function ContactSection({ lang }: ContactSectionProps) {
-  const [copiedKey, setCopiedKey] = useState<'email' | 'phone' | null>(null)
+  const [copiedEmail, setCopiedEmail] = useState(false)
   const [name, setName] = useState('')
   const [topic, setTopic] = useState('')
   const [message, setMessage] = useState('')
@@ -20,13 +20,13 @@ export function ContactSection({ lang }: ContactSectionProps) {
   const [serverNote, setServerNote] = useState<string | null>(null)
   const [validationError, setValidationError] = useState<string | null>(null)
 
-  const handleCopy = async (key: 'email' | 'phone', value: string) => {
+  const handleCopyEmail = async (value: string) => {
     try {
       await navigator.clipboard.writeText(value)
-      setCopiedKey(key)
-      window.setTimeout(() => setCopiedKey(null), 1800)
+      setCopiedEmail(true)
+      window.setTimeout(() => setCopiedEmail(false), 1800)
     } catch {
-      setCopiedKey(null)
+      setCopiedEmail(false)
     }
   }
 
@@ -185,32 +185,8 @@ export function ContactSection({ lang }: ContactSectionProps) {
                   {PROFILE.email}
                 </a>
               </div>
-              <button type="button" onClick={() => handleCopy('email', PROFILE.email)} className="btn-stealth inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 font-mono text-xs font-medium">
-                {copiedKey === 'email' ? (
-                  <>
-                    <Check className="h-3.5 w-3.5" style={{ color: 'var(--signal-ok)' }} />
-                    <span>{UI_COPY.contact.copied[lang]}</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5" />
-                    <span>{UI_COPY.contact.copy[lang]}</span>
-                  </>
-                )}
-              </button>
-            </div>
-
-            <div className="flex items-center justify-between gap-3 py-4" style={{ borderColor: 'var(--border-subtle)' }}>
-              <div className="min-w-0">
-                <p className="font-mono text-xs uppercase" style={{ color: 'var(--ink-muted)' }}>
-                  {lang === 'en' ? 'Phone' : 'Téléphone'}
-                </p>
-                <a href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`} className="mt-1 block font-mono text-sm font-semibold hover:text-[var(--accent)] sm:text-base" style={{ color: 'var(--ink-primary)' }}>
-                  {PROFILE.phone}
-                </a>
-              </div>
-              <button type="button" onClick={() => handleCopy('phone', PROFILE.phone)} className="btn-stealth inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 font-mono text-xs font-medium">
-                {copiedKey === 'phone' ? (
+              <button type="button" onClick={() => handleCopyEmail(PROFILE.email)} className="btn-stealth inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 font-mono text-xs font-medium">
+                {copiedEmail ? (
                   <>
                     <Check className="h-3.5 w-3.5" style={{ color: 'var(--signal-ok)' }} />
                     <span>{UI_COPY.contact.copied[lang]}</span>

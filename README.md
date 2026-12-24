@@ -9,9 +9,9 @@ Built with **React 19**, **TypeScript**, **Vite 6**, and **Tailwind CSS v4** in 
 - **Interactive Optical Defense Path** (`FortiGate VM / 200D` · `Catalyst 3750` · `VLAN 10 SOC` · `VLAN 20 DMZ`)
 - **Engineering Project Dossiers** with adaptive SVG network diagrams, copyable configs/code, and direct links to public repos (`soc-shield-triage`, `network-security-labs`, `security-preflight-kit`)
 - **Dual-Mode SOC & Network Lab**: interactive packet-trace simulation (`Baseline`, `Nmap Scan`, `Hydra SSH`) + live **IPv4 CIDR & Cisco Wildcard Calculator**
-- **Bilingual 1-Page CVs**: separate exact **EN (ATS)** and **FR** printable sheets + matching downloadable PDFs
-- **Direct-to-Inbox Contact Form** (no visitor email field required, FormSubmit AJAX + `mailto:` fallback) + **1-Tap `.vcf` Contact Card**
-- **Interactive CLI Inspector (`Ctrl+K`)** (`whoami`, `show vlan`, `subnet <cidr>`, `cat security.txt`, `open cv`)
+- **Privacy-First Portfolio**: showcases technical projects, labs, runbooks, and certifications publicly while keeping full CV & personal phone private (shared upon request via Contact)
+- **Direct-to-Inbox Contact Form** (no visitor email field required, Web3Forms / FormSubmit + `mailto:` fallback) + **1-Tap `.vcf` Contact Card**
+- **Interactive CLI Inspector (`Ctrl+K`)** (`whoami`, `show vlan`, `subnet <cidr>`, `cat security.txt`, `show projects`)
 - **Production Readiness**: OpenGraph / LinkedIn preview card (`og-preview.png`), JSON-LD `Person` schema, RFC 9116 `/.well-known/security.txt`, and automated GitHub Pages deployment (`.github/workflows/deploy-pages.yml`)
 
 ## Local Development
