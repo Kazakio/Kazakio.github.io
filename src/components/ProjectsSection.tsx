@@ -1,8 +1,6 @@
-import { MouseEvent, useEffect, useState } from 'react'
-import { ArrowUpRight, Check, Copy, X } from 'lucide-react'
-import { Lang, PROJECTS, ProjectCategory, ProjectItem, UI_COPY } from '../data/portfolioData'
-import { BlueprintPlateArt } from './BlueprintPlateArt'
-import { Reveal } from './Reveal'
+import { useState } from 'react'
+import { Check, CheckCircle2, Code2, Copy, Cpu, Layers } from 'lucide-react'
+import { Lang, PROJECTS, ProjectCategory, UI_COPY } from '../data/portfolioData'
 
 interface ProjectsSectionProps {
   lang: Lang
@@ -10,12 +8,12 @@ interface ProjectsSectionProps {
 
 type FilterOption = 'all' | ProjectCategory
 
-const FILTERS: Array<{ id: FilterOption; labelKey: keyof typeof UI_COPY.projects }> = [
-  { id: 'all', labelKey: 'all' },
-  { id: 'soc', labelKey: 'soc' },
-  { id: 'networking', labelKey: 'networking' },
-  { id: 'systems', labelKey: 'systems' },
-  { id: 'automation', labelKey: 'automation' },
+const FILTERS: Array<{ id: FilterOption; short: string; labelKey: keyof typeof UI_COPY.projects }> = [
+  { id: 'all', short: 'ALL', labelKey: 'all' },
+  { id: 'soc', short: 'SOC', labelKey: 'soc' },
+  { id: 'networking', short: 'NET', labelKey: 'networking' },
+  { id: 'systems', short: 'SYS', labelKey: 'systems' },
+  { id: 'automation', short: 'AUTO', labelKey: 'automation' },
 ]
 
 function formatProjectPeriod(period: string, lang: Lang): string {
@@ -23,62 +21,135 @@ function formatProjectPeriod(period: string, lang: Lang): string {
   return period.replace('April ', 'Avril ')
 }
 
-function extractYear(period: string): string {
-  const match = period.match(/\d{4}/)
-  return match ? match[0] : period
-}
+function CartridgeVisual({ id }: { id: (typeof PROJECTS)[number]['schematicId'] }) {
+  return (
+    <svg viewBox="0 0 540 124" className="h-[112px] w-full" aria-hidden="true">
+      {/* Subtle OLED telemetry grid */}
+      <line x1="0" y1="62" x2="540" y2="62" stroke="#1E2532" strokeWidth="1" strokeDasharray="3 4" />
+      <line x1="180" y1="0" x2="180" y2="124" stroke="#1E2532" strokeWidth="1" strokeDasharray="3 4" />
+      <line x1="360" y1="0" x2="360" y2="124" stroke="#1E2532" strokeWidth="1" strokeDasharray="3 4" />
 
-function ProjectVisual({ project, lang }: { project: ProjectItem; lang: Lang }) {
-  if (project.image) {
-    return (
-      <div className="aspect-[16/10] w-full overflow-hidden">
-        <img
-          src={project.image}
-          alt={project.title[lang]}
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-        />
-      </div>
-    )
-  }
-  if (project.schematicId === 'soc-lab') {
-    return <BlueprintPlateArt variant="soc-rack" />
-  }
-  if (project.schematicId === 'usb-kit') {
-    return <BlueprintPlateArt variant="usb-kit" />
-  }
-  return null
+      {id === 'ai-soc' && (
+        <g>
+          <path d="M 136 62 L 194 62 M 346 62 L 392 36 M 346 62 L 392 88" fill="none" stroke="#4D79FF" strokeWidth="1.6" />
+          <rect x="20" y="34" width="116" height="56" rx="6" fill="#12151B" stroke="#313B4D" />
+          <text x="78" y="58" textAnchor="middle" fill="#F2F4F8" fontSize="11" fontFamily="var(--font-mono)" fontWeight="600">WAZUH SIEM</text>
+          <text x="78" y="75" textAnchor="middle" fill="#727D91" fontSize="9" fontFamily="var(--font-mono)">alerts.json</text>
+
+          <rect x="194" y="24" width="152" height="76" rx="8" fill="#12151B" stroke="#4D79FF" strokeWidth="1.6" />
+          <circle cx="332" cy="38" r="3" fill="#34D399" />
+          <text x="270" y="54" textAnchor="middle" fill="#6E95FF" fontSize="12" fontFamily="var(--font-mono)" fontWeight="600">AI SOC AGENT</text>
+          <text x="270" y="72" textAnchor="middle" fill="#A6B0C2" fontSize="9.5" fontFamily="var(--font-mono)">Triage + Playbook</text>
+          <text x="270" y="88" textAnchor="middle" fill="#727D91" fontSize="8.5" fontFamily="var(--font-mono)">Python / n8n</text>
+
+          <rect x="392" y="16" width="128" height="38" rx="6" fill="#12151B" stroke="#34D399" />
+          <text x="456" y="39" textAnchor="middle" fill="#F2F4F8" fontSize="10" fontFamily="var(--font-mono)">THEHIVE CASE</text>
+
+          <rect x="392" y="70" width="128" height="38" rx="6" fill="#12151B" stroke="#FBBF24" />
+          <text x="456" y="93" textAnchor="middle" fill="#F2F4F8" fontSize="10" fontFamily="var(--font-mono)">TELEGRAM BOT</text>
+        </g>
+      )}
+
+      {id === 'soc-lab' && (
+        <g>
+          <path d="M 134 62 L 182 62 M 298 62 L 352 26 M 298 62 L 352 62 M 298 62 L 352 98" fill="none" stroke="#4D79FF" strokeWidth="1.6" />
+          <rect x="20" y="36" width="114" height="52" rx="6" fill="#12151B" stroke="#FBBF24" />
+          <text x="77" y="58" textAnchor="middle" fill="#F2F4F8" fontSize="10.5" fontFamily="var(--font-mono)" fontWeight="600">FORTIGATE VM</text>
+          <text x="77" y="74" textAnchor="middle" fill="#727D91" fontSize="8.8" fontFamily="var(--font-mono)">ACL + Syslog</text>
+
+          <rect x="182" y="36" width="116" height="52" rx="6" fill="#12151B" stroke="#4D79FF" />
+          <text x="240" y="58" textAnchor="middle" fill="#F2F4F8" fontSize="10.5" fontFamily="var(--font-mono)" fontWeight="600">CATALYST 3750</text>
+          <text x="240" y="74" textAnchor="middle" fill="#727D91" fontSize="8.8" fontFamily="var(--font-mono)">802.1Q Trunk</text>
+
+          <rect x="352" y="10" width="168" height="30" rx="5" fill="#12151B" stroke="#34D399" />
+          <text x="436" y="29" textAnchor="middle" fill="#F2F4F8" fontSize="9.5" fontFamily="var(--font-mono)">VLAN 10 · WAZUH / ELK</text>
+
+          <rect x="352" y="47" width="168" height="30" rx="5" fill="#12151B" stroke="#4D79FF" />
+          <text x="436" y="66" textAnchor="middle" fill="#F2F4F8" fontSize="9.5" fontFamily="var(--font-mono)">VLAN 20 · ZABBIX / DMZ</text>
+
+          <rect x="352" y="84" width="168" height="30" rx="5" fill="#12151B" stroke="#F87171" />
+          <text x="436" y="103" textAnchor="middle" fill="#F2F4F8" fontSize="9.5" fontFamily="var(--font-mono)">VLAN 30 · KALI DRILLS</text>
+        </g>
+      )}
+
+      {id === 'usb-kit' && (
+        <g>
+          <rect x="26" y="20" width="228" height="84" rx="7" fill="#12151B" stroke="#4D79FF" />
+          <text x="44" y="44" fill="#6E95FF" fontSize="10" fontFamily="var(--font-mono)" fontWeight="600">DRIVE 01 // VENTOY MULTIBOOT</text>
+          <text x="44" y="66" fill="#F2F4F8" fontSize="11" fontFamily="var(--font-mono)">Windows · Ubuntu Rescue · MemTest</text>
+          <text x="44" y="86" fill="#727D91" fontSize="9" fontFamily="var(--font-mono)">Zero-Reflash Workstation Recovery</text>
+
+          <rect x="286" y="20" width="228" height="84" rx="7" fill="#12151B" stroke="#34D399" />
+          <text x="304" y="44" fill="#34D399" fontSize="10" fontFamily="var(--font-mono)" fontWeight="600">DRIVE 02 // FIRMWARE &amp; CONSOLE</text>
+          <text x="304" y="66" fill="#F2F4F8" fontSize="11" fontFamily="var(--font-mono)">FTDI · Prolific · CH341 · PuTTY</text>
+          <text x="304" y="86" fill="#727D91" fontSize="9" fontFamily="var(--font-mono)">Tftpd32 · UEFI Shell · 9600-8-N-1</text>
+        </g>
+      )}
+
+      {id === 'cisco-lab' && (
+        <g>
+          <rect x="34" y="24" width="472" height="76" rx="7" fill="#12151B" stroke="#313B4D" strokeWidth="1.4" />
+          <text x="52" y="46" fill="#F2F4F8" fontSize="11" fontFamily="var(--font-mono)" fontWeight="600">SW-CORE-3750 // GNS3 · EVE-NG · PNETLAB</text>
+          <text x="52" y="62" fill="#727D91" fontSize="9" fontFamily="var(--font-mono)">SSHv2 · STP · Inter-VLAN Routing · Port Security Max 2</text>
+          {Array.from({ length: 14 }).map((_, i) => {
+            const x = 52 + i * 31
+            const color = i < 4 ? '#34D399' : i < 9 ? '#4D79FF' : i < 12 ? '#FBBF24' : '#313B4D'
+            return (
+              <g key={i}>
+                <circle cx={x + 10} cy="73" r="2.2" fill={color} />
+                <rect x={x} y="78" width="20" height="14" rx="2" fill="#0B0D10" stroke={color} />
+              </g>
+            )
+          })}
+        </g>
+      )}
+
+      {(id === 'ad-redteam' || id === 'esxi-virt' || id === 'ops-automation') && (
+        <g>
+          <path d="M 176 62 L 214 62 M 326 62 L 364 62" fill="none" stroke="#4D79FF" strokeWidth="1.6" />
+          <rect x="30" y="32" width="146" height="60" rx="6" fill="#12151B" stroke="#313B4D" />
+          <text x="103" y="58" textAnchor="middle" fill="#F2F4F8" fontSize="10.5" fontFamily="var(--font-mono)" fontWeight="600">
+            {id === 'ad-redteam' ? 'AD DS + GPO' : id === 'esxi-virt' ? 'VMWARE ESXI' : 'PY / PS1 / BASH'}
+          </text>
+          <text x="103" y="75" textAnchor="middle" fill="#727D91" fontSize="9" fontFamily="var(--font-mono)">
+            {id === 'ad-redteam' ? 'DNS · DHCP · OUs' : id === 'esxi-virt' ? 'iSCSI · NFS' : 'CLI Tooling'}
+          </text>
+
+          <rect x="214" y="32" width="112" height="60" rx="6" fill="#12151B" stroke="#4D79FF" />
+          <text x="270" y="58" textAnchor="middle" fill="#6E95FF" fontSize="10.5" fontFamily="var(--font-mono)" fontWeight="600">
+            {id === 'ad-redteam' ? 'RED TEAM' : id === 'esxi-virt' ? 'SNAPSHOTS' : 'N8N FLOWS'}
+          </text>
+          <text x="270" y="75" textAnchor="middle" fill="#727D91" fontSize="9" fontFamily="var(--font-mono)">
+            {id === 'ad-redteam' ? 'CMC CTF' : id === 'esxi-virt' ? 'vSphere Lab' : 'Webhooks'}
+          </text>
+
+          <rect x="364" y="32" width="146" height="60" rx="6" fill="#12151B" stroke="#34D399" />
+          <text x="437" y="58" textAnchor="middle" fill="#F2F4F8" fontSize="10.5" fontFamily="var(--font-mono)" fontWeight="600">
+            {id === 'ad-redteam' ? 'HARDENING' : id === 'esxi-virt' ? 'DOCKER / AZURE' : 'TELEMETRY'}
+          </text>
+          <text x="437" y="75" textAnchor="middle" fill="#727D91" fontSize="9" fontFamily="var(--font-mono)">
+            {id === 'ad-redteam' ? 'Audit Baseline' : id === 'esxi-virt' ? 'Containers' : 'Telegram / SMTP'}
+          </text>
+        </g>
+      )}
+    </svg>
+  )
 }
 
 export function ProjectsSection({ lang }: ProjectsSectionProps) {
   const [filter, setFilter] = useState<FilterOption>('all')
-  const [activeProject, setActiveProject] = useState<ProjectItem | null>(null)
+  const [selectedId, setSelectedId] = useState<string>(PROJECTS[0].id)
+  const [oledTab, setOledTab] = useState<'architecture' | 'code'>('architecture')
   const [copiedCode, setCopiedCode] = useState(false)
 
-  const featured = PROJECTS.filter((p) => p.featured)
-  const leadProject = featured[0]
-  const secondaryFeatured = featured.slice(1, 3)
-
-  const archiveList =
+  const filtered =
     filter === 'all' ? PROJECTS : PROJECTS.filter((project) => project.category === filter)
 
-  useEffect(() => {
-    if (!activeProject) return
-    const prevOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActiveProject(null)
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => {
-      document.body.style.overflow = prevOverflow
-      window.removeEventListener('keydown', onKeyDown)
-    }
-  }, [activeProject])
+  const loaded = filtered.find((p) => p.id === selectedId) ?? filtered[0] ?? PROJECTS[0]
 
-  const openProject = (project: ProjectItem) => {
+  const handleSelectCartridge = (id: string) => {
+    setSelectedId(id)
     setCopiedCode(false)
-    setActiveProject(project)
   }
 
   const handleCopySnippet = async (snippet: string) => {
@@ -91,175 +162,34 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
     }
   }
 
-  const handlePlatePointer = (e: MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect()
-    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`)
-    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`)
-  }
-
   return (
-    <section
-      id="projects"
-      aria-labelledby="projects-heading"
-      className="scroll-mt-24 border-b py-16 sm:py-22 lg:scroll-mt-8"
-      style={{ borderColor: 'var(--border-subtle)' }}
-    >
-      <div className="mx-auto max-w-[1160px] px-4 sm:px-8 lg:px-12">
-        {/* Section Header */}
-        <div className="mb-12 grid grid-cols-1 gap-6 xl:grid-cols-12 xl:items-end">
-          <div className="xl:col-span-3">
-            <p className="font-mono text-xs font-semibold tracking-wider uppercase" style={{ color: 'var(--accent)' }}>
-              {lang === 'en' ? 'P02 / Selected Works' : 'P02 / Projets Choisis'}
-            </p>
-          </div>
-          <div className="xl:col-span-9">
-            <h2
-              id="projects-heading"
-              className="text-3xl font-extrabold tracking-tight uppercase sm:text-5xl"
-              style={{ color: 'var(--ink-primary)' }}
-            >
-              {lang === 'en' ? 'Built in the Lab. Proven in the Field.' : 'Conçus en Lab. Éprouvés sur le Terrain.'}
-            </h2>
-            <p className="mt-3 max-w-[62ch] text-sm leading-relaxed sm:text-base" style={{ color: 'var(--ink-secondary)' }}>
-              {UI_COPY.projects.subtitle[lang]}
-            </p>
-          </div>
-        </div>
-
-        {/* PLATE I — Crown Octagram AI SOC Sculpture Feature */}
-        {leadProject && (
-          <Reveal>
-            <article
-              className="group mb-12 grid cursor-pointer grid-cols-1 gap-6 border-t pt-8 xl:grid-cols-12 xl:gap-10"
-              style={{ borderColor: 'var(--border-subtle)' }}
-              onClick={() => openProject(leadProject)}
-            >
-              <div
-                onMouseMove={handlePlatePointer}
-                className="plate-sheen overflow-hidden border xl:col-span-7"
-                style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--bg-surface)' }}
-              >
-                <ProjectVisual project={leadProject} lang={lang} />
+    <section id="projects" aria-labelledby="projects-heading" className="scroll-mt-24 py-6 sm:py-10">
+      <div className="mx-auto max-w-[1320px] px-3 sm:px-6 lg:px-8">
+        <div className="chassis-panel overflow-hidden rounded-2xl p-4 sm:p-6">
+          {/* Module Header + Filter Keys */}
+          <div className="mb-5 flex flex-col gap-4 border-b pb-5 lg:flex-row lg:items-end lg:justify-between" style={{ borderColor: 'var(--border-subtle)' }}>
+            <div>
+              <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase" style={{ color: 'var(--accent)' }}>
+                <span className="screw-mark" aria-hidden="true" />
+                <span>{lang === 'en' ? 'MODULE 01 // CARTRIDGE WORKS DECK' : 'MODULE 01 // BANQUE DE PROJETS'}</span>
               </div>
-
-              <div className="flex flex-col justify-between xl:col-span-5">
-                <div>
-                  <div className="flex items-center justify-between font-mono text-xs" style={{ color: 'var(--ink-muted)' }}>
-                    <span className="font-semibold" style={{ color: 'var(--accent)' }}>
-                      PLATE {leadProject.indexNum}
-                    </span>
-                    <span>{formatProjectPeriod(leadProject.period, lang)}</span>
-                  </div>
-                  <p className="mt-4 font-mono text-[11px] uppercase" style={{ color: 'var(--ink-muted)' }}>
-                    {leadProject.context[lang]}
-                  </p>
-                  <h3
-                    className="mt-2 text-2xl font-extrabold tracking-tight transition-colors group-hover:text-[var(--accent)] sm:text-3xl"
-                    style={{ color: 'var(--ink-primary)' }}
-                  >
-                    {leadProject.title[lang]}
-                  </h3>
-                  <p className="mt-4 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--ink-secondary)' }}>
-                    {leadProject.description[lang]}
-                  </p>
-                </div>
-
-                <div className="mt-6 border-t pt-4" style={{ borderColor: 'var(--border-subtle)' }}>
-                  <p className="font-mono text-[11px] leading-relaxed" style={{ color: 'var(--ink-muted)' }}>
-                    {leadProject.stack.join(' / ')}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      openProject(leadProject)
-                    }}
-                    className="mt-4 inline-flex min-h-[42px] cursor-pointer items-center gap-2 font-mono text-xs font-bold uppercase transition-colors hover:text-[var(--accent)]"
-                    style={{ color: 'var(--ink-primary)' }}
-                  >
-                    <span>{UI_COPY.projects.inspectCase[lang]}</span>
-                    <ArrowUpRight className="h-4 w-4" style={{ color: 'var(--accent)' }} />
-                  </button>
-                </div>
-              </div>
-            </article>
-          </Reveal>
-        )}
-
-        {/* PLATES II & III — Cyanotype Architectural Elevation Drawings */}
-        <Reveal delayMs={80}>
-          <div
-            className="mb-14 grid grid-cols-1 gap-10 border-t pt-10 md:grid-cols-2"
-            style={{ borderColor: 'var(--border-subtle)' }}
-          >
-            {secondaryFeatured.map((project) => (
-              <article
-                key={project.id}
-                className="group flex cursor-pointer flex-col"
-                onClick={() => openProject(project)}
+              <h2
+                id="projects-heading"
+                className="mt-1.5 text-2xl font-extrabold tracking-tight sm:text-4xl"
+                style={{ color: 'var(--ink-primary)' }}
               >
-                <div
-                  onMouseMove={handlePlatePointer}
-                  className="plate-sheen overflow-hidden border"
-                  style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--bg-surface)' }}
-                >
-                  <ProjectVisual project={project} lang={lang} />
-                </div>
-
-                <div className="mt-4 flex items-center justify-between font-mono text-xs" style={{ color: 'var(--ink-muted)' }}>
-                  <span className="font-semibold" style={{ color: 'var(--accent)' }}>
-                    PLATE {project.indexNum}
-                  </span>
-                  <span>{formatProjectPeriod(project.period, lang)}</span>
-                </div>
-
-                <p className="mt-2 font-mono text-[11px] uppercase" style={{ color: 'var(--ink-muted)' }}>
-                  {project.context[lang]}
-                </p>
-
-                <h3
-                  className="mt-1.5 text-xl font-extrabold tracking-tight transition-colors group-hover:text-[var(--accent)] sm:text-2xl"
-                  style={{ color: 'var(--ink-primary)' }}
-                >
-                  {project.title[lang]}
-                </h3>
-
-                <p className="mt-2.5 flex-1 text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                  {project.tagline[lang]}
-                </p>
-
-                <div className="mt-4 flex items-center justify-between border-t pt-3" style={{ borderColor: 'var(--border-subtle)' }}>
-                  <span className="truncate pr-4 font-mono text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-                    {project.stack.slice(0, 4).join(' / ')}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      openProject(project)
-                    }}
-                    className="inline-flex shrink-0 cursor-pointer items-center gap-1 font-mono text-xs font-bold uppercase"
-                    style={{ color: 'var(--accent)' }}
-                  >
-                    <span>{lang === 'en' ? 'Dossier' : 'Détail'}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              </article>
-            ))}
-          </div>
-        </Reveal>
-
-        {/* Engraved Complete Engineering Schedule (01–07) */}
-        <div>
-          <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <p className="font-mono text-xs font-semibold uppercase" style={{ color: 'var(--ink-muted)' }}>
-              {lang === 'en' ? 'Complete Engineering Archive (01–07)' : 'Archive Technique Complète (01–07)'}
-            </p>
+                {UI_COPY.projects.title[lang]}
+              </h2>
+              <p className="mt-1.5 max-w-[62ch] text-sm" style={{ color: 'var(--ink-secondary)' }}>
+                {lang === 'en'
+                  ? 'Select any numbered hardware cartridge to inspect its live architecture, verified outcomes, and representative code.'
+                  : 'Sélectionnez une cartouche numérotée pour charger son architecture, ses résultats validés et son code.'}
+              </p>
+            </div>
 
             <div
               role="tablist"
-              aria-label={lang === 'en' ? 'Filter project archive' : 'Filtrer les projets'}
+              aria-label={lang === 'en' ? 'Filter project cartridges' : 'Filtrer les projets'}
               className="flex flex-wrap gap-1.5"
             >
               {FILTERS.map((item) => {
@@ -270,13 +200,16 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
                     role="tab"
                     type="button"
                     aria-selected={active}
-                    onClick={() => setFilter(item.id)}
-                    className="min-h-[38px] cursor-pointer border px-3 py-1 font-mono text-[11px] font-semibold uppercase transition-colors"
-                    style={{
-                      backgroundColor: active ? 'var(--accent)' : 'transparent',
-                      borderColor: active ? 'var(--accent)' : 'var(--border-subtle)',
-                      color: active ? 'var(--accent-ink)' : 'var(--ink-secondary)',
+                    onClick={() => {
+                      setFilter(item.id)
+                      const nextList = item.id === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === item.id)
+                      if (nextList[0] && !nextList.some((p) => p.id === selectedId)) {
+                        setSelectedId(nextList[0].id)
+                      }
                     }}
+                    className={`min-h-[38px] cursor-pointer rounded-md px-3 py-1.5 font-mono text-[11px] font-semibold uppercase ${
+                      active ? 'hw-key-accent' : 'hw-key'
+                    }`}
                   >
                     {UI_COPY.projects[item.labelKey][lang]}
                   </button>
@@ -285,209 +218,218 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
             </div>
           </div>
 
-          <div className="divide-y border-y" style={{ borderColor: 'var(--border-subtle)' }}>
-            {archiveList.map((project) => (
-              <button
-                key={project.id}
-                type="button"
-                onClick={() => openProject(project)}
-                className="group grid w-full cursor-pointer grid-cols-12 items-baseline gap-x-3 gap-y-2 py-5 text-left transition-colors hover:bg-[var(--bg-surface)] sm:px-3"
-                style={{ borderColor: 'var(--border-subtle)' }}
-              >
-                <span
-                  className="col-span-2 font-mono text-xs font-semibold sm:col-span-1"
-                  style={{ color: 'var(--accent)' }}
-                >
-                  {project.indexNum}
-                </span>
-
-                <span className="col-span-10 sm:col-span-5">
-                  <span
-                    className="block text-base font-bold transition-transform duration-200 group-hover:translate-x-1 sm:text-lg"
-                    style={{ fontFamily: 'var(--font-display)', color: 'var(--ink-primary)' }}
+          {/* TWO-BAY CARTRIDGE BANK + RECESSED OLED ENGINEERING MONITOR */}
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5">
+            {/* LEFT BAY: Tactile Hardware Cartridge Rack */}
+            <div className="flex flex-col gap-2 lg:col-span-5" role="listbox" aria-label="Project cartridges">
+              {filtered.map((project) => {
+                const active = project.id === loaded.id
+                return (
+                  <button
+                    key={project.id}
+                    type="button"
+                    role="option"
+                    aria-selected={active}
+                    onClick={() => handleSelectCartridge(project.id)}
+                    className="group flex min-h-[68px] w-full cursor-pointer items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-all"
+                    style={{
+                      backgroundColor: active ? 'var(--bg-surface)' : 'var(--bg-surface-2)',
+                      borderColor: active ? 'var(--accent)' : 'var(--border-subtle)',
+                      boxShadow: active ? 'var(--keycap-shadow)' : 'none',
+                    }}
                   >
-                    {project.title[lang]}
-                  </span>
-                  <span className="mt-0.5 block text-xs sm:hidden" style={{ color: 'var(--ink-muted)' }}>
-                    {project.context[lang]} — {formatProjectPeriod(project.period, lang)}
-                  </span>
-                </span>
+                    <div className="flex min-w-0 items-start gap-3">
+                      <span
+                        className="mt-0.5 inline-flex h-7 w-9 shrink-0 items-center justify-center rounded font-mono text-xs font-bold"
+                        style={{
+                          backgroundColor: active ? 'var(--accent)' : 'var(--bg-chassis)',
+                          color: active ? 'var(--accent-ink)' : 'var(--ink-secondary)',
+                        }}
+                      >
+                        {project.indexNum}
+                      </span>
+                      <div className="min-w-0">
+                        <p
+                          className="truncate text-sm font-bold sm:text-[15px]"
+                          style={{ fontFamily: 'var(--font-display)', color: 'var(--ink-primary)' }}
+                        >
+                          {project.title[lang]}
+                        </p>
+                        <p className="mt-0.5 truncate font-mono text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+                          {project.context[lang]}
+                        </p>
+                      </div>
+                    </div>
 
-                <span
-                  className="hidden text-xs sm:col-span-4 sm:block"
-                  style={{ color: 'var(--ink-secondary)' }}
+                    <div className="flex shrink-0 flex-col items-end gap-1">
+                      <span
+                        aria-hidden="true"
+                        className="h-2 w-2 rounded-full"
+                        style={{ backgroundColor: active ? 'var(--signal-ok)' : 'var(--border-strong)' }}
+                      />
+                      <span className="font-mono text-[10px]" style={{ color: 'var(--ink-muted)' }}>
+                        {formatProjectPeriod(project.period, lang)}
+                      </span>
+                    </div>
+                  </button>
+                )
+              })}
+            </div>
+
+            {/* RIGHT BAY: Recessed Obsidian OLED Engineering Monitor */}
+            <div className="oled-screen flex flex-col justify-between overflow-hidden rounded-xl lg:col-span-7">
+              <div>
+                {/* OLED Top Status Header */}
+                <div
+                  className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-3 sm:px-6"
+                  style={{ borderColor: 'var(--oled-border)', backgroundColor: 'var(--oled-surface)' }}
                 >
-                  {project.stack.slice(0, 4).join(' / ')}
-                </span>
+                  <div className="flex items-center gap-2 font-mono text-[11px]">
+                    <span className="h-2 w-2 rounded-full" style={{ backgroundColor: 'var(--signal-ok)' }} />
+                    <span style={{ color: '#6E95FF' }}>CART-{loaded.indexNum} LOADED</span>
+                    <span style={{ color: 'var(--oled-muted)' }}>//</span>
+                    <span style={{ color: 'var(--oled-secondary)' }}>{loaded.status[lang]}</span>
+                  </div>
 
-                <span
-                  className="hidden text-right font-mono text-xs sm:col-span-1 sm:block"
-                  style={{ color: 'var(--ink-muted)' }}
-                >
-                  {extractYear(project.period)}
-                </span>
+                  {/* OLED Sub-View Switch */}
+                  <div className="inline-flex rounded border p-0.5" style={{ borderColor: 'var(--oled-border)' }}>
+                    <button
+                      type="button"
+                      onClick={() => setOledTab('architecture')}
+                      className="inline-flex min-h-[28px] cursor-pointer items-center gap-1.5 rounded px-2.5 font-mono text-[10px] font-semibold uppercase"
+                      style={{
+                        backgroundColor: oledTab === 'architecture' ? 'var(--accent)' : 'transparent',
+                        color: oledTab === 'architecture' ? '#FFFFFF' : 'var(--oled-secondary)',
+                      }}
+                    >
+                      <Layers className="h-3 w-3" />
+                      <span>{lang === 'en' ? 'Specs' : 'Détails'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setOledTab('code')}
+                      className="inline-flex min-h-[28px] cursor-pointer items-center gap-1.5 rounded px-2.5 font-mono text-[10px] font-semibold uppercase"
+                      style={{
+                        backgroundColor: oledTab === 'code' ? 'var(--accent)' : 'transparent',
+                        color: oledTab === 'code' ? '#FFFFFF' : 'var(--oled-secondary)',
+                      }}
+                    >
+                      <Code2 className="h-3 w-3" />
+                      <span>{loaded.codeLabel}</span>
+                    </button>
+                  </div>
+                </div>
 
-                <span className="hidden justify-end sm:col-span-1 sm:flex">
-                  <ArrowUpRight
-                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    style={{ color: 'var(--accent)' }}
-                  />
-                </span>
-              </button>
-            ))}
+                {/* Live OLED Vector Architecture Banner */}
+                <div className="border-b px-3 py-3 sm:px-5" style={{ borderColor: 'var(--oled-border)' }}>
+                  <CartridgeVisual id={loaded.schematicId} />
+                </div>
+
+                {/* OLED Content Body */}
+                <div className="p-5 sm:p-6">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="text-xl font-extrabold sm:text-2xl" style={{ color: 'var(--oled-ink)' }}>
+                      {loaded.title[lang]}
+                    </h3>
+                    <span className="font-mono text-xs" style={{ color: 'var(--oled-muted)' }}>
+                      {formatProjectPeriod(loaded.period, lang)}
+                    </span>
+                  </div>
+
+                  {oledTab === 'architecture' ? (
+                    <div className="mt-4 space-y-5">
+                      <p className="text-sm leading-relaxed" style={{ color: 'var(--oled-secondary)' }}>
+                        {loaded.description[lang]}
+                      </p>
+
+                      <div className="border-t pt-4" style={{ borderColor: 'var(--oled-border)' }}>
+                        <p className="font-mono text-[11px] font-semibold uppercase" style={{ color: '#6E95FF' }}>
+                          {UI_COPY.projects.architecture[lang]}
+                        </p>
+                        <p className="mt-1.5 text-sm leading-relaxed" style={{ color: 'var(--oled-secondary)' }}>
+                          {loaded.architectureNotes[lang]}
+                        </p>
+                      </div>
+
+                      <div className="border-t pt-4" style={{ borderColor: 'var(--oled-border)' }}>
+                        <p className="font-mono text-[11px] font-semibold uppercase" style={{ color: 'var(--signal-ok)' }}>
+                          {UI_COPY.projects.outcomes[lang]}
+                        </p>
+                        <ul className="mt-2 space-y-2">
+                          {loaded.outcomes.map((outcome, idx) => (
+                            <li
+                              key={idx}
+                              className="flex items-start gap-2.5 text-sm leading-relaxed"
+                              style={{ color: 'var(--oled-ink)' }}
+                            >
+                              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" style={{ color: 'var(--signal-ok)' }} />
+                              <span>{outcome[lang]}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="mt-4 space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 font-mono text-xs" style={{ color: '#6E95FF' }}>
+                          <Cpu className="h-3.5 w-3.5" />
+                          <span>{loaded.codeLabel}</span>
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleCopySnippet(loaded.codeSnippet)}
+                          className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded border px-2.5 font-mono text-[11px] uppercase transition-colors hover:border-[#6E95FF]"
+                          style={{ borderColor: 'var(--oled-border)', color: 'var(--oled-secondary)' }}
+                        >
+                          {copiedCode ? (
+                            <>
+                              <Check className="h-3.5 w-3.5" style={{ color: 'var(--signal-ok)' }} />
+                              <span>{UI_COPY.contact.copied[lang]}</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="h-3.5 w-3.5" />
+                              <span>{UI_COPY.contact.copy[lang]}</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+
+                      <pre
+                        className="overflow-x-auto rounded-lg border p-4 font-mono text-xs leading-relaxed"
+                        style={{
+                          backgroundColor: '#060709',
+                          borderColor: 'var(--oled-border)',
+                          color: '#D5DEED',
+                        }}
+                      >
+                        <code>{loaded.codeSnippet}</code>
+                      </pre>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* OLED Footer Stack Bar */}
+              <div
+                className="flex flex-wrap items-center gap-1.5 border-t px-5 py-3.5 sm:px-6"
+                style={{ borderColor: 'var(--oled-border)', backgroundColor: 'var(--oled-surface)' }}
+              >
+                {loaded.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded border px-2 py-0.5 font-mono text-[10px]"
+                    style={{ borderColor: 'var(--oled-border)', color: 'var(--oled-secondary)' }}
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>
-
-      {/* Architectural Side Dossier Drawer */}
-      {activeProject && (
-        <div
-          className="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-xs"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="project-drawer-title"
-          onClick={() => setActiveProject(null)}
-        >
-          <div
-            className="sheet-enter flex h-full w-full max-w-[680px] flex-col border-l"
-            style={{
-              backgroundColor: 'var(--bg-canvas)',
-              borderColor: 'var(--border-strong)',
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div
-              className="flex items-start justify-between gap-4 border-b px-5 py-4 sm:px-7"
-              style={{ borderColor: 'var(--border-subtle)' }}
-            >
-              <div>
-                <p className="font-mono text-xs font-semibold uppercase" style={{ color: 'var(--accent)' }}>
-                  DOSSIER {activeProject.indexNum} / {formatProjectPeriod(activeProject.period, lang)}
-                </p>
-                <h3
-                  id="project-drawer-title"
-                  className="mt-1 text-xl font-extrabold sm:text-2xl"
-                  style={{ color: 'var(--ink-primary)' }}
-                >
-                  {activeProject.title[lang]}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveProject(null)}
-                className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center border transition-colors hover:border-[var(--accent)]"
-                style={{ borderColor: 'var(--border-subtle)', color: 'var(--ink-primary)' }}
-                aria-label={lang === 'en' ? 'Close project dossier' : 'Fermer le dossier'}
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <div className="flex-1 space-y-7 overflow-y-auto px-5 py-6 sm:px-7">
-              {(activeProject.image || activeProject.schematicId === 'soc-lab' || activeProject.schematicId === 'usb-kit') && (
-                <div className="overflow-hidden border" style={{ borderColor: 'var(--border-strong)' }}>
-                  <ProjectVisual project={activeProject} lang={lang} />
-                </div>
-              )}
-
-              <div>
-                <p className="font-mono text-[11px] uppercase" style={{ color: 'var(--ink-muted)' }}>
-                  {activeProject.context[lang]} — {activeProject.status[lang]}
-                </p>
-                <p className="mt-3 text-base leading-relaxed" style={{ color: 'var(--ink-primary)' }}>
-                  {activeProject.description[lang]}
-                </p>
-              </div>
-
-              <div className="border-t pt-5" style={{ borderColor: 'var(--border-subtle)' }}>
-                <h4 className="font-mono text-xs font-semibold uppercase" style={{ color: 'var(--accent)' }}>
-                  {UI_COPY.projects.architecture[lang]}
-                </h4>
-                <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                  {activeProject.architectureNotes[lang]}
-                </p>
-              </div>
-
-              <div className="border-t pt-5" style={{ borderColor: 'var(--border-subtle)' }}>
-                <h4 className="font-mono text-xs font-semibold uppercase" style={{ color: 'var(--accent)' }}>
-                  {UI_COPY.projects.outcomes[lang]}
-                </h4>
-                <ul className="mt-3 space-y-2.5">
-                  {activeProject.outcomes.map((outcome, idx) => (
-                    <li
-                      key={idx}
-                      className="flex items-start gap-3 text-sm leading-relaxed"
-                      style={{ color: 'var(--ink-secondary)' }}
-                    >
-                      <span className="mt-1 font-mono text-[11px] font-semibold" style={{ color: 'var(--accent)' }}>
-                        0{idx + 1}
-                      </span>
-                      <span>{outcome[lang]}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="border-t pt-5" style={{ borderColor: 'var(--border-subtle)' }}>
-                <div className="mb-2.5 flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-semibold uppercase" style={{ color: 'var(--ink-primary)' }}>
-                    {activeProject.codeLabel}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => handleCopySnippet(activeProject.codeSnippet)}
-                    className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 border px-2.5 font-mono text-[11px] uppercase transition-colors hover:border-[var(--accent)]"
-                    style={{ borderColor: 'var(--border-subtle)', color: 'var(--ink-secondary)' }}
-                  >
-                    {copiedCode ? (
-                      <>
-                        <Check className="h-3.5 w-3.5" style={{ color: 'var(--signal-ok)' }} />
-                        <span>{UI_COPY.contact.copied[lang]}</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5" />
-                        <span>{UI_COPY.contact.copy[lang]}</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-                <pre
-                  className="overflow-x-auto border p-4 font-mono text-xs leading-relaxed"
-                  style={{
-                    backgroundColor: 'var(--bg-surface)',
-                    borderColor: 'var(--border-subtle)',
-                    color: 'var(--ink-secondary)',
-                  }}
-                >
-                  <code>{activeProject.codeSnippet}</code>
-                </pre>
-              </div>
-
-              <div className="border-t pt-5" style={{ borderColor: 'var(--border-subtle)' }}>
-                <p className="font-mono text-[11px] leading-relaxed" style={{ color: 'var(--ink-muted)' }}>
-                  {activeProject.stack.join('  /  ')}
-                </p>
-                {activeProject.repoUrl && (
-                  <a
-                    href={activeProject.repoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-4 inline-flex min-h-[38px] items-center gap-2 border px-3.5 py-2 font-mono text-xs font-bold uppercase transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                    style={{
-                      borderColor: 'var(--border-strong)',
-                      color: 'var(--ink-primary)',
-                    }}
-                  >
-                    <span>{lang === 'en' ? 'View Verified Repository on GitHub' : 'Voir le Dépôt Vérifié sur GitHub'}</span>
-                    <ArrowUpRight className="h-4 w-4" style={{ color: 'var(--accent)' }} />
-                  </a>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   )
 }

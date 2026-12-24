@@ -1,278 +1,352 @@
-import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ArrowDownRight, ArrowUpRight, Move3d } from 'lucide-react'
 import { Lang, METHODOLOGY, PROFILE, UI_COPY } from '../data/portfolioData'
-import { AstrolabeCanvas } from './AstrolabeCanvas'
+import { Prism3DCanvas, SignalMode } from './Prism3DCanvas'
 
 interface HeroProps {
   lang: Lang
-  theme: 'dark' | 'light'
   onOpenResume: () => void
 }
 
-export function Hero({ lang, theme, onOpenResume }: HeroProps) {
-  return (
-    <section id="overview" className="relative scroll-mt-24 overflow-hidden lg:scroll-mt-0">
-      {/* Blueprint Astrolabe Hero Stage */}
-      <div
-        className="blueprint-drafting relative min-h-[calc(100svh-6rem)] border-b lg:min-h-[96svh]"
-        style={{ borderColor: 'var(--border-subtle)' }}
-      >
-        <AstrolabeCanvas theme={theme} />
+function getCasablancaTime(): string {
+  try {
+    return new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Africa/Casablanca',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+    }).format(new Date())
+  } catch {
+    return '--:--:--'
+  }
+}
 
-        <div className="relative z-10 mx-auto flex min-h-[calc(100svh-6rem)] max-w-[1160px] flex-col justify-between px-4 pt-7 pb-8 sm:px-8 sm:pt-10 lg:min-h-[96svh] lg:px-12 lg:pt-12 lg:pb-10">
-          {/* Top Blueprint Drawing Plate Titleblock */}
-          <div
-            className="rise-1 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b pb-4 font-mono text-[11px]"
-            style={{ borderColor: 'var(--border-subtle)', color: 'var(--ink-muted)' }}
-          >
-            <span>DWG NO. KZ-2026 // 33.5731° N, 7.5898° W</span>
-            <span className="inline-flex items-center gap-2" style={{ color: 'var(--ink-secondary)' }}>
-              <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: 'var(--signal-ok)' }} />
-              {PROFILE.availability[lang]}
-            </span>
+export function Hero({ lang, onOpenResume }: HeroProps) {
+  const [signalMode, setSignalMode] = useState<SignalMode>('nominal')
+  const [activeStepIdx, setActiveStepIdx] = useState(0)
+  const [casaTime, setCasaTime] = useState<string>(() => getCasablancaTime())
+
+  useEffect(() => {
+    const id = window.setInterval(() => setCasaTime(getCasablancaTime()), 1000)
+    return () => window.clearInterval(id)
+  }, [])
+
+  const activeStep = METHODOLOGY[activeStepIdx] ?? METHODOLOGY[0]
+
+  return (
+    <section id="overview" className="scroll-mt-24 pt-5 pb-8 sm:pt-7 sm:pb-12">
+      <div className="mx-auto max-w-[1320px] px-3 sm:px-6 lg:px-8">
+        {/* MAIN MILLED CHASSIS ENCLOSURE */}
+        <div className="chassis-panel panel-enter overflow-hidden rounded-2xl p-3 sm:p-5">
+          {/* Chassis Top Screw & Model Plate Strip */}
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-1">
+            <div className="flex items-center gap-2.5">
+              <span className="screw-mark" aria-hidden="true" />
+              <span className="font-mono text-[11px] font-semibold tracking-wider uppercase" style={{ color: 'var(--ink-secondary)' }}>
+                MODEL KZ-01 // NETWORKING &amp; SOC FIELD INSTRUMENT
+              </span>
+            </div>
+            <div className="flex items-center gap-3 font-mono text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+              <span>CASABLANCA · {casaTime} GMT</span>
+              <span className="screw-mark" aria-hidden="true" />
+            </div>
           </div>
 
-          {/* Center Monumental Composition */}
-          <div className="my-auto py-10 sm:py-12">
-            <div className="grid grid-cols-1 items-center gap-10 xl:grid-cols-12 xl:gap-12">
-              <div className="rise-2 xl:col-span-8">
-                <p
-                  className="mb-3 font-mono text-xs font-semibold tracking-[0.14em] uppercase"
-                  style={{ color: 'var(--accent)' }}
-                >
-                  {lang === 'en'
-                    ? 'Blueprint Dossier · Networking & Cyber Defense'
-                    : 'Dossier Technique · Réseaux & Cyberdéfense'}
-                </p>
+          {/* BAY 00 — WIDE RECESSED PANORAMIC OLED 3D STAGE */}
+          <div className="oled-screen relative overflow-hidden rounded-xl">
+            {/* Live Interactive 3D Prism & Oscilloscope */}
+            <div className="h-[340px] w-full sm:h-[395px] lg:h-[430px]">
+              <Prism3DCanvas mode={signalMode} />
+            </div>
 
-                <h1
-                  className="font-extrabold tracking-[-0.04em] uppercase"
+            {/* Crisp Glass HUD Overlay — Left Identity Plane */}
+            <div className="pointer-events-none absolute inset-0 flex flex-col justify-between p-4 sm:p-7 lg:p-9">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase" style={{ color: 'var(--oled-secondary)' }}>
+                  <span
+                    className="h-2 w-2 rounded-full"
+                    style={{
+                      backgroundColor:
+                        signalMode === 'alert'
+                          ? 'var(--signal-crit)'
+                          : signalMode === 'inspect'
+                            ? 'var(--signal-warn)'
+                            : 'var(--signal-ok)',
+                    }}
+                  />
+                  <span>
+                    {signalMode === 'alert'
+                      ? 'CH-A: IDS ALERT SIMULATION'
+                      : signalMode === 'inspect'
+                        ? 'CH-A: DEEP PACKET INSPECT'
+                        : 'CH-A: SEGMENTED FABRIC NOMINAL'}
+                  </span>
+                </span>
+
+                <span className="inline-flex items-center gap-1.5 rounded border px-2 py-0.5 font-mono text-[10px] uppercase"
                   style={{
-                    fontFamily: 'var(--font-display)',
-                    fontSize: 'clamp(2.75rem, 7.2vw, 6.4rem)',
-                    lineHeight: 0.92,
-                    color: 'var(--ink-primary)',
+                    borderColor: 'var(--oled-border)',
+                    backgroundColor: 'rgba(11, 13, 16, 0.72)',
+                    color: 'var(--oled-secondary)',
                   }}
                 >
-                  Kacem
-                  <br />
-                  Zaki
-                </h1>
+                  <Move3d className="h-3 w-3" style={{ color: 'var(--accent)' }} />
+                  <span>{lang === 'en' ? 'Drag 3D Prism' : 'Pivoter en 3D'}</span>
+                </span>
+              </div>
 
-                <p
-                  className="mt-6 max-w-[56ch] text-base leading-relaxed sm:text-lg"
-                  style={{ color: 'var(--ink-secondary)' }}
-                >
-                  {PROFILE.summary[lang]}
+              <div className="max-w-lg">
+                <p className="font-mono text-xs font-medium tracking-wider uppercase" style={{ color: '#6E95FF' }}>
+                  {lang === 'en'
+                    ? 'IT Networks · Systems Admin · SOC Defense'
+                    : 'Réseaux IT · Systèmes · Défense SOC'}
                 </p>
+                <h1
+                  className="mt-1.5 font-extrabold tracking-tight"
+                  style={{
+                    fontFamily: 'var(--font-display)',
+                    fontSize: 'clamp(2.35rem, 6.2vw, 4.65rem)',
+                    lineHeight: 0.94,
+                    color: 'var(--oled-ink)',
+                  }}
+                >
+                  Kacem Zaki
+                </h1>
+                <p
+                  className="mt-3 hidden max-w-[44ch] text-sm leading-relaxed sm:block"
+                  style={{ color: 'var(--oled-secondary)' }}
+                >
+                  {lang === 'en'
+                    ? 'Segmented Cisco & FortiGate networks, Wazuh + ELK SOC labs, Windows/Linux systems, and an AI-assisted incident triage agent.'
+                    : 'Réseaux segmentés Cisco & FortiGate, labs SOC Wazuh + ELK, administration Windows/Linux et agent de triage d’incidents par IA.'}
+                </p>
+              </div>
 
-                {/* Brass & Blueprint Actions */}
-                <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
-                  <a
-                    href="#projects"
-                    className="inline-flex min-h-[46px] items-center gap-2.5 px-5 py-2.5 font-mono text-xs font-bold tracking-wider uppercase transition-opacity hover:opacity-90"
-                    style={{
-                      backgroundColor: 'var(--accent)',
-                      color: 'var(--accent-ink)',
-                    }}
-                  >
-                    <span>{UI_COPY.hero.viewProjects[lang]}</span>
-                    <ArrowDownRight className="h-4 w-4" />
-                  </a>
+              {/* Bottom OLED Bezel Controls (Interactive Pointer Events Restored) */}
+              <div className="pointer-events-auto flex flex-wrap items-center justify-between gap-2 pb-5 sm:pb-6">
+                <div
+                  role="group"
+                  aria-label="3D OLED signal mode"
+                  className="inline-flex rounded-md border p-0.5"
+                  style={{
+                    backgroundColor: 'rgba(11, 13, 16, 0.85)',
+                    borderColor: 'var(--oled-border)',
+                  }}
+                >
+                  {(
+                    [
+                      { id: 'nominal', label: 'NOMINAL' },
+                      { id: 'inspect', label: 'INSPECT' },
+                      { id: 'alert', label: 'ALERT' },
+                    ] as const
+                  ).map((item) => {
+                    const active = signalMode === item.id
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => setSignalMode(item.id)}
+                        className="min-h-[32px] cursor-pointer rounded px-2.5 font-mono text-[10px] font-semibold uppercase transition-colors"
+                        style={{
+                          backgroundColor: active ? 'var(--accent)' : 'transparent',
+                          color: active ? '#FFFFFF' : 'var(--oled-secondary)',
+                        }}
+                      >
+                        {item.label}
+                      </button>
+                    )
+                  })}
+                </div>
 
-                  <a
-                    href="#soc-lab"
-                    className="inline-flex min-h-[46px] items-center gap-2 border px-5 py-2.5 font-mono text-xs font-semibold tracking-wider uppercase transition-colors hover:border-[var(--accent)]"
-                    style={{
-                      backgroundColor: 'color-mix(in srgb, var(--bg-surface) 82%, transparent)',
-                      borderColor: 'var(--border-strong)',
-                      color: 'var(--ink-primary)',
-                    }}
-                  >
-                    <span>
-                      {lang === 'en' ? 'SOC Lab & CIDR Tool' : 'Lab SOC & Outil CIDR'}
-                    </span>
-                  </a>
+                <span className="hidden font-mono text-[10px] sm:inline" style={{ color: 'var(--oled-muted)' }}>
+                  VLAN 10 SOC · VLAN 20 DMZ · VLAN 30 TEST · OSC 60HZ
+                </span>
+              </div>
+            </div>
+          </div>
 
-                  <button
-                    type="button"
-                    onClick={onOpenResume}
-                    className="inline-flex min-h-[46px] cursor-pointer items-center gap-1.5 border-b px-1 py-2 font-mono text-xs font-semibold uppercase transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                    style={{
-                      borderColor: 'var(--border-strong)',
-                      color: 'var(--ink-secondary)',
-                    }}
-                  >
-                    <span>{lang === 'en' ? 'CV (ATS & FR)' : 'CV (FR & ATS)'}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </button>
+          {/* LOWER 3-BAY MODULAR MACHINED CHASSIS DECK */}
+          <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-12">
+            {/* BAY 01 — Natural Portrait & Engineer Profile */}
+            <div
+              className="flex flex-col justify-between rounded-xl border p-4 sm:p-5 lg:col-span-5"
+              style={{
+                backgroundColor: 'var(--bg-surface)',
+                borderColor: 'var(--border-subtle)',
+              }}
+            >
+              <div className="flex items-start gap-4">
+                <img
+                  src={PROFILE.avatar}
+                  alt={PROFILE.name}
+                  width={82}
+                  height={94}
+                  className="h-[92px] w-[80px] shrink-0 rounded-lg border object-cover object-top"
+                  style={{ borderColor: 'var(--border-strong)' }}
+                />
+                <div className="min-w-0">
+                  <p className="font-mono text-[10px] font-semibold uppercase" style={{ color: 'var(--accent)' }}>
+                    BAY 01 // OPERATOR PROFILE
+                  </p>
+                  <p className="mt-1.5 text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+                    {PROFILE.summary[lang]}
+                  </p>
                 </div>
               </div>
 
-              {/* Chamfered Octagonal Cyanotype Portrait Medallion */}
-              <figure className="rise-3 group mx-auto w-full max-w-[290px] sm:max-w-[310px] xl:col-span-4 xl:mx-0 xl:ml-auto">
-                <div className="relative p-2.5">
-                  {/* Machined brass registration corner brackets */}
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-0 left-0 h-4 w-4 border-t-2 border-l-2"
-                    style={{ borderColor: 'var(--accent)' }}
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-0 right-0 h-4 w-4 border-t-2 border-r-2"
-                    style={{ borderColor: 'var(--accent)' }}
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2"
-                    style={{ borderColor: 'var(--accent)' }}
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute right-0 bottom-0 h-4 w-4 border-r-2 border-b-2"
-                    style={{ borderColor: 'var(--accent)' }}
-                  />
+              <div className="mt-4 flex flex-wrap items-center gap-2 border-t pt-3.5" style={{ borderColor: 'var(--border-subtle)' }}>
+                <a
+                  href={PROFILE.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hw-key inline-flex min-h-[38px] items-center gap-1.5 rounded-md px-3 font-mono text-xs font-semibold"
+                >
+                  <span>GitHub</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
+                </a>
+                <a
+                  href={PROFILE.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hw-key inline-flex min-h-[38px] items-center gap-1.5 rounded-md px-3 font-mono text-xs font-semibold"
+                >
+                  <span>LinkedIn</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
+                </a>
+                <button
+                  type="button"
+                  onClick={onOpenResume}
+                  className="hw-key-accent inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-md px-3.5 font-mono text-xs font-semibold uppercase"
+                >
+                  <span>{lang === 'en' ? 'CV (ATS & FR)' : 'CV (FR & ATS)'}</span>
+                </button>
+              </div>
+            </div>
 
-                  <div
-                    className="chamfer-plate overflow-hidden border p-1.5"
-                    style={{
-                      backgroundColor: 'var(--bg-surface)',
-                      borderColor: 'var(--border-strong)',
-                    }}
-                  >
-                    <div className="chamfer-plate aspect-[4/4.6] w-full overflow-hidden">
-                      <img
-                        src={PROFILE.avatar}
-                        alt={PROFILE.name}
-                        width={310}
-                        height={356}
-                        className="portrait-cyanotype h-full w-full object-cover object-top"
-                      />
-                    </div>
+            {/* BAY 02 — Active Assignment & Direct Routing */}
+            <div
+              className="flex flex-col justify-between rounded-xl border p-4 sm:p-5 lg:col-span-4"
+              style={{
+                backgroundColor: 'var(--bg-surface)',
+                borderColor: 'var(--border-subtle)',
+              }}
+            >
+              <div>
+                <p className="font-mono text-[10px] font-semibold uppercase" style={{ color: 'var(--accent)' }}>
+                  BAY 02 // ACTIVE ASSIGNMENT
+                </p>
+
+                <dl className="mt-3 space-y-2.5 text-xs">
+                  <div className="flex items-baseline justify-between gap-2 border-b pb-2" style={{ borderColor: 'var(--border-subtle)' }}>
+                    <dt className="font-mono uppercase" style={{ color: 'var(--ink-muted)' }}>
+                      {lang === 'en' ? 'Internship' : 'Stage'}
+                    </dt>
+                    <dd className="text-right font-semibold" style={{ color: 'var(--ink-primary)' }}>
+                      Soon Tech — Casablanca
+                    </dd>
                   </div>
+                  <div className="flex items-baseline justify-between gap-2 border-b pb-2" style={{ borderColor: 'var(--border-subtle)' }}>
+                    <dt className="font-mono uppercase" style={{ color: 'var(--ink-muted)' }}>
+                      {lang === 'en' ? 'Degree' : 'Formation'}
+                    </dt>
+                    <dd className="text-right font-semibold" style={{ color: 'var(--ink-primary)' }}>
+                      EURELEC Bachelor (Bac+3)
+                    </dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-2 border-b pb-2" style={{ borderColor: 'var(--border-subtle)' }}>
+                    <dt className="font-mono uppercase" style={{ color: 'var(--ink-muted)' }}>
+                      {lang === 'en' ? 'Capstone' : 'Projet'}
+                    </dt>
+                    <dd className="text-right font-semibold" style={{ color: 'var(--ink-primary)' }}>
+                      {lang === 'en' ? 'Autonomous AI SOC Agent' : 'Agent SOC Autonome IA'}
+                    </dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-2">
+                    <dt className="font-mono uppercase" style={{ color: 'var(--ink-muted)' }}>
+                      {lang === 'en' ? 'Previous' : 'Précédent'}
+                    </dt>
+                    <dd className="text-right font-semibold" style={{ color: 'var(--ink-primary)' }}>
+                      ARES MAROC (SOC Lab PFE)
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div className="mt-4 grid grid-cols-2 gap-2 pt-2">
+                <a
+                  href="#projects"
+                  className="hw-key-accent inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-md px-3 font-mono text-[11px] font-semibold uppercase"
+                >
+                  <span>{UI_COPY.hero.viewProjects[lang]}</span>
+                  <ArrowDownRight className="h-3.5 w-3.5" />
+                </a>
+                <a
+                  href="#soc-lab"
+                  className="hw-key inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-md px-3 font-mono text-[11px] font-semibold uppercase"
+                >
+                  <span>{lang === 'en' ? 'SOC & CIDR' : 'Lab & CIDR'}</span>
+                </a>
+              </div>
+            </div>
+
+            {/* BAY 03 — Interactive 4-Key Operating Loop Module */}
+            <div
+              className="flex flex-col justify-between rounded-xl border p-4 sm:p-5 md:col-span-2 lg:col-span-3"
+              style={{
+                backgroundColor: 'var(--bg-surface)',
+                borderColor: 'var(--border-subtle)',
+              }}
+            >
+              <div>
+                <div className="flex items-center justify-between">
+                  <p className="font-mono text-[10px] font-semibold uppercase" style={{ color: 'var(--accent)' }}>
+                    BAY 03 // METHOD LOOP
+                  </p>
+                  <span className="font-mono text-[10px]" style={{ color: 'var(--ink-muted)' }}>
+                    {activeStep.step}/04
+                  </span>
                 </div>
 
-                <figcaption
-                  className="mt-2.5 flex items-center justify-between px-1 font-mono text-[10px] tracking-wider uppercase"
-                  style={{ color: 'var(--ink-muted)' }}
-                >
-                  <span>FIG. I // KACEM ZAKI</span>
-                  <span className="inline-flex items-center gap-3">
-                    <a
-                      href={PROFILE.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline-offset-4 hover:text-[var(--accent)] hover:underline"
-                      style={{ color: 'var(--ink-secondary)' }}
-                    >
-                      GITHUB ↗
-                    </a>
-                    <a
-                      href={PROFILE.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline-offset-4 hover:text-[var(--accent)] hover:underline"
-                      style={{ color: 'var(--ink-secondary)' }}
-                    >
-                      LINKEDIN ↗
-                    </a>
-                  </span>
-                </figcaption>
-              </figure>
-            </div>
-          </div>
+                {/* Tactile 4-Key Hardware Step Selector */}
+                <div className="mt-3 grid grid-cols-4 gap-1.5" role="tablist" aria-label="Operating methodology steps">
+                  {METHODOLOGY.map((step, idx) => {
+                    const active = idx === activeStepIdx
+                    return (
+                      <button
+                        key={step.step}
+                        role="tab"
+                        type="button"
+                        aria-selected={active}
+                        onClick={() => setActiveStepIdx(idx)}
+                        className="flex h-10 cursor-pointer flex-col items-center justify-center rounded-md border font-mono text-xs font-bold transition-all"
+                        style={{
+                          backgroundColor: active ? 'var(--accent)' : 'var(--bg-chassis)',
+                          borderColor: active ? 'var(--accent)' : 'var(--border-strong)',
+                          color: active ? 'var(--accent-ink)' : 'var(--ink-primary)',
+                        }}
+                      >
+                        {step.step}
+                      </button>
+                    )
+                  })}
+                </div>
 
-          {/* Blueprint Dimension Footer Strip */}
-          <div
-            className="rise-3 grid grid-cols-2 gap-4 border-t pt-5 sm:grid-cols-4"
-            style={{ borderColor: 'var(--border-subtle)' }}
-          >
-            <div>
-              <p className="font-mono text-[10px] uppercase" style={{ color: 'var(--ink-muted)' }}>
-                {lang === 'en' ? 'Active Capstone' : 'Projet de Licence'}
-              </p>
-              <p className="mt-1 text-xs font-semibold sm:text-sm" style={{ color: 'var(--ink-primary)' }}>
-                {lang === 'en' ? 'Autonomous AI SOC Agent' : 'Agent SOC Autonome IA'}
-              </p>
-            </div>
-            <div>
-              <p className="font-mono text-[10px] uppercase" style={{ color: 'var(--ink-muted)' }}>
-                {lang === 'en' ? 'Current Internship' : 'Stage Actuel'}
-              </p>
-              <p className="mt-1 text-xs font-semibold sm:text-sm" style={{ color: 'var(--ink-primary)' }}>
-                Soon Tech — Casablanca
-              </p>
-            </div>
-            <div>
-              <p className="font-mono text-[10px] uppercase" style={{ color: 'var(--ink-muted)' }}>
-                {lang === 'en' ? 'Core Infrastructure' : 'Infrastructure'}
-              </p>
-              <p className="mt-1 text-xs font-semibold sm:text-sm" style={{ color: 'var(--ink-primary)' }}>
-                Cisco · FortiGate · Wazuh · ELK
-              </p>
-            </div>
-            <div>
-              <p className="font-mono text-[10px] uppercase" style={{ color: 'var(--ink-muted)' }}>
-                {lang === 'en' ? 'Direct Dispatch' : 'Contact Direct'}
-              </p>
-              <a
-                href={`mailto:${PROFILE.email}`}
-                className="mt-1 block truncate font-mono text-xs font-semibold underline-offset-4 hover:underline sm:text-sm"
-                style={{ color: 'var(--accent)' }}
-              >
-                {PROFILE.email}
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
+                {/* Mini Recessed OLED Readout for Active Step */}
+                <div className="oled-screen mt-3 rounded-lg p-3.5">
+                  <div className="flex items-center justify-between font-mono text-[10px]">
+                    <span style={{ color: '#6E95FF' }}>{activeStep.title[lang].toUpperCase()}</span>
+                    <span style={{ color: 'var(--oled-muted)' }}>{activeStep.artifact}</span>
+                  </div>
+                  <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--oled-secondary)' }}>
+                    {activeStep.description[lang]}
+                  </p>
+                </div>
+              </div>
 
-      {/* Editorial Manifesto & 4-Step Method Rail */}
-      <div className="border-b" style={{ borderColor: 'var(--border-subtle)' }}>
-        <div className="mx-auto max-w-[1160px] px-4 py-14 sm:px-8 sm:py-20 lg:px-12">
-          <div className="grid grid-cols-1 gap-8 xl:grid-cols-12">
-            <div className="xl:col-span-3">
-              <p className="font-mono text-xs font-semibold tracking-wider uppercase" style={{ color: 'var(--accent)' }}>
-                {lang === 'en' ? '00 / Operating Principle' : '00 / Méthode'}
-              </p>
-              <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--ink-muted)' }}>
-                {lang === 'en'
-                  ? 'Every verified fix becomes repeatable operational documentation.'
-                  : 'Chaque panne résolue devient une procédure documentée.'}
-              </p>
-            </div>
-
-            <div className="xl:col-span-9">
-              <blockquote
-                className="font-editorial text-2xl leading-[1.24] italic sm:text-3xl lg:text-[2.35rem]"
-                style={{ color: 'var(--ink-primary)' }}
-              >
+              <p className="mt-3 text-[11px] leading-snug italic" style={{ color: 'var(--ink-muted)' }}>
                 “{PROFILE.philosophyQuote[lang]}”
-              </blockquote>
-
-              <ol
-                className="mt-10 grid grid-cols-1 gap-7 border-t pt-8 sm:grid-cols-2 xl:grid-cols-4"
-                style={{ borderColor: 'var(--border-subtle)' }}
-              >
-                {METHODOLOGY.map((item) => (
-                  <li key={item.step} className="flex flex-col">
-                    <div className="flex items-baseline justify-between gap-2">
-                      <span className="font-mono text-xs font-semibold" style={{ color: 'var(--accent)' }}>
-                        {item.step}
-                      </span>
-                      <span className="font-mono text-[10px]" style={{ color: 'var(--ink-muted)' }}>
-                        {item.artifact}
-                      </span>
-                    </div>
-                    <h2 className="mt-2 text-base font-bold uppercase" style={{ color: 'var(--ink-primary)' }}>
-                      {item.title[lang]}
-                    </h2>
-                    <p className="mt-1.5 text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                      {item.description[lang]}
-                    </p>
-                  </li>
-                ))}
-              </ol>
+              </p>
             </div>
           </div>
         </div>

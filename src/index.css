@@ -2,53 +2,76 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --font-display: 'Syne', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Fraunces', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Light Mode — Illuminated Architectural Vellum & Prussian Ink */
-  --bg-canvas: #EEF2F7;
-  --bg-surface: #F8FAFC;
-  --bg-surface-2: #E2E9F2;
-  --border-subtle: rgba(10, 26, 54, 0.14);
-  --border-strong: rgba(10, 26, 54, 0.30);
+  /* Flagship Studio Titanium Mode (Bead-Blasted Warm Titanium + Recessed Obsidian OLED) */
+  --bg-canvas: #D8DAD5;
+  --bg-chassis: #E4E5E0;
+  --bg-surface: #ECECE8;
+  --bg-surface-2: #CFD1CB;
+  --border-subtle: #B9BBB4;
+  --border-strong: #8F928A;
 
-  --ink-primary: #0A1A36;
-  --ink-secondary: #2C4164;
-  --ink-muted: #50668A;
+  --ink-primary: #141619;
+  --ink-secondary: #383C42;
+  --ink-muted: #565B63;
 
-  --accent: #9F6210;
-  --accent-soft: rgba(159, 98, 16, 0.12);
+  /* Recessed Obsidian OLED Instrument Window (Always crisp deep dark glass) */
+  --oled-bg: #0B0D10;
+  --oled-surface: #12151B;
+  --oled-border: #252B36;
+  --oled-ink: #F2F4F8;
+  --oled-secondary: #A6B0C2;
+  --oled-muted: #727D91;
+
+  /* Anodized Electric Signal Cobalt Keycap Accent */
+  --accent: #1E4FFF;
+  --accent-soft: rgba(30, 79, 255, 0.12);
   --accent-ink: #FFFFFF;
-  --signal-ok: #0F766E;
-  --signal-warn: #B45309;
-  --signal-crit: #C23A2B;
+  --signal-ok: #10B981;
+  --signal-warn: #F59E0B;
+  --signal-crit: #EF4444;
 
-  --grid-hairline: rgba(10, 26, 54, 0.055);
-  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --bevel-top: rgba(255, 255, 255, 0.65);
+  --bevel-bottom: rgba(20, 22, 25, 0.14);
+  --oled-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.72), 0 1px 0 rgba(255, 255, 255, 0.55);
+  --keycap-shadow: 0 2px 0 rgba(20, 22, 25, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  --ease-hw: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .dark {
-  /* Flagship Mode — Prussian Architectural Blueprint Cobalt & Machined Brass Gold */
-  --bg-canvas: #0A1A36;
-  --bg-surface: #0F2347;
-  --bg-surface-2: #142C57;
-  --border-subtle: rgba(246, 243, 234, 0.14);
-  --border-strong: rgba(246, 243, 234, 0.30);
+  /* Gunmetal Anodized Titanium Dark Mode */
+  --bg-canvas: #141619;
+  --bg-chassis: #1B1E23;
+  --bg-surface: #22262D;
+  --bg-surface-2: #111316;
+  --border-subtle: #2D323B;
+  --border-strong: #464E5C;
 
-  --ink-primary: #F6F3EA;
-  --ink-secondary: #C9D6EC;
-  --ink-muted: #8FA7CE;
+  --ink-primary: #F0F2F5;
+  --ink-secondary: #B7BFC9;
+  --ink-muted: #848E9C;
 
-  --accent: #E8B05C;
-  --accent-soft: rgba(232, 176, 92, 0.14);
-  --accent-ink: #071426;
-  --signal-ok: #5CE1B8;
-  --signal-warn: #F4C46A;
-  --signal-crit: #FF6B57;
+  --oled-bg: #07080A;
+  --oled-surface: #0E1116;
+  --oled-border: #232A35;
+  --oled-ink: #F3F5F8;
+  --oled-secondary: #ABB5C7;
+  --oled-muted: #768196;
 
-  --grid-hairline: rgba(246, 243, 234, 0.048);
+  --accent: #4D79FF;
+  --accent-soft: rgba(77, 121, 255, 0.16);
+  --accent-ink: #070B14;
+  --signal-ok: #34D399;
+  --signal-warn: #FBBF24;
+  --signal-crit: #F87171;
+
+  --bevel-top: rgba(255, 255, 255, 0.06);
+  --bevel-bottom: rgba(0, 0, 0, 0.45);
+  --oled-shadow: inset 0 2px 16px rgba(0, 0, 0, 0.88), 0 1px 0 rgba(255, 255, 255, 0.05);
+  --keycap-shadow: 0 2px 0 rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 @layer base {
@@ -67,7 +90,7 @@
     min-height: 100vh;
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
-    line-height: 1.62;
+    line-height: 1.58;
     overflow-x: clip;
   }
 
@@ -91,93 +114,90 @@
   }
 }
 
-.font-editorial {
-  font-family: var(--font-serif);
-}
-
-/* Subtle Architectural Drafting Sheet Hairline Grid */
-.blueprint-drafting {
-  background-image:
-    linear-gradient(to right, var(--grid-hairline) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-hairline) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
-
-/* Tactile architectural cyanotype paper grain */
-.film-grain {
+/* Tactile bead-blasted anodized aluminum micro-grain */
+.titanium-grain {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 60;
-  opacity: 0.026;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Chamfered architectural blueprint corner geometry */
-.chamfer-plate {
-  clip-path: polygon(
-    18px 0%,
-    calc(100% - 18px) 0%,
-    100% 18px,
-    100% calc(100% - 18px),
-    calc(100% - 18px) 100%,
-    18px 100%,
-    0% calc(100% - 18px),
-    0% 18px
-  );
+/* Machined Chassis Deck Panel */
+.chassis-panel {
+  background-color: var(--bg-chassis);
+  border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 1px 0 var(--bevel-top), 0 1px 2px var(--bevel-bottom);
 }
 
-/* Cyanotype duotone portrait warming smoothly into natural color */
-.portrait-cyanotype {
-  filter: grayscale(100%) contrast(1.06) brightness(0.95) sepia(12%) hue-rotate(175deg);
-  transition: filter 460ms var(--ease-editorial), transform 560ms var(--ease-editorial);
+/* Recessed Jet-Black OLED Screen Bay */
+.oled-screen {
+  background-color: var(--oled-bg);
+  color: var(--oled-ink);
+  border: 1px solid var(--oled-border);
+  box-shadow: var(--oled-shadow);
 }
 
-.group:hover .portrait-cyanotype,
-.portrait-cyanotype:hover {
-  filter: grayscale(0%) contrast(1.02) brightness(1);
+/* Tactile Hardware Keycap Button */
+.hw-key {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-primary);
+  box-shadow: var(--keycap-shadow);
+  transition: transform 110ms var(--ease-hw), border-color 150ms ease, background-color 150ms ease;
 }
 
-/* Hero editorial choreography */
-@keyframes riseIn {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.hw-key:hover {
+  border-color: var(--accent);
 }
 
-.rise-1 {
-  animation: riseIn 600ms var(--ease-editorial) both;
+.hw-key:active {
+  transform: translateY(1px);
+  box-shadow: none;
 }
 
-.rise-2 {
-  animation: riseIn 660ms var(--ease-editorial) 100ms both;
+.hw-key-accent {
+  background-color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 85%, black);
+  color: var(--accent-ink);
+  box-shadow: 0 2px 0 rgba(10, 24, 80, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 110ms var(--ease-hw), opacity 150ms ease;
 }
 
-.rise-3 {
-  animation: riseIn 700ms var(--ease-editorial) 190ms both;
+.hw-key-accent:hover {
+  opacity: 0.92;
 }
 
-@keyframes sheetSlide {
-  from {
-    opacity: 0;
-    transform: translateX(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+.hw-key-accent:active {
+  transform: translateY(1px);
+  box-shadow: none;
 }
 
-.sheet-enter {
-  animation: sheetSlide 260ms var(--ease-editorial) both;
+/* Hardware Chassis Screw Slot Micro-Detail */
+.screw-mark {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  position: relative;
+  opacity: 0.7;
 }
 
-@keyframes modalFade {
+.screw-mark::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 1px;
+  right: 1px;
+  height: 1px;
+  background: var(--border-strong);
+  transform: translateY(-50%) rotate(-35deg);
+}
+
+/* Motion */
+@keyframes panelEnter {
   from {
     opacity: 0;
     transform: translateY(10px);
@@ -188,11 +208,25 @@
   }
 }
 
-.modal-enter {
-  animation: modalFade 220ms var(--ease-editorial) both;
+.panel-enter {
+  animation: panelEnter 420ms var(--ease-hw) both;
 }
 
-/* Signal flow inside the blueprint SOC instrument */
+@keyframes modalFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-enter {
+  animation: modalFade 200ms var(--ease-hw) both;
+}
+
 @keyframes signalDash {
   to {
     stroke-dashoffset: -44;
@@ -213,24 +247,6 @@
   animation-play-state: paused !important;
 }
 
-/* Understated hardware spec ticker */
-@keyframes marqueeScroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.marquee-track {
-  animation: marqueeScroll 40s linear infinite;
-}
-
-.marquee-wrapper:hover .marquee-track {
-  animation-play-state: paused;
-}
-
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -238,31 +254,6 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
-}
-
-/* Subtle warm brass light sheen on exhibition plates (desktop pointer) */
-.plate-sheen {
-  position: relative;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .plate-sheen::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 280ms var(--ease-editorial);
-    background: radial-gradient(
-      380px circle at var(--mx, 50%) var(--my, 50%),
-      color-mix(in srgb, var(--accent) 14%, transparent),
-      transparent 65%
-    );
-  }
-
-  .plate-sheen:hover::after {
-    opacity: 1;
-  }
 }
 
 ::-webkit-scrollbar {
@@ -276,20 +267,17 @@
 
 ::-webkit-scrollbar-thumb {
   background: var(--border-strong);
+  border-radius: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .rise-1,
-  .rise-2,
-  .rise-3,
-  .sheet-enter,
+  .panel-enter,
   .modal-enter,
   .signal-edge,
-  .signal-edge-fast,
-  .marquee-track {
+  .signal-edge-fast {
     animation: none !important;
     transition: none !important;
   }

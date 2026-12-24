@@ -21,40 +21,27 @@ function formatLocation(location: string, lang: Lang): string {
 
 export function ExperienceSection({ lang }: ExperienceSectionProps) {
   const [filter, setFilter] = useState<'all' | 'work' | 'education'>('all')
-
-  const entries =
-    filter === 'all' ? EXPERIENCE : EXPERIENCE.filter((item) => item.type === filter)
+  const entries = filter === 'all' ? EXPERIENCE : EXPERIENCE.filter((item) => item.type === filter)
 
   return (
-    <section
-      id="experience"
-      aria-labelledby="experience-heading"
-      className="scroll-mt-24 border-b py-16 sm:py-22 lg:scroll-mt-8"
-      style={{ borderColor: 'var(--border-subtle)' }}
-    >
-      <div className="mx-auto max-w-[1160px] px-4 sm:px-8 lg:px-12">
-        {/* Editorial Header */}
-        <div className="mb-12 grid grid-cols-1 gap-6 xl:grid-cols-12 xl:items-end">
-          <div className="xl:col-span-3">
-            <p className="font-mono text-xs font-semibold tracking-wider uppercase" style={{ color: 'var(--accent)' }}>
-              {lang === 'en' ? 'P04 / Curriculum' : 'P04 / Parcours'}
-            </p>
-          </div>
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between xl:col-span-9">
+    <section id="experience" aria-labelledby="experience-heading" className="scroll-mt-24 py-6 sm:py-10">
+      <div className="mx-auto max-w-[1320px] px-3 sm:px-6 lg:px-8">
+        <div className="chassis-panel overflow-hidden rounded-2xl p-4 sm:p-6">
+          <div className="mb-6 flex flex-col gap-4 border-b pb-5 lg:flex-row lg:items-end lg:justify-between" style={{ borderColor: 'var(--border-subtle)' }}>
             <div>
-              <h2
-                id="experience-heading"
-                className="text-3xl font-extrabold tracking-tight uppercase sm:text-5xl"
-                style={{ color: 'var(--ink-primary)' }}
-              >
+              <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase" style={{ color: 'var(--accent)' }}>
+                <span className="screw-mark" aria-hidden="true" />
+                <span>{lang === 'en' ? 'MODULE 03 // SERVICE & CALIBRATION LOG' : 'MODULE 03 // PARCOURS & CERTIFICATIONS'}</span>
+              </div>
+              <h2 id="experience-heading" className="mt-1.5 text-2xl font-extrabold tracking-tight sm:text-4xl" style={{ color: 'var(--ink-primary)' }}>
                 {UI_COPY.experience.title[lang]}
               </h2>
-              <p className="mt-2 max-w-[58ch] text-sm leading-relaxed sm:text-base" style={{ color: 'var(--ink-secondary)' }}>
+              <p className="mt-1.5 max-w-[60ch] text-sm" style={{ color: 'var(--ink-secondary)' }}>
                 {UI_COPY.experience.subtitle[lang]}
               </p>
             </div>
 
-            <div className="inline-flex shrink-0 border" style={{ borderColor: 'var(--border-subtle)' }}>
+            <div className="flex flex-wrap gap-1.5">
               {(
                 [
                   { id: 'all', label: UI_COPY.projects.all[lang] },
@@ -68,11 +55,9 @@ export function ExperienceSection({ lang }: ExperienceSectionProps) {
                     key={tab.id}
                     type="button"
                     onClick={() => setFilter(tab.id)}
-                    className="min-h-[38px] cursor-pointer px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase transition-colors"
-                    style={{
-                      backgroundColor: active ? 'var(--accent)' : 'transparent',
-                      color: active ? 'var(--accent-ink)' : 'var(--ink-secondary)',
-                    }}
+                    className={`min-h-[38px] cursor-pointer rounded-md px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase ${
+                      active ? 'hw-key-accent' : 'hw-key'
+                    }`}
                   >
                     {tab.label}
                   </button>
@@ -80,132 +65,123 @@ export function ExperienceSection({ lang }: ExperienceSectionProps) {
               })}
             </div>
           </div>
-        </div>
 
-        {/* Pure Swiss Hairline Timeline Ledger (zero boxed cards) */}
-        <div className="divide-y border-y" style={{ borderColor: 'var(--border-subtle)' }}>
-          {entries.map((entry) => (
-            <div
-              key={entry.id}
-              className="grid grid-cols-1 gap-4 py-7 sm:py-8 lg:grid-cols-12 lg:gap-8"
-              style={{ borderColor: 'var(--border-subtle)' }}
-            >
-              {/* Col 1-3: Period + Type */}
-              <div className="lg:col-span-3">
-                <p className="font-mono text-xs font-semibold" style={{ color: entry.current ? 'var(--accent)' : 'var(--ink-primary)' }}>
-                  {formatPeriod(entry.period, lang)}
-                </p>
-                <p className="mt-1 font-mono text-[11px] uppercase" style={{ color: 'var(--ink-muted)' }}>
-                  {entry.type === 'work'
-                    ? UI_COPY.experience.workTag[lang]
-                    : UI_COPY.experience.eduTag[lang]}
-                </p>
-                {entry.badge && (
-                  <p className="mt-2 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase" style={{ color: entry.current ? 'var(--signal-ok)' : 'var(--ink-secondary)' }}>
-                    {entry.current && (
-                      <span className="h-1.5 w-1.5" style={{ backgroundColor: 'var(--signal-ok)' }} />
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+            {/* Left: Service & Education Record Bays */}
+            <div className="space-y-3 lg:col-span-7">
+              {entries.map((entry) => (
+                <article
+                  key={entry.id}
+                  className="rounded-xl border p-4 sm:p-5"
+                  style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold">
+                      <span
+                        className="h-2 w-2 rounded-full"
+                        style={{ backgroundColor: entry.current ? 'var(--signal-ok)' : 'var(--accent)' }}
+                      />
+                      <span style={{ color: 'var(--ink-primary)' }}>{formatPeriod(entry.period, lang)}</span>
+                    </div>
+                    {entry.badge && (
+                      <span
+                        className="rounded border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase"
+                        style={{
+                          backgroundColor: entry.current ? 'var(--accent-soft)' : 'var(--bg-chassis)',
+                          borderColor: entry.current ? 'var(--accent)' : 'var(--border-subtle)',
+                          color: entry.current ? 'var(--accent)' : 'var(--ink-secondary)',
+                        }}
+                      >
+                        {entry.badge[lang]}
+                      </span>
                     )}
-                    {entry.badge[lang]}
+                  </div>
+
+                  <h3 className="mt-2.5 text-lg font-extrabold" style={{ color: 'var(--ink-primary)' }}>
+                    {entry.role[lang]}
+                  </h3>
+                  <p className="mt-0.5 text-sm font-medium" style={{ color: 'var(--ink-secondary)' }}>
+                    {entry.organization} — {formatLocation(entry.location, lang)}
                   </p>
-                )}
-              </div>
 
-              {/* Col 4-7: Role & Organization */}
-              <div className="lg:col-span-4">
-                <h3 className="text-lg font-extrabold leading-snug sm:text-xl" style={{ color: 'var(--ink-primary)' }}>
-                  {entry.role[lang]}
-                </h3>
-                <p className="mt-1 text-sm font-medium" style={{ color: 'var(--ink-secondary)' }}>
-                  {entry.organization}
-                </p>
-                <p className="mt-0.5 font-mono text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-                  {formatLocation(entry.location, lang)}
-                </p>
-              </div>
+                  <ul className="mt-3 space-y-1.5">
+                    {entry.highlights.map((bullet, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5 text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: 'var(--accent)' }} />
+                        <span>{bullet[lang]}</span>
+                      </li>
+                    ))}
+                  </ul>
 
-              {/* Col 8-12: Concrete Impact & Stack */}
-              <div className="lg:col-span-5">
-                <ul className="space-y-2">
-                  {entry.highlights.map((bullet, idx) => (
-                    <li
-                      key={idx}
-                      className="flex items-start gap-2.5 text-sm leading-relaxed"
-                      style={{ color: 'var(--ink-secondary)' }}
-                    >
-                      <span className="mt-2 h-1 w-1 shrink-0" style={{ backgroundColor: 'var(--accent)' }} />
-                      <span>{bullet[lang]}</span>
-                    </li>
+                  <div className="mt-3.5 flex flex-wrap gap-1.5">
+                    {entry.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded border px-2 py-0.5 font-mono text-[10px]"
+                        style={{ backgroundColor: 'var(--bg-chassis)', borderColor: 'var(--border-subtle)', color: 'var(--ink-muted)' }}
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            {/* Right: Recessed OLED Certifications + Titanium Activities */}
+            <div className="space-y-4 lg:col-span-5">
+              <div className="oled-screen rounded-xl p-5">
+                <div className="mb-3 flex items-center justify-between font-mono text-[11px] uppercase">
+                  <span style={{ color: '#6E95FF' }}>{UI_COPY.experience.certsHeading[lang]}</span>
+                  <span style={{ color: 'var(--oled-muted)' }}>VERIFIED LOG</span>
+                </div>
+                <div className="divide-y border-t" style={{ borderColor: 'var(--oled-border)' }}>
+                  {CERTIFICATIONS.map((cert) => (
+                    <div key={cert.id} className="py-3.5" style={{ borderColor: 'var(--oled-border)' }}>
+                      <div className="flex items-baseline justify-between gap-2">
+                        <h4 className="text-sm font-bold" style={{ color: 'var(--oled-ink)' }}>
+                          {cert.title}
+                        </h4>
+                        <span
+                          className="shrink-0 font-mono text-[10px] font-semibold uppercase"
+                          style={{ color: cert.status === 'earned' ? '#34D399' : '#FBBF24' }}
+                        >
+                          {cert.date[lang]}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 text-xs" style={{ color: 'var(--oled-secondary)' }}>
+                        {cert.issuer} — {cert.domain[lang]}
+                      </p>
+                    </div>
                   ))}
-                </ul>
-                <p className="mt-4 font-mono text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-                  {entry.tags.join('  /  ')}
-                </p>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
 
-        {/* Lower Exhibition Ledger: Certifications + Activities */}
-        <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <p className="mb-4 font-mono text-xs tracking-wider uppercase" style={{ color: 'var(--accent)' }}>
-              {UI_COPY.experience.certsHeading[lang]}
-            </p>
-            <div className="divide-y border-y" style={{ borderColor: 'var(--border-subtle)' }}>
-              {CERTIFICATIONS.map((cert) => (
-                <div
-                  key={cert.id}
-                  className="flex flex-col gap-1.5 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
-                  style={{ borderColor: 'var(--border-subtle)' }}
-                >
-                  <div>
-                    <h4 className="text-sm font-bold sm:text-base" style={{ color: 'var(--ink-primary)' }}>
-                      {cert.title}
-                    </h4>
-                    <p className="mt-0.5 text-xs" style={{ color: 'var(--ink-secondary)' }}>
-                      {cert.issuer} — {cert.domain[lang]}
-                    </p>
-                  </div>
-                  <span
-                    className="shrink-0 font-mono text-[11px] uppercase"
-                    style={{
-                      color: cert.status === 'earned' ? 'var(--signal-ok)' : 'var(--accent)',
-                    }}
-                  >
-                    {cert.date[lang]}
-                  </span>
+              <div
+                className="rounded-xl border p-5"
+                style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
+              >
+                <p className="mb-3 font-mono text-[11px] font-semibold uppercase" style={{ color: 'var(--accent)' }}>
+                  {UI_COPY.experience.activitiesHeading[lang]}
+                </p>
+                <div className="divide-y border-t" style={{ borderColor: 'var(--border-subtle)' }}>
+                  {ACTIVITIES.map((act) => (
+                    <div key={act.id} className="py-3.5" style={{ borderColor: 'var(--border-subtle)' }}>
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <h4 className="text-sm font-bold" style={{ color: 'var(--ink-primary)' }}>
+                          {act.title[lang]}
+                        </h4>
+                        <span className="font-mono text-[10px]" style={{ color: 'var(--ink-muted)' }}>
+                          {act.date[lang]}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+                        <strong style={{ color: 'var(--ink-primary)' }}>{act.organization}</strong> — {act.detail[lang]}
+                      </p>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            <p className="mb-4 font-mono text-xs tracking-wider uppercase" style={{ color: 'var(--accent)' }}>
-              {UI_COPY.experience.activitiesHeading[lang]}
-            </p>
-            <div className="divide-y border-y" style={{ borderColor: 'var(--border-subtle)' }}>
-              {ACTIVITIES.map((act) => (
-                <div
-                  key={act.id}
-                  className="py-4"
-                  style={{ borderColor: 'var(--border-subtle)' }}
-                >
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h4 className="text-sm font-bold sm:text-base" style={{ color: 'var(--ink-primary)' }}>
-                      {act.title[lang]}
-                    </h4>
-                    <span className="font-mono text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-                      {act.date[lang]}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs leading-relaxed sm:text-sm" style={{ color: 'var(--ink-secondary)' }}>
-                    <span className="font-medium" style={{ color: 'var(--ink-primary)' }}>
-                      {act.organization}
-                    </span>{' '}
-                    — {act.detail[lang]}
-                  </p>
-                </div>
-              ))}
+              </div>
             </div>
           </div>
         </div>
