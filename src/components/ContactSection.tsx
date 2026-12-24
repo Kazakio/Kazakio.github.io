@@ -6,6 +6,10 @@ interface ContactSectionProps {
   lang: Lang
 }
 
+const WEB3FORMS_ACCESS_KEY = (
+  import.meta.env.VITE_WEB3FORMS_KEY as string | undefined
+)?.trim() ?? ''
+
 export function ContactSection({ lang }: ContactSectionProps) {
   const [copiedKey, setCopiedKey] = useState<'email' | 'phone' | null>(null)
   const [name, setName] = useState('')
@@ -47,9 +51,49 @@ export function ContactSection({ lang }: ContactSectionProps) {
 
     setFormState('submitting')
     setServerNote(null)
+
+    const controller = new AbortController()
+    const timeoutId = window.setTimeout(() => controller.abort(), 10000)
+
     try {
+      if (WEB3FORMS_ACCESS_KEY) {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          signal: controller.signal,
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            name: name.trim(),
+            subject: `[Portfolio] ${topic.trim() || 'Message'} — ${name.trim()}`,
+            message: message.trim(),
+            from_name: 'Kazaki Portfolio',
+            botcheck: honeypot,
+          }),
+        })
+
+        const data = (await response.json().catch(() => null)) as {
+          success?: boolean
+          message?: string
+        } | null
+
+        if (response.ok && data?.success === true) {
+          setFormState('success')
+          setName('')
+          setTopic('')
+          setMessage('')
+        } else {
+          setServerNote(data?.message || null)
+          setFormState('error')
+        }
+        return
+      }
+
       const response = await fetch(`https://formsubmit.co/ajax/${PROFILE.email}`, {
         method: 'POST',
+        signal: controller.signal,
         headers: {
           Accept: 'application/json',
           'Content-Type': 'application/json',
@@ -60,6 +104,7 @@ export function ContactSection({ lang }: ContactSectionProps) {
           message: message.trim(),
           _subject: `[Portfolio] ${topic.trim() || 'Message'} — ${name.trim()}`,
           _template: 'table',
+          _url: 'https://kazakio.github.io/',
           _honey: honeypot,
         }),
       })
@@ -84,8 +129,17 @@ export function ContactSection({ lang }: ContactSectionProps) {
         setServerNote(rawMsg || null)
         setFormState('error')
       }
-    } catch {
+    } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') {
+        setServerNote(
+          lang === 'en'
+            ? 'The free mail relay timed out. Click below to open your message pre-filled to kacemzaaki@gmail.com.'
+            : 'Le relais e-mail a expiré. Cliquez ci-dessous pour ouvrir votre message pré-rempli vers kacemzaaki@gmail.com.',
+        )
+      }
       setFormState('error')
+    } finally {
+      window.clearTimeout(timeoutId)
     }
   }
 
@@ -357,11 +411,11 @@ export function ContactSection({ lang }: ContactSectionProps) {
                 {formState === 'error' && (
                   <div role="alert" className="space-y-3 rounded-xl border p-4" style={{ borderColor: 'var(--signal-crit)', backgroundColor: 'var(--bg-canvas)' }}>
                     <p className="text-sm font-medium" style={{ color: 'var(--ink-primary)' }}>
-                      {UI_COPY.contact.errorBody[lang]}
+                      {serverNote || UI_COPY.contact.errorBody[lang]}
                     </p>
-                    <a href={buildMailtoHref()} className="btn-stealth inline-flex min-h-[38px] items-center gap-2 rounded-full px-3.5 font-mono text-xs font-semibold">
-                      <Mail className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
-                      <span>{lang === 'en' ? 'Open in Mail app' : 'Ouvrir dans votre messagerie'}</span>
+                    <a href={buildMailtoHref()} className="btn-chrome inline-flex min-h-[38px] items-center gap-2 rounded-full px-4 font-mono text-xs font-bold">
+                      <Mail className="h-3.5 w-3.5" />
+                      <span>{lang === 'en' ? 'Open pre-filled Mail to kacemzaaki@gmail.com' : 'Ouvrir le message vers kacemzaaki@gmail.com'}</span>
                     </a>
                   </div>
                 )}

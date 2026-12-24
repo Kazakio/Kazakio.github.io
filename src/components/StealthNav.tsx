@@ -78,14 +78,14 @@ export function StealthNav({
 
         {/* Centered Stealth Navigation */}
         <nav aria-label="Primary navigation" className="hidden lg:block">
-          <ul className="flex items-center gap-7">
+          <ul className="flex items-center gap-5 xl:gap-7">
             {NAV_ITEMS.filter((i) => i.id !== 'overview').map((item) => {
               const active = activeSection === item.id
               return (
-                <li key={item.id}>
+                <li key={item.id} className="shrink-0">
                   <a
                     href={`#${item.id}`}
-                    className="relative inline-flex items-baseline gap-1.5 py-2 text-[13px] font-medium tracking-wide transition-colors duration-150"
+                    className="relative inline-flex items-baseline gap-1.5 py-2 text-[13px] font-medium tracking-wide whitespace-nowrap transition-colors duration-150"
                     style={{
                       color: active ? 'var(--ink-primary)' : 'var(--ink-muted)',
                     }}

@@ -116,7 +116,7 @@ export default function App() {
       </main>
 
       <footer
-        className="no-print border-t py-8"
+        className="no-print border-t pt-8 pb-20 sm:pb-16"
         style={{
           borderColor: 'var(--border-subtle)',
           backgroundColor: 'var(--bg-surface)',
