@@ -102,7 +102,7 @@ export function SocTopologySimulator({ lang }: SocTopologySimulatorProps) {
         : '#34D399'
 
   return (
-    <section id="soc-lab" aria-labelledby="soc-lab-heading" className="scroll-mt-24 py-6 sm:py-10">
+    <section id="soc-lab" aria-labelledby="soc-lab-heading" className="scroll-mt-32 py-6 sm:py-10 lg:scroll-mt-20">
       <div className="mx-auto max-w-[1320px] px-3 sm:px-6 lg:px-8">
         <div className="chassis-panel overflow-hidden rounded-2xl p-4 sm:p-6">
           {/* Header + Mode Keycaps */}
@@ -212,6 +212,15 @@ export function SocTopologySimulator({ lang }: SocTopologySimulatorProps) {
                         type="button"
                         onClick={() => setIsPaused((p) => !p)}
                         aria-pressed={isPaused}
+                        aria-label={
+                          isPaused
+                            ? lang === 'en'
+                              ? 'Resume simulation'
+                              : 'Reprendre la simulation'
+                            : lang === 'en'
+                              ? 'Pause simulation'
+                              : 'Mettre la simulation en pause'
+                        }
                         className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-md border px-3 font-mono text-[11px] uppercase transition-colors hover:border-[#6E95FF]"
                         style={{ borderColor: 'var(--oled-border)', color: 'var(--oled-secondary)' }}
                       >

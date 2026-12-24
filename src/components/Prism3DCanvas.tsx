@@ -134,11 +134,13 @@ export function Prism3DCanvas({ mode }: Prism3DCanvasProps) {
         ctx.stroke()
       }
 
-      // Shift 3D network center right on desktop so it complements the typography on the left
-      const isWide = w >= 760
-      const cx = isWide ? w * 0.67 : w * 0.52
-      const cy = isWide ? h * 0.45 : h * 0.56
-      const scale = Math.min(w * (isWide ? 0.24 : 0.34), h * 0.44)
+      // Shift 3D network center cleanly on desktop; center and fit with comfortable padding on mobile/tablet
+      const isWide = w >= 920
+      const cx = isWide ? w * 0.69 : w * 0.45
+      const cy = isWide ? h * 0.44 : h * 0.43
+      const scale = isWide
+        ? Math.min(w * 0.22, h * 0.43)
+        : Math.min(w * 0.23, h * 0.36)
 
       const accentColor =
         mode === 'alert' ? '#F87171' : mode === 'inspect' ? '#FBBF24' : '#4D79FF'
@@ -215,10 +217,11 @@ export function Prism3DCanvas({ mode }: Prism3DCanvasProps) {
         ctx.arc(node.x, node.y, r * 0.65, 0, Math.PI * 2)
         ctx.fill()
 
-        // Crisp OLED vector label
-        ctx.font = '500 10px "IBM Plex Mono", monospace'
+        // Crisp OLED vector label (compact on narrow phones so right edge never clips)
+        const shortLabel = w < 460 ? node.label.replace('VLAN ', 'V').replace(' AGENT', '') : node.label
+        ctx.font = w < 460 ? '500 9px "IBM Plex Mono", monospace' : '500 10px "IBM Plex Mono", monospace'
         ctx.fillStyle = `rgba(242, 244, 248, ${Math.min(0.95, Math.max(0.45, node.scale + 0.15))})`
-        ctx.fillText(node.label, node.x + r + 7, node.y + 3.5)
+        ctx.fillText(shortLabel, node.x + r + 6, node.y + 3.5)
       }
 
       // Bottom Dual-Channel Oscilloscope Trace

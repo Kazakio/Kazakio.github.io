@@ -74,7 +74,7 @@ export function ContactSection({ lang }: ContactSectionProps) {
   }
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="scroll-mt-24 pt-6 pb-12 sm:pt-10 sm:pb-16">
+    <section id="contact" aria-labelledby="contact-heading" className="scroll-mt-32 pt-6 pb-12 sm:pt-10 sm:pb-16 lg:scroll-mt-20">
       <div className="mx-auto max-w-[1320px] px-3 sm:px-6 lg:px-8">
         <div className="chassis-panel overflow-hidden rounded-2xl p-4 sm:p-6">
           <div className="mb-6 border-b pb-5" style={{ borderColor: 'var(--border-subtle)' }}>

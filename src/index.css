@@ -89,6 +89,7 @@
     margin: 0;
     min-height: 100vh;
     background-color: var(--bg-canvas);
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
     color: var(--ink-primary);
     line-height: 1.58;
     overflow-x: clip;
@@ -114,64 +115,56 @@
   }
 }
 
-/* Tactile bead-blasted anodized aluminum micro-grain */
-.titanium-grain {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 60;
-  opacity: 0.032;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
+@layer components {
+  /* Machined Chassis Deck Panel */
+  .chassis-panel {
+    background-color: var(--bg-chassis);
+    border: 1px solid var(--border-subtle);
+    box-shadow: inset 0 1px 0 var(--bevel-top), 0 1px 2px var(--bevel-bottom);
+  }
 
-/* Machined Chassis Deck Panel */
-.chassis-panel {
-  background-color: var(--bg-chassis);
-  border: 1px solid var(--border-subtle);
-  box-shadow: inset 0 1px 0 var(--bevel-top), 0 1px 2px var(--bevel-bottom);
-}
+  /* Recessed Jet-Black OLED Screen Bay */
+  .oled-screen {
+    background-color: var(--oled-bg);
+    color: var(--oled-ink);
+    border: 1px solid var(--oled-border);
+    box-shadow: var(--oled-shadow);
+  }
 
-/* Recessed Jet-Black OLED Screen Bay */
-.oled-screen {
-  background-color: var(--oled-bg);
-  color: var(--oled-ink);
-  border: 1px solid var(--oled-border);
-  box-shadow: var(--oled-shadow);
-}
+  /* Tactile Hardware Keycap Button */
+  .hw-key {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    color: var(--ink-primary);
+    box-shadow: var(--keycap-shadow);
+    transition: transform 110ms var(--ease-hw), border-color 150ms ease, background-color 150ms ease;
+  }
 
-/* Tactile Hardware Keycap Button */
-.hw-key {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-strong);
-  color: var(--ink-primary);
-  box-shadow: var(--keycap-shadow);
-  transition: transform 110ms var(--ease-hw), border-color 150ms ease, background-color 150ms ease;
-}
+  .hw-key:hover {
+    border-color: var(--accent);
+  }
 
-.hw-key:hover {
-  border-color: var(--accent);
-}
+  .hw-key:active {
+    transform: translateY(1px);
+    box-shadow: none;
+  }
 
-.hw-key:active {
-  transform: translateY(1px);
-  box-shadow: none;
-}
+  .hw-key-accent {
+    background-color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 85%, black);
+    color: var(--accent-ink);
+    box-shadow: 0 2px 0 rgba(10, 24, 80, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    transition: transform 110ms var(--ease-hw), opacity 150ms ease;
+  }
 
-.hw-key-accent {
-  background-color: var(--accent);
-  border: 1px solid color-mix(in srgb, var(--accent) 85%, black);
-  color: var(--accent-ink);
-  box-shadow: 0 2px 0 rgba(10, 24, 80, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-  transition: transform 110ms var(--ease-hw), opacity 150ms ease;
-}
+  .hw-key-accent:hover {
+    opacity: 0.92;
+  }
 
-.hw-key-accent:hover {
-  opacity: 0.92;
-}
-
-.hw-key-accent:active {
-  transform: translateY(1px);
-  box-shadow: none;
+  .hw-key-accent:active {
+    transform: translateY(1px);
+    box-shadow: none;
+  }
 }
 
 /* Hardware Chassis Screw Slot Micro-Detail */

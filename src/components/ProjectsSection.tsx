@@ -163,7 +163,7 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
   }
 
   return (
-    <section id="projects" aria-labelledby="projects-heading" className="scroll-mt-24 py-6 sm:py-10">
+    <section id="projects" aria-labelledby="projects-heading" className="scroll-mt-32 py-6 sm:py-10 lg:scroll-mt-20">
       <div className="mx-auto max-w-[1320px] px-3 sm:px-6 lg:px-8">
         <div className="chassis-panel overflow-hidden rounded-2xl p-4 sm:p-6">
           {/* Module Header + Filter Keys */}

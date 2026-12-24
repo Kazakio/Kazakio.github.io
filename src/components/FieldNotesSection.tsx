@@ -23,7 +23,7 @@ export function FieldNotesSection({ lang }: FieldNotesSectionProps) {
   }
 
   return (
-    <section id="runbooks" aria-labelledby="runbooks-heading" className="scroll-mt-24 py-6 sm:py-10">
+    <section id="runbooks" aria-labelledby="runbooks-heading" className="scroll-mt-32 py-6 sm:py-10 lg:scroll-mt-20">
       <div className="mx-auto max-w-[1320px] px-3 sm:px-6 lg:px-8">
         <div className="chassis-panel overflow-hidden rounded-2xl p-4 sm:p-6">
           <div className="mb-6 border-b pb-5" style={{ borderColor: 'var(--border-subtle)' }}>

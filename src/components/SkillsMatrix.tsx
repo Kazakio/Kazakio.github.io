@@ -17,7 +17,7 @@ export function SkillsMatrix({ lang }: SkillsMatrixProps) {
   }
 
   return (
-    <section id="skills" aria-labelledby="skills-heading" className="scroll-mt-24 py-6 sm:py-10">
+    <section id="skills" aria-labelledby="skills-heading" className="scroll-mt-32 py-6 sm:py-10 lg:scroll-mt-20">
       <div className="mx-auto max-w-[1320px] px-3 sm:px-6 lg:px-8">
         <div className="chassis-panel overflow-hidden rounded-2xl p-4 sm:p-6">
           <div className="mb-6 flex flex-col gap-4 border-b pb-5 lg:flex-row lg:items-end lg:justify-between" style={{ borderColor: 'var(--border-subtle)' }}>

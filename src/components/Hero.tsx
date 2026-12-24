@@ -35,7 +35,7 @@ export function Hero({ lang, onOpenResume }: HeroProps) {
   const activeStep = METHODOLOGY[activeStepIdx] ?? METHODOLOGY[0]
 
   return (
-    <section id="overview" className="scroll-mt-24 pt-5 pb-8 sm:pt-7 sm:pb-12">
+    <section id="overview" className="scroll-mt-32 pt-5 pb-8 sm:pt-7 sm:pb-12 lg:scroll-mt-20">
       <div className="mx-auto max-w-[1320px] px-3 sm:px-6 lg:px-8">
         {/* MAIN MILLED CHASSIS ENCLOSURE */}
         <div className="chassis-panel panel-enter overflow-hidden rounded-2xl p-3 sm:p-5">
@@ -54,14 +54,100 @@ export function Hero({ lang, onOpenResume }: HeroProps) {
           </div>
 
           {/* BAY 00 — WIDE RECESSED PANORAMIC OLED 3D STAGE */}
+          {/* Stacked cleanly on Phone & Tablet (< lg) so 3D prism never overlaps text; unified panoramic overlay on Desktop (lg+) */}
           <div className="oled-screen relative overflow-hidden rounded-xl">
-            {/* Live Interactive 3D Prism & Oscilloscope */}
-            <div className="h-[340px] w-full sm:h-[395px] lg:h-[430px]">
-              <Prism3DCanvas mode={signalMode} />
+            {/* Mobile & Tablet Top Identity Header (< lg) */}
+            <div className="border-b p-4 sm:p-6 lg:hidden" style={{ borderColor: 'var(--oled-border)' }}>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase" style={{ color: 'var(--oled-secondary)' }}>
+                  <span
+                    className="h-2 w-2 rounded-full"
+                    style={{
+                      backgroundColor:
+                        signalMode === 'alert'
+                          ? 'var(--signal-crit)'
+                          : signalMode === 'inspect'
+                            ? 'var(--signal-warn)'
+                            : 'var(--signal-ok)',
+                    }}
+                  />
+                  <span>
+                    {signalMode === 'alert'
+                      ? 'CH-A: IDS ALERT'
+                      : signalMode === 'inspect'
+                        ? 'CH-A: DEEP INSPECT'
+                        : 'CH-A: FABRIC NOMINAL'}
+                  </span>
+                </span>
+
+                <div
+                  role="group"
+                  aria-label="3D OLED signal mode"
+                  className="inline-flex rounded-md border p-0.5"
+                  style={{ backgroundColor: '#060709', borderColor: 'var(--oled-border)' }}
+                >
+                  {(
+                    [
+                      { id: 'nominal', label: 'NOMINAL' },
+                      { id: 'inspect', label: 'INSPECT' },
+                      { id: 'alert', label: 'ALERT' },
+                    ] as const
+                  ).map((item) => {
+                    const active = signalMode === item.id
+                    return (
+                      <button
+                        key={`mob-${item.id}`}
+                        type="button"
+                        onClick={() => setSignalMode(item.id)}
+                        className="min-h-[30px] cursor-pointer rounded px-2 font-mono text-[10px] font-semibold uppercase"
+                        style={{
+                          backgroundColor: active ? 'var(--accent)' : 'transparent',
+                          color: active ? '#FFFFFF' : 'var(--oled-secondary)',
+                        }}
+                      >
+                        {item.label}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+
+              <p className="mt-4 font-mono text-[11px] font-medium tracking-wider uppercase" style={{ color: '#6E95FF' }}>
+                {lang === 'en'
+                  ? 'IT Networks · Systems Admin · SOC Defense'
+                  : 'Réseaux IT · Systèmes · Défense SOC'}
+              </p>
+              <h1
+                className="mt-1 text-4xl font-extrabold tracking-tight sm:text-5xl"
+                style={{ fontFamily: 'var(--font-display)', lineHeight: 0.96, color: 'var(--oled-ink)' }}
+              >
+                Kacem Zaki
+              </h1>
+              <p className="mt-2.5 max-w-[54ch] text-sm leading-relaxed" style={{ color: 'var(--oled-secondary)' }}>
+                {lang === 'en'
+                  ? 'Segmented Cisco & FortiGate networks, Wazuh + ELK SOC labs, Windows/Linux systems, and an AI-assisted incident triage agent.'
+                  : 'Réseaux segmentés Cisco & FortiGate, labs SOC Wazuh + ELK, administration Windows/Linux et agent de triage d’incidents par IA.'}
+              </p>
             </div>
 
-            {/* Crisp Glass HUD Overlay — Left Identity Plane */}
-            <div className="pointer-events-none absolute inset-0 flex flex-col justify-between p-4 sm:p-7 lg:p-9">
+            {/* Live Interactive 3D Prism & Oscilloscope Canvas */}
+            <div className="relative h-[265px] w-full sm:h-[300px] lg:h-[430px]">
+              <Prism3DCanvas mode={signalMode} />
+              <span
+                className="pointer-events-none absolute top-3 right-3 inline-flex items-center gap-1.5 rounded border px-2 py-0.5 font-mono text-[10px] uppercase lg:hidden"
+                style={{
+                  borderColor: 'var(--oled-border)',
+                  backgroundColor: 'rgba(11, 13, 16, 0.78)',
+                  color: 'var(--oled-secondary)',
+                }}
+              >
+                <Move3d className="h-3 w-3" style={{ color: 'var(--accent)' }} />
+                <span>{lang === 'en' ? 'Drag 3D Prism' : 'Pivoter en 3D'}</span>
+              </span>
+            </div>
+
+            {/* Desktop Panoramic Glass HUD Overlay (lg+ only — clean left-text / right-3D separation) */}
+            <div className="pointer-events-none absolute inset-0 hidden flex-col justify-between p-9 lg:flex">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase" style={{ color: 'var(--oled-secondary)' }}>
                   <span
@@ -84,7 +170,8 @@ export function Hero({ lang, onOpenResume }: HeroProps) {
                   </span>
                 </span>
 
-                <span className="inline-flex items-center gap-1.5 rounded border px-2 py-0.5 font-mono text-[10px] uppercase"
+                <span
+                  className="inline-flex items-center gap-1.5 rounded border px-2 py-0.5 font-mono text-[10px] uppercase"
                   style={{
                     borderColor: 'var(--oled-border)',
                     backgroundColor: 'rgba(11, 13, 16, 0.72)',
@@ -106,25 +193,21 @@ export function Hero({ lang, onOpenResume }: HeroProps) {
                   className="mt-1.5 font-extrabold tracking-tight"
                   style={{
                     fontFamily: 'var(--font-display)',
-                    fontSize: 'clamp(2.35rem, 6.2vw, 4.65rem)',
+                    fontSize: 'clamp(3.2rem, 5.4vw, 4.65rem)',
                     lineHeight: 0.94,
                     color: 'var(--oled-ink)',
                   }}
                 >
                   Kacem Zaki
                 </h1>
-                <p
-                  className="mt-3 hidden max-w-[44ch] text-sm leading-relaxed sm:block"
-                  style={{ color: 'var(--oled-secondary)' }}
-                >
+                <p className="mt-3 max-w-[44ch] text-sm leading-relaxed" style={{ color: 'var(--oled-secondary)' }}>
                   {lang === 'en'
                     ? 'Segmented Cisco & FortiGate networks, Wazuh + ELK SOC labs, Windows/Linux systems, and an AI-assisted incident triage agent.'
                     : 'Réseaux segmentés Cisco & FortiGate, labs SOC Wazuh + ELK, administration Windows/Linux et agent de triage d’incidents par IA.'}
                 </p>
               </div>
 
-              {/* Bottom OLED Bezel Controls (Interactive Pointer Events Restored) */}
-              <div className="pointer-events-auto flex flex-wrap items-center justify-between gap-2 pb-5 sm:pb-6">
+              <div className="pointer-events-auto flex flex-wrap items-center justify-between gap-2 pb-6">
                 <div
                   role="group"
                   aria-label="3D OLED signal mode"
@@ -159,7 +242,7 @@ export function Hero({ lang, onOpenResume }: HeroProps) {
                   })}
                 </div>
 
-                <span className="hidden font-mono text-[10px] sm:inline" style={{ color: 'var(--oled-muted)' }}>
+                <span className="font-mono text-[10px]" style={{ color: 'var(--oled-muted)' }}>
                   VLAN 10 SOC · VLAN 20 DMZ · VLAN 30 TEST · OSC 60HZ
                 </span>
               </div>
@@ -167,7 +250,7 @@ export function Hero({ lang, onOpenResume }: HeroProps) {
           </div>
 
           {/* LOWER 3-BAY MODULAR MACHINED CHASSIS DECK */}
-          <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-12">
+          <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-12">
             {/* BAY 01 — Natural Portrait & Engineer Profile */}
             <div
               className="flex flex-col justify-between rounded-xl border p-4 sm:p-5 lg:col-span-5"
@@ -292,7 +375,7 @@ export function Hero({ lang, onOpenResume }: HeroProps) {
 
             {/* BAY 03 — Interactive 4-Key Operating Loop Module */}
             <div
-              className="flex flex-col justify-between rounded-xl border p-4 sm:p-5 md:col-span-2 lg:col-span-3"
+              className="flex flex-col justify-between rounded-xl border p-4 sm:p-5 lg:col-span-3"
               style={{
                 backgroundColor: 'var(--bg-surface)',
                 borderColor: 'var(--border-subtle)',
