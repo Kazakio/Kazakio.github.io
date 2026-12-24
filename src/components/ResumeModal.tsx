@@ -243,16 +243,17 @@ export function ResumeModal({ open, onClose, lang }: ResumeModalProps) {
       onClick={onClose}
     >
       <div
-        className="modal-enter flex max-h-[94vh] w-full max-w-[880px] flex-col overflow-hidden border"
+        className="modal-enter flex max-h-[94vh] w-full max-w-[880px] flex-col overflow-hidden rounded-2xl border"
         style={{
           backgroundColor: 'var(--bg-surface)',
           borderColor: 'var(--border-strong)',
+          boxShadow: 'var(--shadow-soft)',
         }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Action Toolbar (hidden when printing) */}
         <div
-          className="no-print flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3 sm:px-6"
+          className="no-print flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3.5 sm:px-6"
           style={{
             backgroundColor: 'var(--bg-surface-2)',
             borderColor: 'var(--border-subtle)',
@@ -268,17 +269,17 @@ export function ResumeModal({ open, onClose, lang }: ResumeModalProps) {
             </h2>
             <p className="mt-0.5 text-xs" style={{ color: 'var(--ink-muted)' }}>
               {cvVersion === 'en'
-                ? 'ATS-optimized 1-page English resume. Click Print / Save PDF to download.'
-                : 'CV français original sur 1 page A4. Cliquez Imprimer / PDF pour télécharger.'}
+                ? 'ATS-optimized 1-page English resume. Click PDF or Print / Save PDF to download.'
+                : 'CV français original sur 1 page A4. Cliquez PDF ou Imprimer / PDF pour télécharger.'}
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
-            <div className="inline-flex border" style={{ borderColor: 'var(--border-strong)' }}>
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex rounded-full border p-0.5" style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--bg-surface)' }}>
               <button
                 type="button"
                 onClick={() => setCvVersion('en')}
-                className="min-h-[36px] cursor-pointer px-3 py-1 font-mono text-[11px] font-semibold uppercase"
+                className="min-h-[34px] cursor-pointer rounded-full px-3 py-1 font-mono text-[11px] font-semibold uppercase"
                 style={{
                   backgroundColor: cvVersion === 'en' ? 'var(--accent)' : 'transparent',
                   color: cvVersion === 'en' ? 'var(--accent-ink)' : 'var(--ink-secondary)',
@@ -289,7 +290,7 @@ export function ResumeModal({ open, onClose, lang }: ResumeModalProps) {
               <button
                 type="button"
                 onClick={() => setCvVersion('fr')}
-                className="min-h-[36px] cursor-pointer px-3 py-1 font-mono text-[11px] font-semibold uppercase"
+                className="min-h-[34px] cursor-pointer rounded-full px-3 py-1 font-mono text-[11px] font-semibold uppercase"
                 style={{
                   backgroundColor: cvVersion === 'fr' ? 'var(--accent)' : 'transparent',
                   color: cvVersion === 'fr' ? 'var(--accent-ink)' : 'var(--ink-secondary)',
@@ -300,26 +301,18 @@ export function ResumeModal({ open, onClose, lang }: ResumeModalProps) {
             </div>
 
             <a
-              href="/CV-Kacem-Zaki-EN-ATS.pdf"
-              download
-              className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 border px-3 py-1.5 font-mono text-[11px] font-semibold uppercase transition-colors hover:border-[var(--accent)]"
-              style={{
-                borderColor: 'var(--border-strong)',
-                color: 'var(--ink-primary)',
-              }}
+              href={cvVersion === 'en' ? '/CV-Kacem-Zaki-EN-ATS.pdf' : '/CV-Kacem-Zaki-FR.pdf'}
+              download={cvVersion === 'en' ? 'CV-Kacem-Zaki-EN-ATS.pdf' : 'CV-Kacem-Zaki-FR.pdf'}
+              className="btn-hairline inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase"
             >
               <Download className="h-3.5 w-3.5" />
-              <span>{lang === 'en' ? 'PDF' : 'PDF'}</span>
+              <span>PDF ({cvVersion.toUpperCase()})</span>
             </a>
 
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase"
-              style={{
-                backgroundColor: 'var(--accent)',
-                color: 'var(--accent-ink)',
-              }}
+              className="btn-sapphire inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full px-4 py-1.5 font-mono text-[11px] font-semibold uppercase"
             >
               <Printer className="h-3.5 w-3.5" />
               <span>{lang === 'en' ? 'Print / Save PDF' : 'Imprimer / PDF'}</span>
@@ -328,11 +321,7 @@ export function ResumeModal({ open, onClose, lang }: ResumeModalProps) {
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center border"
-              style={{
-                borderColor: 'var(--border-subtle)',
-                color: 'var(--ink-primary)',
-              }}
+              className="btn-hairline inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full"
               aria-label="Close resume preview"
             >
               <X className="h-4 w-4" />

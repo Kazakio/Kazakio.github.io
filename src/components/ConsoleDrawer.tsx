@@ -226,33 +226,33 @@ export function ConsoleDrawer({
       onClick={onClose}
     >
       <div
-        className="modal-enter oled-screen flex max-h-[84vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl"
+        className="modal-enter monograph-surface flex max-h-[84vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div
           className="flex items-center justify-between border-b px-4 py-3"
           style={{
-            backgroundColor: 'var(--oled-surface)',
-            borderColor: 'var(--oled-border)',
+            backgroundColor: '#0E1525',
+            borderColor: 'rgba(236, 242, 255, 0.12)',
           }}
         >
           <div className="flex items-center gap-2">
-            <Terminal className="h-4 w-4" style={{ color: '#6E95FF' }} />
+            <Terminal className="h-4 w-4" style={{ color: '#5C85FF' }} />
             <h2
               id="cli-modal-title"
               className="font-mono text-xs font-semibold uppercase"
-              style={{ color: 'var(--oled-ink)' }}
+              style={{ color: '#F2F5FC' }}
             >
-              KZ-01 // kazaki@soc-lab — CLI Inspector
+              kazaki@soc-lab — CLI Inspector
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded border"
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border"
             style={{
-              borderColor: 'var(--oled-border)',
-              color: 'var(--oled-ink)',
+              borderColor: 'rgba(236, 242, 255, 0.2)',
+              color: '#F2F5FC',
             }}
             aria-label="Close console"
           >
@@ -263,7 +263,7 @@ export function ConsoleDrawer({
         <div
           ref={scrollRef}
           className="min-h-[240px] flex-1 space-y-1.5 overflow-y-auto p-4 font-mono text-xs leading-relaxed"
-          style={{ backgroundColor: '#060709' }}
+          style={{ backgroundColor: '#080C15' }}
         >
           {lines.map((line) => (
             <div
@@ -272,12 +272,12 @@ export function ConsoleDrawer({
               style={{
                 color:
                   line.kind === 'cmd'
-                    ? '#F2F4F8'
+                    ? '#F2F5FC'
                     : line.kind === 'accent'
-                      ? '#6E95FF'
+                      ? '#5C85FF'
                       : line.kind === 'error'
                         ? '#F87171'
-                        : '#A6B0C2',
+                        : '#B4C1D9',
               }}
             >
               {line.text}
@@ -288,8 +288,8 @@ export function ConsoleDrawer({
         <div
           className="flex flex-wrap gap-1.5 border-t px-4 py-2.5"
           style={{
-            backgroundColor: 'var(--oled-surface)',
-            borderColor: 'var(--oled-border)',
+            backgroundColor: '#0E1525',
+            borderColor: 'rgba(236, 242, 255, 0.12)',
           }}
         >
           {QUICK_COMMANDS.map((cmd) => (
@@ -297,10 +297,10 @@ export function ConsoleDrawer({
               key={cmd}
               type="button"
               onClick={() => executeCommand(cmd)}
-              className="min-h-[30px] cursor-pointer rounded border px-2 py-1 font-mono text-[11px] transition-colors hover:border-[#6E95FF]"
+              className="min-h-[30px] cursor-pointer rounded-full border px-2.5 py-1 font-mono text-[11px] transition-colors hover:border-[#5C85FF]"
               style={{
-                borderColor: 'var(--oled-border)',
-                color: 'var(--oled-secondary)',
+                borderColor: 'rgba(236, 242, 255, 0.18)',
+                color: '#B4C1D9',
               }}
             >
               {cmd}
@@ -312,12 +312,12 @@ export function ConsoleDrawer({
           onSubmit={handleSubmit}
           className="flex items-center gap-2 border-t px-4 py-3 font-mono text-xs"
           style={{
-            backgroundColor: '#060709',
-            borderColor: 'var(--oled-border)',
+            backgroundColor: '#080C15',
+            borderColor: 'rgba(236, 242, 255, 0.12)',
           }}
         >
           <span className="shrink-0 font-semibold" style={{ color: '#34D399' }}>
-            kazaki@kz-01:~$
+            kazaki@soc-lab:~$
           </span>
           <input
             ref={inputRef}
@@ -327,7 +327,7 @@ export function ConsoleDrawer({
             placeholder="help"
             aria-label="Enter console command"
             className="w-full bg-transparent text-xs focus:outline-none"
-            style={{ color: '#F2F4F8' }}
+            style={{ color: '#F2F5FC' }}
           />
         </form>
       </div>

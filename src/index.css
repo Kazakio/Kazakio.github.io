@@ -2,76 +2,56 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Flagship Studio Titanium Mode (Bead-Blasted Warm Titanium + Recessed Obsidian OLED) */
-  --bg-canvas: #D8DAD5;
-  --bg-chassis: #E4E5E0;
-  --bg-surface: #ECECE8;
-  --bg-surface-2: #CFD1CB;
-  --border-subtle: #B9BBB4;
-  --border-strong: #8F928A;
+  /* Flagship Light — Cool Optical Porcelain & Electric Sapphire Fibre */
+  --bg-canvas: #F7F9FC;
+  --bg-surface: #FFFFFF;
+  --bg-surface-2: #EEF2F8;
+  --border-subtle: rgba(12, 18, 32, 0.11);
+  --border-strong: rgba(12, 18, 32, 0.24);
 
-  --ink-primary: #141619;
-  --ink-secondary: #383C42;
-  --ink-muted: #565B63;
+  --ink-primary: #0C1220;
+  --ink-secondary: #3B4963;
+  --ink-muted: #5F6F8C;
 
-  /* Recessed Obsidian OLED Instrument Window (Always crisp deep dark glass) */
-  --oled-bg: #0B0D10;
-  --oled-surface: #12151B;
-  --oled-border: #252B36;
-  --oled-ink: #F2F4F8;
-  --oled-secondary: #A6B0C2;
-  --oled-muted: #727D91;
-
-  /* Anodized Electric Signal Cobalt Keycap Accent */
-  --accent: #1E4FFF;
-  --accent-soft: rgba(30, 79, 255, 0.12);
+  --accent: #1B4BFF;
+  --accent-soft: rgba(27, 75, 255, 0.08);
   --accent-ink: #FFFFFF;
-  --signal-ok: #10B981;
-  --signal-warn: #F59E0B;
-  --signal-crit: #EF4444;
+  --signal-ok: #059669;
+  --signal-ok-soft: rgba(5, 150, 105, 0.10);
+  --signal-warn: #D97706;
+  --signal-crit: #DC2626;
 
-  --bevel-top: rgba(255, 255, 255, 0.65);
-  --bevel-bottom: rgba(20, 22, 25, 0.14);
-  --oled-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.72), 0 1px 0 rgba(255, 255, 255, 0.55);
-  --keycap-shadow: 0 2px 0 rgba(20, 22, 25, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.55);
-  --ease-hw: cubic-bezier(0.16, 1, 0.3, 1);
+  --grid-hairline: rgba(12, 18, 32, 0.042);
+  --shadow-soft: 0 1px 2px rgba(12, 18, 32, 0.04), 0 14px 36px -22px rgba(12, 18, 32, 0.14);
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .dark {
-  /* Gunmetal Anodized Titanium Dark Mode */
-  --bg-canvas: #141619;
-  --bg-chassis: #1B1E23;
-  --bg-surface: #22262D;
-  --bg-surface-2: #111316;
-  --border-subtle: #2D323B;
-  --border-strong: #464E5C;
+  /* Midnight Optical Fibre Dark Mode */
+  --bg-canvas: #080C15;
+  --bg-surface: #0E1525;
+  --bg-surface-2: #141E33;
+  --border-subtle: rgba(236, 242, 255, 0.11);
+  --border-strong: rgba(236, 242, 255, 0.24);
 
-  --ink-primary: #F0F2F5;
-  --ink-secondary: #B7BFC9;
-  --ink-muted: #848E9C;
+  --ink-primary: #F2F5FC;
+  --ink-secondary: #B4C1D9;
+  --ink-muted: #7F91B2;
 
-  --oled-bg: #07080A;
-  --oled-surface: #0E1116;
-  --oled-border: #232A35;
-  --oled-ink: #F3F5F8;
-  --oled-secondary: #ABB5C7;
-  --oled-muted: #768196;
-
-  --accent: #4D79FF;
-  --accent-soft: rgba(77, 121, 255, 0.16);
-  --accent-ink: #070B14;
+  --accent: #5C85FF;
+  --accent-soft: rgba(92, 133, 255, 0.14);
+  --accent-ink: #060B18;
   --signal-ok: #34D399;
+  --signal-ok-soft: rgba(52, 211, 153, 0.12);
   --signal-warn: #FBBF24;
   --signal-crit: #F87171;
 
-  --bevel-top: rgba(255, 255, 255, 0.06);
-  --bevel-bottom: rgba(0, 0, 0, 0.45);
-  --oled-shadow: inset 0 2px 16px rgba(0, 0, 0, 0.88), 0 1px 0 rgba(255, 255, 255, 0.05);
-  --keycap-shadow: 0 2px 0 rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --grid-hairline: rgba(236, 242, 255, 0.042);
+  --shadow-soft: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 20px 44px -26px rgba(0, 0, 0, 0.72);
 }
 
 @layer base {
@@ -88,15 +68,14 @@
     margin: 0;
     min-height: 100vh;
     background-color: var(--bg-canvas);
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
     color: var(--ink-primary);
-    line-height: 1.58;
+    line-height: 1.62;
     overflow-x: clip;
   }
 
   h1, h2, h3, h4 {
-    font-family: var(--font-display);
-    letter-spacing: -0.025em;
+    font-family: var(--font-sans);
+    letter-spacing: -0.03em;
   }
 
   code, pre, kbd, .font-mono {
@@ -111,88 +90,58 @@
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
+    border-radius: 4px;
   }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+/* Subtle architectural optical-grid paper */
+.optical-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-hairline) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-hairline) 1px, transparent 1px);
+  background-size: 72px 72px;
 }
 
 @layer components {
-  /* Machined Chassis Deck Panel */
-  .chassis-panel {
-    background-color: var(--bg-chassis);
-    border: 1px solid var(--border-subtle);
-    box-shadow: inset 0 1px 0 var(--bevel-top), 0 1px 2px var(--bevel-bottom);
-  }
-
-  /* Recessed Jet-Black OLED Screen Bay */
-  .oled-screen {
-    background-color: var(--oled-bg);
-    color: var(--oled-ink);
-    border: 1px solid var(--oled-border);
-    box-shadow: var(--oled-shadow);
-  }
-
-  /* Tactile Hardware Keycap Button */
-  .hw-key {
+  .monograph-surface {
     background-color: var(--bg-surface);
-    border: 1px solid var(--border-strong);
-    color: var(--ink-primary);
-    box-shadow: var(--keycap-shadow);
-    transition: transform 110ms var(--ease-hw), border-color 150ms ease, background-color 150ms ease;
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-soft);
   }
 
-  .hw-key:hover {
-    border-color: var(--accent);
-  }
-
-  .hw-key:active {
-    transform: translateY(1px);
-    box-shadow: none;
-  }
-
-  .hw-key-accent {
+  .btn-sapphire {
     background-color: var(--accent);
-    border: 1px solid color-mix(in srgb, var(--accent) 85%, black);
     color: var(--accent-ink);
-    box-shadow: 0 2px 0 rgba(10, 24, 80, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-    transition: transform 110ms var(--ease-hw), opacity 150ms ease;
+    border: 1px solid var(--accent);
+    transition: opacity 160ms ease, transform 160ms var(--ease-editorial);
   }
 
-  .hw-key-accent:hover {
-    opacity: 0.92;
+  .btn-sapphire:hover {
+    opacity: 0.9;
   }
 
-  .hw-key-accent:active {
-    transform: translateY(1px);
-    box-shadow: none;
+  .btn-hairline {
+    background-color: var(--bg-surface);
+    color: var(--ink-primary);
+    border: 1px solid var(--border-strong);
+    transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+  }
+
+  .btn-hairline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
   }
 }
 
-/* Hardware Chassis Screw Slot Micro-Detail */
-.screw-mark {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  position: relative;
-  opacity: 0.7;
-}
-
-.screw-mark::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 1px;
-  right: 1px;
-  height: 1px;
-  background: var(--border-strong);
-  transform: translateY(-50%) rotate(-35deg);
-}
-
-/* Motion */
-@keyframes panelEnter {
+/* Hero editorial choreography */
+@keyframes glideUp {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -200,8 +149,31 @@
   }
 }
 
-.panel-enter {
-  animation: panelEnter 420ms var(--ease-hw) both;
+.glide-1 {
+  animation: glideUp 540ms var(--ease-editorial) both;
+}
+
+.glide-2 {
+  animation: glideUp 600ms var(--ease-editorial) 90ms both;
+}
+
+.glide-3 {
+  animation: glideUp 660ms var(--ease-editorial) 170ms both;
+}
+
+@keyframes sheetSlide {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.sheet-enter {
+  animation: sheetSlide 240ms var(--ease-editorial) both;
 }
 
 @keyframes modalFade {
@@ -216,10 +188,11 @@
 }
 
 .modal-enter {
-  animation: modalFade 200ms var(--ease-hw) both;
+  animation: modalFade 200ms var(--ease-editorial) both;
 }
 
-@keyframes signalDash {
+/* Animated optical-fibre packet dashes */
+@keyframes fiberFlow {
   to {
     stroke-dashoffset: -44;
   }
@@ -227,12 +200,12 @@
 
 .signal-edge {
   stroke-dasharray: 5 9;
-  animation: signalDash 1.3s linear infinite;
+  animation: fiberFlow 1.3s linear infinite;
 }
 
 .signal-edge-fast {
   stroke-dasharray: 7 7;
-  animation: signalDash 0.68s linear infinite;
+  animation: fiberFlow 0.68s linear infinite;
 }
 
 .signal-paused {
@@ -259,14 +232,14 @@
 
 ::-webkit-scrollbar-thumb {
   background: var(--border-strong);
-  border-radius: 4px;
+  border-radius: 999px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .panel-enter,
+  .glide-1,
+  .glide-2,
+  .glide-3,
+  .sheet-enter,
   .modal-enter,
   .signal-edge,
   .signal-edge-fast {

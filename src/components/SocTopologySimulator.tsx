@@ -63,10 +63,10 @@ function getDirectedPath(from: TopologyNode['id'], to: TopologyNode['id']): stri
 }
 
 function getEdgeColor(tone: 'signal' | 'secure' | 'alert' | 'critical'): string {
-  if (tone === 'critical') return '#F87171'
-  if (tone === 'alert') return '#FBBF24'
-  if (tone === 'secure') return '#34D399'
-  return '#6E95FF'
+  if (tone === 'critical') return 'var(--signal-crit)'
+  if (tone === 'alert') return 'var(--signal-warn)'
+  if (tone === 'secure') return 'var(--signal-ok)'
+  return 'var(--accent)'
 }
 
 export function SocTopologySimulator({ lang }: SocTopologySimulatorProps) {
@@ -96,410 +96,407 @@ export function SocTopologySimulator({ lang }: SocTopologySimulatorProps) {
 
   const statusLed =
     scenario.severity === 'critical'
-      ? '#F87171'
+      ? 'var(--signal-crit)'
       : scenario.severity === 'alert'
-        ? '#FBBF24'
-        : '#34D399'
+        ? 'var(--signal-warn)'
+        : 'var(--signal-ok)'
 
   return (
-    <section id="soc-lab" aria-labelledby="soc-lab-heading" className="scroll-mt-32 py-6 sm:py-10 lg:scroll-mt-20">
-      <div className="mx-auto max-w-[1320px] px-3 sm:px-6 lg:px-8">
-        <div className="chassis-panel overflow-hidden rounded-2xl p-4 sm:p-6">
-          {/* Header + Mode Keycaps */}
-          <div className="mb-5 flex flex-col gap-4 border-b pb-5 lg:flex-row lg:items-end lg:justify-between" style={{ borderColor: 'var(--border-subtle)' }}>
-            <div>
-              <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase" style={{ color: 'var(--accent)' }}>
-                <span className="screw-mark" aria-hidden="true" />
-                <span>{lang === 'en' ? 'MODULE 02 // DUAL-MODE BENCH' : 'MODULE 02 // BANC LAB & CIDR'}</span>
-              </div>
-              <h2
-                id="soc-lab-heading"
-                className="mt-1.5 text-2xl font-extrabold tracking-tight sm:text-4xl"
-                style={{ color: 'var(--ink-primary)' }}
-              >
-                {UI_COPY.soc.title[lang]}
-              </h2>
-              <p className="mt-1.5 max-w-[64ch] text-sm" style={{ color: 'var(--ink-secondary)' }}>
-                {UI_COPY.soc.subtitle[lang]}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Lab instrument mode">
-              <button
-                role="tab"
-                type="button"
-                aria-selected={labMode === 'topology'}
-                onClick={() => setLabMode('topology')}
-                className={`min-h-[40px] cursor-pointer rounded-md px-3.5 py-2 font-mono text-[11px] font-semibold uppercase ${
-                  labMode === 'topology' ? 'hw-key-accent' : 'hw-key'
-                }`}
-              >
-                {lang === 'en' ? '01 SOC Topology' : '01 Topologie SOC'}
-              </button>
-              <button
-                role="tab"
-                type="button"
-                aria-selected={labMode === 'cidr'}
-                onClick={() => setLabMode('cidr')}
-                className={`min-h-[40px] cursor-pointer rounded-md px-3.5 py-2 font-mono text-[11px] font-semibold uppercase ${
-                  labMode === 'cidr' ? 'hw-key-accent' : 'hw-key'
-                }`}
-              >
-                {lang === 'en' ? '02 CIDR / Wildcard' : '02 Calcul CIDR'}
-              </button>
-            </div>
+    <section
+      id="soc-lab"
+      aria-labelledby="soc-lab-heading"
+      className="scroll-mt-28 border-b py-16 sm:py-22 lg:scroll-mt-20"
+      style={{ borderColor: 'var(--border-subtle)' }}
+    >
+      <div className="mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-8">
+        <div className="mb-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs font-semibold uppercase" style={{ color: 'var(--accent)' }}>
+              {lang === 'en' ? '02 — Interactive Network & SOC Lab' : '02 — Lab Réseau & SOC Interactif'}
+            </p>
+            <h2 id="soc-lab-heading" className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl" style={{ color: 'var(--ink-primary)' }}>
+              {UI_COPY.soc.title[lang]}
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--ink-secondary)' }}>
+              {UI_COPY.soc.subtitle[lang]}
+            </p>
           </div>
 
-          {/* Recessed OLED Lab Console */}
-          <div className="oled-screen overflow-hidden rounded-xl">
-            {labMode === 'cidr' ? (
-              <CidrCalculatorPanel lang={lang} />
-            ) : (
-              <>
-                {/* Scenario Key Deck */}
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Lab mode">
+            <button
+              role="tab"
+              type="button"
+              aria-selected={labMode === 'topology'}
+              onClick={() => setLabMode('topology')}
+              className={`min-h-[40px] cursor-pointer rounded-full px-4 py-2 text-xs font-semibold ${
+                labMode === 'topology' ? 'btn-sapphire' : 'btn-hairline'
+              }`}
+            >
+              {lang === 'en' ? 'SOC Topology' : 'Topologie SOC'}
+            </button>
+            <button
+              role="tab"
+              type="button"
+              aria-selected={labMode === 'cidr'}
+              onClick={() => setLabMode('cidr')}
+              className={`min-h-[40px] cursor-pointer rounded-full px-4 py-2 text-xs font-semibold ${
+                labMode === 'cidr' ? 'btn-sapphire' : 'btn-hairline'
+              }`}
+            >
+              {lang === 'en' ? 'IPv4 CIDR & Wildcard' : 'Calculateur CIDR'}
+            </button>
+          </div>
+        </div>
+
+        <div className="monograph-surface overflow-hidden rounded-2xl">
+          {labMode === 'cidr' ? (
+            <CidrCalculatorPanel lang={lang} />
+          ) : (
+            <>
+              {/* Scenario Controls Bar */}
+              <div
+                className="flex flex-col gap-3 border-b px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-6"
+                style={{ backgroundColor: 'var(--bg-surface-2)', borderColor: 'var(--border-subtle)' }}
+              >
                 <div
-                  className="flex flex-col gap-3 border-b px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-6"
-                  style={{ backgroundColor: 'var(--oled-surface)', borderColor: 'var(--oled-border)' }}
+                  role="group"
+                  aria-label={lang === 'en' ? 'Select simulation scenario' : 'Choisir un scénario'}
+                  className="flex flex-wrap gap-1.5"
                 >
-                  <div
-                    role="group"
-                    aria-label={lang === 'en' ? 'Select simulation scenario' : 'Choisir un scénario'}
-                    className="grid grid-cols-3 gap-1.5 sm:flex sm:flex-nowrap"
-                  >
-                    {TOPOLOGY_SCENARIOS.map((item, idx) => {
-                      const active = item.id === scenarioId
-                      const led =
-                        item.severity === 'critical'
-                          ? '#F87171'
-                          : item.severity === 'alert'
-                            ? '#FBBF24'
-                            : '#34D399'
+                  {TOPOLOGY_SCENARIOS.map((item) => {
+                    const active = item.id === scenarioId
+                    const led =
+                      item.severity === 'critical'
+                        ? 'var(--signal-crit)'
+                        : item.severity === 'alert'
+                          ? 'var(--signal-warn)'
+                          : 'var(--signal-ok)'
 
-                      return (
-                        <button
-                          key={item.id}
-                          type="button"
-                          aria-pressed={active}
-                          onClick={() => handleScenarioSelect(item.id)}
-                          className="inline-flex min-h-[38px] cursor-pointer items-center justify-center gap-1.5 rounded-md border px-2.5 py-1.5 font-mono text-[11px] font-semibold whitespace-nowrap uppercase transition-colors sm:px-3"
-                          style={{
-                            backgroundColor: active ? '#172033' : 'transparent',
-                            borderColor: active ? '#4D79FF' : 'var(--oled-border)',
-                            color: active ? 'var(--oled-ink)' : 'var(--oled-secondary)',
-                          }}
-                        >
-                          <span
-                            aria-hidden="true"
-                            className="h-2 w-2 shrink-0 rounded-full"
-                            style={{ backgroundColor: active ? led : '#3A4354' }}
-                          />
-                          <span className="truncate">
-                            <span className="hidden lg:inline">0{idx + 1} </span>
-                            {item.shortLabel[lang]}
-                          </span>
-                        </button>
-                      )
-                    })}
-                  </div>
-
-                  <div className="flex shrink-0 items-center justify-between gap-2 sm:justify-end">
-                    <span className="hidden items-center gap-2 font-mono text-[11px] xl:inline-flex" style={{ color: 'var(--oled-muted)' }}>
-                      <span className="h-2 w-2 rounded-full" style={{ backgroundColor: statusLed }} />
-                      <span>{scenario.label[lang]}</span>
-                    </span>
-                    <div className="flex items-center gap-1.5">
+                    return (
                       <button
+                        key={item.id}
                         type="button"
-                        onClick={() => setIsPaused((p) => !p)}
-                        aria-pressed={isPaused}
-                        aria-label={
-                          isPaused
-                            ? lang === 'en'
-                              ? 'Resume simulation'
-                              : 'Reprendre la simulation'
-                            : lang === 'en'
-                              ? 'Pause simulation'
-                              : 'Mettre la simulation en pause'
-                        }
-                        className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-md border px-3 font-mono text-[11px] uppercase transition-colors hover:border-[#6E95FF]"
-                        style={{ borderColor: 'var(--oled-border)', color: 'var(--oled-secondary)' }}
+                        aria-pressed={active}
+                        onClick={() => handleScenarioSelect(item.id)}
+                        className="inline-flex min-h-[38px] cursor-pointer items-center justify-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors"
+                        style={{
+                          backgroundColor: active ? 'var(--bg-surface)' : 'transparent',
+                          borderColor: active ? 'var(--accent)' : 'var(--border-subtle)',
+                          color: active ? 'var(--ink-primary)' : 'var(--ink-secondary)',
+                        }}
                       >
-                        {isPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
-                        <span className="hidden sm:inline">{isPaused ? (lang === 'en' ? 'Resume' : 'Reprendre') : 'Pause'}</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleReset}
-                        className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border transition-colors hover:border-[#6E95FF]"
-                        style={{ borderColor: 'var(--oled-border)', color: 'var(--oled-secondary)' }}
-                        aria-label={UI_COPY.soc.reset[lang]}
-                      >
-                        <RotateCcw className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Clickable Hop-by-Hop Trace */}
-                <div className="space-y-3 border-b px-4 py-3.5 sm:px-6" style={{ borderColor: 'var(--oled-border)' }}>
-                  <p className="text-xs leading-relaxed sm:text-sm" style={{ color: 'var(--oled-secondary)' }}>
-                    {scenario.description[lang]}
-                  </p>
-                  <div className="flex flex-wrap items-center gap-1.5" aria-label="Active packet trace path">
-                    <span className="mr-1 font-mono text-[10px] font-semibold uppercase" style={{ color: 'var(--oled-muted)' }}>
-                      {lang === 'en' ? 'TRACE:' : 'FLUX :'}
-                    </span>
-                    {SCENARIO_TRACE_HOPS[scenarioId].map((hopId, idx, arr) => {
-                      const hopNode = TOPOLOGY_NODES.find((n) => n.id === hopId)
-                      if (!hopNode) return null
-                      const isSelected = selectedId === hopId
-                      return (
-                        <span key={`${scenarioId}-hop-${hopId}`} className="inline-flex items-center gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() => setSelectedId(hopId)}
-                            className="cursor-pointer rounded border px-2 py-0.5 font-mono text-[10px] font-semibold transition-colors"
-                            style={{
-                              backgroundColor: isSelected ? 'var(--accent)' : '#12151B',
-                              borderColor: isSelected ? 'var(--accent)' : 'var(--oled-border)',
-                              color: isSelected ? '#FFFFFF' : 'var(--oled-ink)',
-                            }}
-                          >
-                            {idx + 1}. {hopNode.label}
-                          </button>
-                          {idx < arr.length - 1 && (
-                            <span aria-hidden="true" className="font-mono text-[10px]" style={{ color: 'var(--oled-muted)' }}>
-                              →
-                            </span>
-                          )}
-                        </span>
-                      )
-                    })}
-                  </div>
-                </div>
-
-                {/* Phone-Native Vertical OLED Rack Selector (< md) */}
-                <div className="block p-4 md:hidden">
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    {TOPOLOGY_NODES.map((node) => {
-                      const isSelected = node.id === selectedId
-                      const isActive = scenario.activeEdges.some((e) => e.from === node.id || e.to === node.id)
-                      return (
-                        <button
-                          key={node.id}
-                          type="button"
-                          onClick={() => setSelectedId(node.id)}
-                          aria-pressed={isSelected}
-                          className="flex min-h-[54px] cursor-pointer items-center justify-between rounded-lg border px-3.5 py-2.5 text-left"
-                          style={{
-                            backgroundColor: isSelected ? '#172033' : '#11141A',
-                            borderColor: isSelected ? '#4D79FF' : 'var(--oled-border)',
-                          }}
-                        >
-                          <div className="min-w-0 pr-3">
-                            <p className="truncate font-mono text-xs font-semibold" style={{ color: 'var(--oled-ink)' }}>
-                              {node.label}
-                            </p>
-                            <p className="truncate text-[11px]" style={{ color: 'var(--oled-muted)' }}>
-                              {node.sublabel}
-                            </p>
-                          </div>
-                          <div className="flex shrink-0 items-center gap-2">
-                            <span className="font-mono text-[10px]" style={{ color: 'var(--oled-secondary)' }}>
-                              {node.ip}
-                            </span>
-                            <span
-                              className="h-2 w-2 rounded-full"
-                              style={{
-                                backgroundColor:
-                                  node.id === 'test' && scenario.severity !== 'healthy'
-                                    ? '#F87171'
-                                    : isActive
-                                      ? '#34D399'
-                                      : '#3A4354',
-                              }}
-                            />
-                          </div>
-                        </button>
-                      )
-                    })}
-                  </div>
-                </div>
-
-                {/* Tablet & Desktop OLED Schematic (md+) */}
-                <div className="hidden overflow-x-auto px-6 py-7 md:block">
-                  <svg
-                    viewBox="0 0 720 282"
-                    className="mx-auto h-auto w-full max-w-[1000px]"
-                    role="img"
-                    aria-label="Interactive OLED SOC and VLAN network topology schematic"
-                  >
-                    <rect
-                      x="498"
-                      y="14"
-                      width="198"
-                      height="236"
-                      rx="6"
-                      fill="none"
-                      stroke="#252B36"
-                      strokeDasharray="4 4"
-                    />
-                    <text
-                      x="508"
-                      y="27"
-                      fill="#6E95FF"
-                      fontSize="8.5"
-                      fontFamily="var(--font-mono)"
-                      letterSpacing="0.08em"
-                    >
-                      802.1Q VLAN SEGMENTS
-                    </text>
-
-                    {BASE_PATHS.map((d, i) => (
-                      <path key={i} d={d} fill="none" stroke="#2D3646" strokeWidth="1.3" />
-                    ))}
-
-                    {scenario.activeEdges.map((edge, idx) => {
-                      const d = getDirectedPath(edge.from, edge.to)
-                      if (!d) return null
-                      return (
-                        <path
-                          key={`${scenarioId}-${idx}`}
-                          d={d}
-                          fill="none"
-                          stroke={getEdgeColor(edge.tone)}
-                          strokeWidth="2.2"
-                          className={`${edge.fast ? 'signal-edge-fast' : 'signal-edge'} ${
-                            isPaused ? 'signal-paused' : ''
-                          }`}
+                        <span
+                          aria-hidden="true"
+                          className="h-2 w-2 shrink-0 rounded-full"
+                          style={{ backgroundColor: active ? led : 'var(--border-strong)' }}
                         />
-                      )
-                    })}
-
-                    {TOPOLOGY_NODES.map((node) => {
-                      const pos = NODE_POSITIONS[node.id]
-                      const h = 54
-                      const x = pos.x - pos.w / 2
-                      const y = pos.y - h / 2
-                      const isSelected = node.id === selectedId
-                      const isAlert =
-                        (node.id === 'test' && scenario.severity !== 'healthy') ||
-                        (node.id === 'ai-agent' && scenario.severity === 'critical')
-                      const ledFill = isAlert ? '#F87171' : isSelected ? '#6E95FF' : '#34D399'
-
-                      return (
-                        <g
-                          key={node.id}
-                          role="button"
-                          tabIndex={0}
-                          aria-pressed={isSelected}
-                          aria-label={`${node.label} ${node.sublabel} (${node.ip})`}
-                          onClick={() => setSelectedId(node.id)}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter' || e.key === ' ') {
-                              e.preventDefault()
-                              setSelectedId(node.id)
-                            }
-                          }}
-                          className="cursor-pointer focus:outline-none"
-                        >
-                          <rect
-                            x={x}
-                            y={y}
-                            width={pos.w}
-                            height={h}
-                            rx="6"
-                            fill={isSelected ? '#172033' : '#12151B'}
-                            stroke={isSelected ? '#4D79FF' : '#2C3444'}
-                            strokeWidth={isSelected ? '1.7' : '1.1'}
-                          />
-                          <circle cx={x + pos.w - 10} cy={y + 10} r="2.8" fill={ledFill} />
-                          <text x={x + 10} y={y + 19} fill="#F2F4F8" fontSize="10" fontWeight="700" fontFamily="var(--font-display)">
-                            {node.label}
-                          </text>
-                          <text x={x + 10} y={y + 33} fill="#A6B0C2" fontSize="8.3" fontFamily="var(--font-sans)">
-                            {node.sublabel}
-                          </text>
-                          <text x={x + 10} y={y + 46} fill="#727D91" fontSize="7.8" fontFamily="var(--font-mono)">
-                            {node.ip}
-                          </text>
-                        </g>
-                      )
-                    })}
-                  </svg>
+                        <span>{item.shortLabel[lang]}</span>
+                      </button>
+                    )
+                  })}
                 </div>
 
-                {/* Node Inspector + Syslog Stream */}
-                <div
-                  className="grid grid-cols-1 divide-y border-t lg:grid-cols-12 lg:divide-x lg:divide-y-0"
-                  style={{ borderColor: 'var(--oled-border)' }}
-                >
-                  <div className="p-5 sm:p-6 lg:col-span-7" style={{ borderColor: 'var(--oled-border)' }}>
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <div>
-                        <p className="font-mono text-[10px] font-semibold uppercase" style={{ color: '#6E95FF' }}>
-                          {UI_COPY.soc.inspectorTitle[lang]} // {selectedNode.hardware}
-                        </p>
-                        <h3 className="mt-1 text-lg font-bold" style={{ color: 'var(--oled-ink)' }}>
-                          {selectedNode.label} — {selectedNode.role[lang]}
-                        </h3>
-                      </div>
-                      <span className="font-mono text-xs" style={{ color: 'var(--oled-muted)' }}>
-                        {selectedNode.ip}
-                      </span>
-                    </div>
-                    <p className="mt-2.5 text-sm leading-relaxed" style={{ color: 'var(--oled-secondary)' }}>
-                      {selectedNode.summary[lang]}
-                    </p>
-                    <p className="mt-3.5 font-mono text-[11px]" style={{ color: 'var(--oled-muted)' }}>
-                      {selectedNode.controls.join('  /  ')}
-                    </p>
-                    <pre
-                      className="mt-4 overflow-x-auto rounded-lg border p-4 font-mono text-xs leading-relaxed"
-                      style={{ backgroundColor: '#060709', borderColor: 'var(--oled-border)', color: '#D5DEED' }}
+                <div className="flex shrink-0 items-center justify-between gap-2 sm:justify-end">
+                  <span className="hidden items-center gap-2 font-mono text-xs xl:inline-flex" style={{ color: 'var(--ink-muted)' }}>
+                    <span className="h-2 w-2 rounded-full" style={{ backgroundColor: statusLed }} />
+                    <span>{scenario.label[lang]}</span>
+                  </span>
+
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setIsPaused((p) => !p)}
+                      aria-pressed={isPaused}
+                      aria-label={
+                        isPaused
+                          ? lang === 'en'
+                            ? 'Resume simulation'
+                            : 'Reprendre la simulation'
+                          : lang === 'en'
+                            ? 'Pause simulation'
+                            : 'Mettre la simulation en pause'
+                      }
+                      className="btn-hairline inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium"
                     >
-                      <code>{selectedNode.cliPreview}</code>
-                    </pre>
-                  </div>
-
-                  <div
-                    className="flex flex-col p-5 sm:p-6 lg:col-span-5"
-                    style={{ backgroundColor: 'var(--oled-surface)', borderColor: 'var(--oled-border)' }}
-                  >
-                    <div className="mb-3 flex items-center justify-between font-mono text-[11px] uppercase">
-                      <span style={{ color: 'var(--oled-ink)' }}>{UI_COPY.soc.eventLogTitle[lang]}</span>
-                      <span style={{ color: statusLed }}>{scenario.events.length} LOGS</span>
-                    </div>
-                    <div className="divide-y border-y" style={{ borderColor: 'var(--oled-border)' }} aria-live="polite">
-                      {scenario.events.map((ev, idx) => {
-                        const sevColor =
-                          ev.severity === 'HIGH'
-                            ? '#F87171'
-                            : ev.severity === 'ACTION'
-                              ? '#6E95FF'
-                              : ev.severity === 'WARN'
-                                ? '#FBBF24'
-                                : '#34D399'
-                        return (
-                          <div key={`${scenarioId}-${idx}`} className="py-3.5" style={{ borderColor: 'var(--oled-border)' }}>
-                            <div className="flex items-center justify-between gap-2 font-mono text-[10px]">
-                              <span className="font-semibold" style={{ color: sevColor }}>
-                                [{ev.severity}] {ev.source}
-                              </span>
-                              <span style={{ color: 'var(--oled-muted)' }}>{ev.timestamp}</span>
-                            </div>
-                            <p className="mt-1.5 text-xs leading-relaxed" style={{ color: 'var(--oled-secondary)' }}>
-                              {ev.message[lang]}
-                            </p>
-                          </div>
-                        )
-                      })}
-                    </div>
+                      {isPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+                      <span className="hidden sm:inline">{isPaused ? (lang === 'en' ? 'Resume' : 'Reprendre') : 'Pause'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleReset}
+                      className="btn-hairline inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full"
+                      aria-label={UI_COPY.soc.reset[lang]}
+                    >
+                      <RotateCcw className="h-3.5 w-3.5" />
+                    </button>
                   </div>
                 </div>
-              </>
-            )}
-          </div>
+              </div>
+
+              {/* Description + Clickable Hop-by-Hop Packet Trace */}
+              <div className="space-y-3 border-b px-4 py-3.5 sm:px-6" style={{ borderColor: 'var(--border-subtle)' }}>
+                <p className="text-xs leading-relaxed sm:text-sm" style={{ color: 'var(--ink-secondary)' }}>
+                  {scenario.description[lang]}
+                </p>
+
+                <div className="flex flex-wrap items-center gap-1.5" aria-label="Active packet trace path">
+                  <span className="mr-1 font-mono text-[11px] font-semibold uppercase" style={{ color: 'var(--ink-muted)' }}>
+                    {lang === 'en' ? 'Trace:' : 'Flux :'}
+                  </span>
+                  {SCENARIO_TRACE_HOPS[scenarioId].map((hopId, idx, arr) => {
+                    const hopNode = TOPOLOGY_NODES.find((n) => n.id === hopId)
+                    if (!hopNode) return null
+                    const isSelected = selectedId === hopId
+                    return (
+                      <span key={`${scenarioId}-hop-${hopId}`} className="inline-flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedId(hopId)}
+                          className="cursor-pointer rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium transition-colors"
+                          style={{
+                            backgroundColor: isSelected ? 'var(--accent)' : 'var(--bg-canvas)',
+                            borderColor: isSelected ? 'var(--accent)' : 'var(--border-subtle)',
+                            color: isSelected ? 'var(--accent-ink)' : 'var(--ink-primary)',
+                          }}
+                        >
+                          {idx + 1}. {hopNode.label}
+                        </button>
+                        {idx < arr.length - 1 && (
+                          <span aria-hidden="true" className="font-mono text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+                            →
+                          </span>
+                        )}
+                      </span>
+                    )
+                  })}
+                </div>
+              </div>
+
+              {/* Mobile-Native Vertical Node Selector (< md) */}
+              <div className="block p-4 md:hidden">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {TOPOLOGY_NODES.map((node) => {
+                    const isSelected = node.id === selectedId
+                    const isActive = scenario.activeEdges.some((e) => e.from === node.id || e.to === node.id)
+                    return (
+                      <button
+                        key={node.id}
+                        type="button"
+                        onClick={() => setSelectedId(node.id)}
+                        aria-pressed={isSelected}
+                        className="flex min-h-[54px] cursor-pointer items-center justify-between rounded-xl border px-3.5 py-2.5 text-left"
+                        style={{
+                          backgroundColor: isSelected ? 'var(--accent-soft)' : 'var(--bg-canvas)',
+                          borderColor: isSelected ? 'var(--accent)' : 'var(--border-subtle)',
+                        }}
+                      >
+                        <div className="min-w-0 pr-3">
+                          <p className="truncate font-mono text-xs font-semibold" style={{ color: 'var(--ink-primary)' }}>
+                            {node.label}
+                          </p>
+                          <p className="truncate text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+                            {node.sublabel}
+                          </p>
+                        </div>
+                        <div className="flex shrink-0 items-center gap-2">
+                          <span className="font-mono text-[10px]" style={{ color: 'var(--ink-secondary)' }}>
+                            {node.ip}
+                          </span>
+                          <span
+                            className="h-2 w-2 rounded-full"
+                            style={{
+                              backgroundColor:
+                                node.id === 'test' && scenario.severity !== 'healthy'
+                                  ? 'var(--signal-crit)'
+                                  : isActive
+                                    ? 'var(--signal-ok)'
+                                    : 'var(--border-strong)',
+                            }}
+                          />
+                        </div>
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+
+              {/* Tablet & Desktop Optical Porcelain Schematic (md+) */}
+              <div className="optical-grid hidden overflow-x-auto px-6 py-7 md:block" style={{ backgroundColor: 'var(--bg-canvas)' }}>
+                <svg
+                  viewBox="0 0 720 282"
+                  className="mx-auto h-auto w-full max-w-[980px]"
+                  role="img"
+                  aria-label="Interactive SOC and VLAN optical network schematic"
+                >
+                  <rect
+                    x="498"
+                    y="14"
+                    width="198"
+                    height="236"
+                    rx="10"
+                    fill="var(--bg-surface)"
+                    fillOpacity="0.6"
+                    stroke="var(--border-strong)"
+                    strokeDasharray="4 4"
+                  />
+                  <text
+                    x="510"
+                    y="28"
+                    fill="var(--accent)"
+                    fontSize="8.5"
+                    fontFamily="var(--font-mono)"
+                    fontWeight="600"
+                    letterSpacing="0.06em"
+                  >
+                    802.1Q VLAN SEGMENTS
+                  </text>
+
+                  {BASE_PATHS.map((d, i) => (
+                    <path key={i} d={d} fill="none" stroke="var(--border-strong)" strokeWidth="1.3" />
+                  ))}
+
+                  {scenario.activeEdges.map((edge, idx) => {
+                    const d = getDirectedPath(edge.from, edge.to)
+                    if (!d) return null
+                    return (
+                      <path
+                        key={`${scenarioId}-${idx}`}
+                        d={d}
+                        fill="none"
+                        stroke={getEdgeColor(edge.tone)}
+                        strokeWidth="2.3"
+                        className={`${edge.fast ? 'signal-edge-fast' : 'signal-edge'} ${
+                          isPaused ? 'signal-paused' : ''
+                        }`}
+                      />
+                    )
+                  })}
+
+                  {TOPOLOGY_NODES.map((node) => {
+                    const pos = NODE_POSITIONS[node.id]
+                    const h = 54
+                    const x = pos.x - pos.w / 2
+                    const y = pos.y - h / 2
+                    const isSelected = node.id === selectedId
+                    const isAlert =
+                      (node.id === 'test' && scenario.severity !== 'healthy') ||
+                      (node.id === 'ai-agent' && scenario.severity === 'critical')
+                    const ledFill = isAlert ? 'var(--signal-crit)' : isSelected ? 'var(--accent)' : 'var(--signal-ok)'
+
+                    return (
+                      <g
+                        key={node.id}
+                        role="button"
+                        tabIndex={0}
+                        aria-pressed={isSelected}
+                        aria-label={`${node.label} ${node.sublabel} (${node.ip})`}
+                        onClick={() => setSelectedId(node.id)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault()
+                            setSelectedId(node.id)
+                          }
+                        }}
+                        className="cursor-pointer focus:outline-none"
+                      >
+                        <rect
+                          x={x}
+                          y={y}
+                          width={pos.w}
+                          height={h}
+                          rx="8"
+                          fill="var(--bg-surface)"
+                          stroke={isSelected ? 'var(--accent)' : 'var(--border-strong)'}
+                          strokeWidth={isSelected ? '1.8' : '1.15'}
+                        />
+                        <circle cx={x + pos.w - 11} cy={y + 11} r="3" fill={ledFill} />
+                        <text x={x + 11} y={y + 20} fill="var(--ink-primary)" fontSize="10" fontWeight="700" fontFamily="var(--font-sans)">
+                          {node.label}
+                        </text>
+                        <text x={x + 11} y={y + 34} fill="var(--ink-secondary)" fontSize="8.3" fontFamily="var(--font-sans)">
+                          {node.sublabel}
+                        </text>
+                        <text x={x + 11} y={y + 46} fill="var(--ink-muted)" fontSize="7.8" fontFamily="var(--font-mono)">
+                          {node.ip}
+                        </text>
+                      </g>
+                    )
+                  })}
+                </svg>
+              </div>
+
+              {/* Lower Split: Node Inspector + Simulated Telemetry Feed */}
+              <div
+                className="grid grid-cols-1 divide-y border-t lg:grid-cols-12 lg:divide-x lg:divide-y-0"
+                style={{ borderColor: 'var(--border-subtle)' }}
+              >
+                <div className="p-5 sm:p-6 lg:col-span-7" style={{ borderColor: 'var(--border-subtle)' }}>
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <div>
+                      <p className="font-mono text-xs font-semibold uppercase" style={{ color: 'var(--accent)' }}>
+                        {UI_COPY.soc.inspectorTitle[lang]} — {selectedNode.hardware}
+                      </p>
+                      <h3 className="mt-1 text-lg font-bold" style={{ color: 'var(--ink-primary)' }}>
+                        {selectedNode.label} · {selectedNode.role[lang]}
+                      </h3>
+                    </div>
+                    <span className="font-mono text-xs" style={{ color: 'var(--ink-muted)' }}>
+                      {selectedNode.ip}
+                    </span>
+                  </div>
+                  <p className="mt-2.5 text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+                    {selectedNode.summary[lang]}
+                  </p>
+                  <p className="mt-3 font-mono text-xs" style={{ color: 'var(--ink-muted)' }}>
+                    {selectedNode.controls.join('  ·  ')}
+                  </p>
+                  <pre
+                    className="mt-4 overflow-x-auto rounded-xl border p-4 font-mono text-xs leading-relaxed"
+                    style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--border-subtle)', color: 'var(--ink-primary)' }}
+                  >
+                    <code>{selectedNode.cliPreview}</code>
+                  </pre>
+                </div>
+
+                <div
+                  className="flex flex-col p-5 sm:p-6 lg:col-span-5"
+                  style={{ backgroundColor: 'var(--bg-surface-2)', borderColor: 'var(--border-subtle)' }}
+                >
+                  <div className="mb-3 flex items-center justify-between font-mono text-xs uppercase">
+                    <span className="font-semibold" style={{ color: 'var(--ink-primary)' }}>
+                      {UI_COPY.soc.eventLogTitle[lang]}
+                    </span>
+                    <span style={{ color: statusLed }}>{scenario.events.length} events</span>
+                  </div>
+                  <div className="divide-y border-y" style={{ borderColor: 'var(--border-subtle)' }} aria-live="polite">
+                    {scenario.events.map((ev, idx) => {
+                      const sevColor =
+                        ev.severity === 'HIGH'
+                          ? 'var(--signal-crit)'
+                          : ev.severity === 'ACTION'
+                            ? 'var(--accent)'
+                            : ev.severity === 'WARN'
+                              ? 'var(--signal-warn)'
+                              : 'var(--signal-ok)'
+                      return (
+                        <div key={`${scenarioId}-${idx}`} className="py-3.5" style={{ borderColor: 'var(--border-subtle)' }}>
+                          <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
+                            <span className="font-semibold" style={{ color: sevColor }}>
+                              [{ev.severity}] {ev.source}
+                            </span>
+                            <span style={{ color: 'var(--ink-muted)' }}>{ev.timestamp}</span>
+                          </div>
+                          <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+                            {ev.message[lang]}
+                          </p>
+                        </div>
+                      )
+                    })}
+                  </div>
+                </div>
+              </div>
+            </>
+          )}
         </div>
       </div>
     </section>
