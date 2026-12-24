@@ -55,6 +55,7 @@ export interface ProjectItem {
   repoUrl?: string
   schematicId:
     | 'ai-soc'
+    | 'pqc-cbom'
     | 'soc-lab'
     | 'usb-kit'
     | 'cisco-lab'
@@ -126,6 +127,7 @@ export interface RunbookItem {
 
 export interface ReferenceArticle {
   id: string
+  kind?: 'medium' | 'docs'
   category: BilingualText
   title: string
   source: string
@@ -538,62 +540,110 @@ export const PROJECTS: ProjectItem[] = [
     category: 'soc',
     period: '2026 – 2027',
     context: {
-      en: 'Bachelor Capstone Project · EURELEC Casablanca',
-      fr: 'Projet de Licence (Bac+3) · EURELEC Casablanca',
+      en: 'Open-Source Capstone · GitHub (Kazakio/soc-shield-triage)',
+      fr: 'Projet Licence Open-Source · GitHub (Kazakio/soc-shield-triage)',
     },
-    status: { en: 'Active Development', fr: 'En cours' },
+    status: { en: 'Open Source · CI Passing', fr: 'Open Source · CI Validée' },
     title: {
-      en: 'Autonomous AI-Driven SOC Agent',
-      fr: 'Agent SOC Autonome Piloté par l’IA',
+      en: 'SOC Shield Triage — Log-Injection-Hardened AI SOC Correlator',
+      fr: 'SOC Shield Triage — Corrélateur SOC IA Durci Anti-Injection',
     },
     tagline: {
-      en: 'AI-assisted alert triage and incident response acceleration on top of Wazuh SIEM and TheHive.',
-      fr: 'Analyse assistée par IA des alertes SIEM et accélération de la réponse aux incidents sur Wazuh et TheHive.',
+      en: 'Zero-dependency OWASP Agentic ASI01/ASI02 log firewall, MITRE ATT&CK kill-chain correlator, and blast-radius-safe playbooks.',
+      fr: 'Pare-feu de journaux OWASP Agentic ASI01/ASI02 sans dépendance, corrélateur MITRE ATT&CK et playbooks sécurisés.',
     },
     description: {
-      en: 'Designing an interactive security operations lab where an AI agent ingests structured SIEM alerts, enriches source/destination context across segmented VLANs, filters low-signal noise, and proposes concrete containment playbooks for junior analysts.',
-      fr: 'Conception d’un laboratoire de sécurité dans lequel un agent d’intelligence artificielle ingère les alertes SIEM, enrichit le contexte réseau entre VLANs, réduit le bruit et propose des actions de réponse concrètes.',
+      en: 'Built a zero-dependency Python SOC triage engine that neutralizes adversarial prompt injection inside raw SSH/HTTP/FortiGate/Wazuh logs before any LLM touches them, correlates multi-stage VLAN kill chains, and generates human-approved containment commands.',
+      fr: 'Moteur de triage SOC Python sans dépendance neutralisant les injections de prompt adverses dans les journaux bruts avant analyse IA, corrélant les chaînes d’attaque inter-VLAN et générant des playbooks validés par l’analyste.',
     },
     architectureNotes: {
-      en: 'Builds directly on my ARES MAROC SOC stack: Wazuh alerts flow through an automation layer (Python + n8n) into an LLM triage pipeline that maps events to MITRE-style context, drafts a TheHive case note, and pushes prioritized summaries to Telegram.',
-      fr: 'S’appuie directement sur mon architecture SOC ARES MAROC : les alertes Wazuh passent par une couche Python + n8n vers un pipeline de triage IA qui enrichit l’incident, prépare le ticket TheHive et notifie l’analyste via Telegram.',
+      en: 'Three deterministic stages run ahead of AI summarization: Adversarial Log Firewall (soc_shield/sanitizer.py stripping prompt injection, ANSI, CRLF & Bidi while escalating as MITRE T1562), Kill-Chain Correlator (T1046, T1110.001, T1048.003 scoring 0–100), and Protected-Asset Blast-Radius Guard (soc_shield/playbooks.py) blocking accidental lockouts of core gateways or SIEMs.',
+      fr: 'Trois étapes déterministes avant l’IA : pare-feu anti-injection (soc_shield/sanitizer.py, escalade MITRE T1562), corrélateur multi-étapes (T1046, T1110.001, T1048.003, score 0–100) et garde-fou de périmètre (soc_shield/playbooks.py) protégeant passerelles, DNS et SIEM.',
     },
     outcomes: [
       {
-        en: 'Structured alert ingestion pipeline connecting Wazuh JSON logs to automated triage summaries',
-        fr: 'Pipeline d’ingestion structuré reliant les journaux JSON Wazuh aux synthèses de triage automatisées',
+        en: 'Neutralizes OWASP Agentic ASI01 prompt injection & log forging payloads and compresses noisy streams (e.g. 9 raw alerts -> 2 incidents)',
+        fr: 'Neutralise les injections OWASP Agentic ASI01 et compresse les flux bruyants (ex. 9 alertes brutes -> 2 incidents corrélés)',
       },
       {
-        en: 'Human-in-the-loop containment recommendations (FortiGate block commands, host checks) rather than blind actions',
-        fr: 'Recommandations de remédiation avec validation humaine (règles FortiGate, vérifications hôte)',
+        en: 'Protected-asset allowlist prevents OWASP ASI02/ASI08 self-DoS when drafting FortiGate, Cisco IOS, and nftables containment playbooks',
+        fr: 'Liste blanche d’actifs critiques empêchant tout auto-blocage (OWASP ASI02/ASI08) dans les playbooks FortiGate, Cisco IOS et nftables',
       },
       {
-        en: 'Full lab documentation built so every detection scenario can be replayed and verified',
-        fr: 'Documentation complète du lab pour rejouer et valider chaque scénario de détection',
+        en: 'Full zero-dependency Python 3.10+ test suite enforced automatically via GitHub Actions CI',
+        fr: 'Suite de tests Python 3.10+ sans dépendance exécutée automatiquement via GitHub Actions CI',
       },
     ],
-    stack: ['Wazuh SIEM', 'Python', 'n8n', 'TheHive', 'ELK Stack', 'Telegram Bot API', 'AI Triage'],
-    codeLabel: 'triage_pipeline.py',
-    codeSnippet: `def enrich_wazuh_alert(alert: dict) -> dict:
-    src_ip = alert["data"].get("srcip", "unknown")
-    rule_id = alert["rule"]["id"]
-    level = alert["rule"]["level"]
+    stack: ['Python 3.10+', 'OWASP ASI01/02', 'MITRE ATT&CK', 'Wazuh SIEM', 'FortiGate', 'Cisco IOS', 'nftables', 'GitHub Actions'],
+    codeLabel: 'soc-shield-cli.txt',
+    codeSnippet: `$ python cli.py samples/soc_attack_chain.jsonl
+SOC Shield Triage :: Log-Injection-Hardened Kill-Chain Correlator
+Raw events ingested: 9  ->  Correlated incidents: 2 (alert compression: 9:2)
 
-    vlan = classify_subnet(src_ip)  # VLAN 10 SOC | 20 DMZ | 30 TEST
-    playbook = build_containment_steps(rule_id, src_ip, vlan)
-
-    return {
-        "severity": "HIGH" if level >= 10 else "MEDIUM",
-        "origin_segment": vlan,
-        "recommended_actions": playbook,
-        "case_target": "TheHive + Telegram",
-    }`,
+[CRITICAL] INC-2026-001 | Risk: 100/100 | 10.10.30.45 (VLAN-30-TEST) -> DMZ
+  MITRE   : T1046 · T1048.003 (DNS Exfil) · T1110.001 · T1562 (OWASP-ASI01)
+  [ASI01] : Neutralized 5 adversarial log/prompt injection attempt(s)!
+[LOW     ] INC-2026-002 | GUARDRAIL TRIGGERED (OWASP-ASI02): 10.10.0.1 protected`,
     repoUrl: 'https://github.com/Kazakio/soc-shield-triage',
     schematicId: 'ai-soc',
   },
   {
-    id: 'virtualized-soc-lab',
+    id: 'pqc-cbom-netaudit',
     indexNum: '02',
+    featured: true,
+    category: 'networking',
+    period: '2026',
+    context: {
+      en: 'Open-Source Network Crypto Tool · GitHub (Kazakio/pqc-cbom-netaudit)',
+      fr: 'Outil Crypto Réseau Open-Source · GitHub (Kazakio/pqc-cbom-netaudit)',
+    },
+    status: { en: 'Open Source · CI Passing', fr: 'Open Source · CI Validée' },
+    title: {
+      en: 'PQC CBOM NetAudit — Post-Quantum SSH, TLS & Cisco VPN Auditor',
+      fr: 'PQC CBOM NetAudit — Audit Post-Quantique SSH, TLS & VPN Cisco',
+    },
+    tagline: {
+      en: 'Zero-dependency NIST FIPS 203 ML-KEM / CNSA 2.0 network readiness auditor and CycloneDX 1.6 CBOM generator.',
+      fr: 'Auditeur post-quantique NIST FIPS 203 ML-KEM / CNSA 2.0 sans dépendance et générateur CBOM CycloneDX 1.6.',
+    },
+    description: {
+      en: 'Engineered a pure-Python Post-Quantum Cryptography (PQC) readiness scanner that probes SSH handshakes on the wire, inspects TLS 1.3 endpoints, audits offline Cisco IOS / IPsec VPN configs for Harvest-Now-Decrypt-Later exposure, and exports spec-aligned CycloneDX 1.6 CBOM JSON.',
+      fr: 'Scanner Python sans dépendance évaluant la préparation Post-Quantique (PQC) des services SSH, TLS 1.3 et configurations VPN Cisco IOS / IPsec face aux risques Harvest-Now-Decrypt-Later, avec export JSON CBOM CycloneDX 1.6.',
+    },
+    architectureNotes: {
+      en: 'Implements a raw RFC 4253 binary SSH_MSG_KEXINIT parser (pqc_audit/ssh_kex.py) detecting hybrid NIST FIPS 203 mlkem768x25519-sha256 & sntrup761x25519-sha512, an offline Cisco IKEv1/IKEv2/DH/RSA auditor recommending RFC 8784 Post-Quantum PPK, and a fail-closed scope guard blocking public IP probes unless --allow-public is explicitly passed.',
+      fr: 'Parseur binaire RFC 4253 SSH_MSG_KEXINIT (pqc_audit/ssh_kex.py) détectant mlkem768x25519-sha256 et sntrup761x25519-sha512, auditeur hors ligne Cisco IKEv1/IKEv2/DH/RSA (recommandations RFC 8784 PPK) et garde-fou bloquant les IP publiques par défaut.',
+    },
+    outcomes: [
+      {
+        en: 'Pure-Python RFC 4253 wire parser verifies hybrid ML-KEM-768 key exchange without external libraries or OpenSSH wrappers',
+        fr: 'Parseur réseau RFC 4253 pur Python vérifiant l’échange hybride ML-KEM-768 sans aucune dépendance externe',
+      },
+      {
+        en: 'Exports CycloneDX 1.6 CBOM JSON (cryptographic-asset + nistQuantumSecurityLevel) and grades Cisco VPN configs from F (0/100) to A (100/100)',
+        fr: 'Exporte un inventaire CBOM CycloneDX 1.6 et note les configurations VPN Cisco de F (0/100) à A (100/100)',
+      },
+      {
+        en: 'Fail-closed lab-only safety scope + automated loopback wire-protocol unit tests in GitHub Actions',
+        fr: 'Périmètre de sécurité fail-closed limité au lab et tests unitaires protocolaires automatisés sous GitHub Actions',
+      },
+    ],
+    stack: ['Python 3.10+', 'NIST FIPS 203', 'ML-KEM-768', 'RFC 4253 SSH', 'TLS 1.3', 'Cisco IKEv2 / IPsec', 'CycloneDX 1.6 CBOM'],
+    codeLabel: 'pqc-audit-cli.txt',
+    codeSnippet: `$ python cli.py ssh 127.0.0.1 --port 22 --cbom ssh-cbom.json
+$ python cli.py cisco samples/legacy-vpn.ios
+
+Cisco Crypto / PQC Readiness :: RTR-EDGE-LEGACY
+Score/Grade : 0/100 (Grade F)  |  Findings: 6
+[HIGH    ] PQC-VPN-001 (IKEv1 ISAKMP | LEGACY_BROKEN) -> Migrate to IKEv2 + RFC 8784 PPK
+[CRITICAL] PQC-DH-001  (DH-Group-2   | LEGACY_BROKEN) -> Upgrade to DH-19/20 + ML-KEM
+[PASS    ] RTR-EDGE-PQC (samples/hardened-ikev2-pqc.ios) -> Score: 100/100 (Grade A)`,
+    repoUrl: 'https://github.com/Kazakio/pqc-cbom-netaudit',
+    schematicId: 'pqc-cbom',
+  },
+  {
+    id: 'virtualized-soc-lab',
+    indexNum: '03',
     featured: true,
     category: 'soc',
     period: 'April 2026',
@@ -651,7 +701,7 @@ def notify_soc_channel(bot_token: str, chat_id: str, event: dict) -> None:
   },
   {
     id: 'usb-field-kit',
-    indexNum: '03',
+    indexNum: '06',
     featured: true,
     category: 'automation',
     period: '2026',
@@ -749,7 +799,7 @@ Score  : 100/100  |  Grade: A  |  PASS: 19  FAIL: 0
   },
   {
     id: 'ad-redteam-hardening',
-    indexNum: '05',
+    indexNum: '07',
     category: 'systems',
     period: '2025 – 2026',
     context: {
@@ -795,7 +845,7 @@ Search-ADAccount -AccountInactive -TimeSpan 90.00:00:00 -UsersOnly |
   },
   {
     id: 'vmware-virtualization',
-    indexNum: '06',
+    indexNum: '08',
     category: 'systems',
     period: '2025 – 2026',
     context: {
@@ -846,7 +896,7 @@ networks:
   },
   {
     id: 'ops-automation',
-    indexNum: '07',
+    indexNum: '05',
     category: 'automation',
     period: '2025 – 2026',
     context: {
@@ -1308,44 +1358,128 @@ export const RUNBOOKS: RunbookItem[] = [
       },
     ],
   },
+  {
+    id: 'rb-pqc-readiness',
+    code: 'RB-04',
+    category: { en: 'Post-Quantum NetSec', fr: 'Sécurité Post-Quantique' },
+    readTime: '3 min',
+    title: {
+      en: 'Auditing OpenSSH & Cisco IPsec VPNs for NIST FIPS 203 ML-KEM Readiness',
+      fr: 'Auditer OpenSSH et VPN Cisco IPsec pour la Migration Post-Quantique ML-KEM',
+    },
+    summary: {
+      en: 'Workflow behind my open-source pqc-cbom-netaudit scanner: checking raw SSH KEX negotiation, flagging legacy IKEv1/DH-Group-2 tunnels, and exporting a CycloneDX 1.6 CBOM.',
+      fr: 'Méthode derrière mon scanner open-source pqc-cbom-netaudit : inspection SSH KEX sur le fil, détection IKEv1/DH-Group-2 et génération d’un CBOM CycloneDX 1.6.',
+    },
+    sections: [
+      {
+        heading: { en: '1. Verify Hybrid ML-KEM-768 on OpenSSH 9.9+', fr: '1. Vérifier l’Échange Hybride ML-KEM-768 sous OpenSSH 9.9+' },
+        body: {
+          en: 'Prioritize hybrid key exchange (mlkem768x25519-sha256) so classical ECDH protects against lattice surprises while ML-KEM mitigates Harvest-Now-Decrypt-Later (HNDL) capture.',
+          fr: 'Prioriser l’échange hybride (mlkem768x25519-sha256) afin de combiner protection classique ECDH et résistance face aux attaques Harvest-Now-Decrypt-Later.',
+        },
+        command: 'python cli.py ssh 127.0.0.1 --port 22 --cbom ssh-cbom.json\n# Or verify directly on a client handshake:\nssh -vv user@lab-host 2>&1 | grep -i "kex: algorithm"',
+      },
+      {
+        heading: { en: '2. Retire IKEv1, 3DES & Weak DH Groups on Cisco Gateways', fr: '2. Éliminer IKEv1, 3DES et Groupes DH Faibles sur Cisco' },
+        body: {
+          en: 'Audit router/VPN configs offline before touching production: replace IKEv1, DES/3DES, SHA-1, and DH Group 2/5 with IKEv2 + AES-256-GCM + RFC 8784 Post-Quantum Pre-Shared Keys (PPK).',
+          fr: 'Auditer les configurations routeur/VPN hors ligne : remplacer IKEv1, DES/3DES, SHA-1 et DH Group 2/5 par IKEv2 + AES-256-GCM + clés pré-partagées post-quantiques RFC 8784 (PPK).',
+        },
+        command: 'python cli.py cisco samples/hardened-ikev2-pqc.ios --cbom vpn-cbom.json',
+      },
+    ],
+  },
 ]
 
 export const REFERENCE_ARTICLES: ReferenceArticle[] = [
   {
-    id: 'ref-cloudflare-netsec',
-    category: { en: 'Cybersecurity', fr: 'Cybersécurité' },
-    title: 'What Is Network Security? Core Controls & Architecture',
-    source: 'Cloudflare Learning',
-    url: 'https://www.cloudflare.com/learning/security/what-is-network-security/',
+    id: 'med-wazuh-thehive',
+    kind: 'medium',
+    category: { en: 'SOC Home Lab', fr: 'Lab SOC' },
+    title: 'Building a SOC Home Lab: Wazuh + TheHive for Real-Time Threat Detection',
+    source: 'Medium · Elippha',
+    url: 'https://medium.com/@elipphab/building-a-soc-home-lab-wazuh-thehive-for-real-time-threat-detection-and-incident-reporting-3bd021869fb4',
     note: {
-      en: 'Clear foundational guide on firewalls, segmentation, and defense-in-depth.',
-      fr: 'Référence claire sur les pare-feu, la segmentation et la défense en profondeur.',
+      en: 'End-to-end SIEM + case management lab architecture matching Wazuh & TheHive alerting pipelines.',
+      fr: 'Architecture complète reliant détection Wazuh SIEM et gestion d’incidents TheHive en temps réel.',
+    },
+  },
+  {
+    id: 'med-fortigate-wazuh',
+    kind: 'medium',
+    category: { en: 'Firewall Telemetry', fr: 'Journaux Pare-feu' },
+    title: 'Integrating FortiGate Logs with Wazuh SIEM',
+    source: 'InfoSec Write-ups · Medium',
+    url: 'https://infosecwriteups.com/integrating-fortigate-logs-with-wazuh-d689e442971e',
+    note: {
+      en: 'Practical syslog UDP 514 forwarding, custom FortiGate decoders, and rule validation in Wazuh.',
+      fr: 'Guide concret sur le transfert syslog UDP 514, décodeurs FortiGate et validation des règles Wazuh.',
+    },
+  },
+  {
+    id: 'med-dai-dhcp-snooping',
+    kind: 'medium',
+    category: { en: 'Cisco L2 Defense', fr: 'Défense L2 Cisco' },
+    title: 'Dynamic ARP Inspection (DAI) & DHCP Snooping Against MITM Attacks',
+    source: 'Medium · 0xEmirOzturk',
+    url: 'https://medium.com/@0xEmirOzturk/dynamic-arp-inspection-dai-and-dhcp-snooping-combined-protection-against-man-in-the-middle-bc1d08af8d2a',
+    note: {
+      en: 'How trusted uplinks, binding tables, and DAI close rogue DHCP and ARP spoofing gaps on Catalyst switches.',
+      fr: 'Défense combinée DHCP Snooping et DAI contre l’usurpation ARP et les serveurs DHCP pirates.',
+    },
+  },
+  {
+    id: 'med-bloodhound-ad',
+    kind: 'medium',
+    category: { en: 'Active Directory', fr: 'Active Directory' },
+    title: 'Mapping Hidden Attack Paths: Understanding BloodHound in Windows AD',
+    source: 'Medium · Amar Altohami',
+    url: 'https://medium.com/@amaraltohami30/mapping-the-hidden-paths-understanding-bloodhound-in-windows-environments-8d6156423177',
+    note: {
+      en: 'Purple-team perspective on auditing ACL delegation, Tier-0 sessions, and privilege escalation graphs.',
+      fr: 'Approche Red/Blue Team pour cartographier les abus d’ACL et sécuriser les actifs Tier-0 Active Directory.',
+    },
+  },
+  {
+    id: 'med-mlkem-fips203',
+    kind: 'medium',
+    category: { en: 'Post-Quantum Crypto', fr: 'Crypto Post-Quantique' },
+    title: 'The New Handshake: Understanding ML-KEM (NIST FIPS 203)',
+    source: 'Medium · kcl17',
+    url: 'https://medium.com/@kcl17/the-new-handshake-understanding-ml-kem-fips-203-6a403bed68ee',
+    note: {
+      en: 'Clear engineering breakdown of lattice-based hybrid key exchange (X25519 + ML-KEM-768) for TLS & SSH.',
+      fr: 'Explication technique de l’échange hybride X25519 + ML-KEM-768 normalisé par le NIST (FIPS 203).',
+    },
+  },
+  {
+    id: 'med-linux-pqc',
+    kind: 'medium',
+    category: { en: 'Linux & SSH PQC', fr: 'Linux & SSH PQC' },
+    title: 'Preparing Linux Servers for Post-Quantum Cryptography',
+    source: 'Medium · Sonique6784',
+    url: 'https://sonique6784.medium.com/preparing-linux-servers-for-post-quantum-cryptography-in-the-age-of-ai-3576e6ce8fc0',
+    note: {
+      en: 'Hands-on Linux & OpenSSH crypto-agility checklist that pairs well with CBOM network readiness audits.',
+      fr: 'Checklist pratique Linux et OpenSSH pour préparer les serveurs à l’agilité cryptographique post-quantique.',
     },
   },
   {
     id: 'ref-cisco-vlan',
+    kind: 'docs',
     category: { en: 'Networking', fr: 'Réseaux' },
     title: 'Creating Ethernet VLANs on Catalyst Switches',
     source: 'Cisco Documentation',
     url: 'https://www.cisco.com/c/en/us/support/docs/lan-switching/vlan/10023-3.html',
     note: {
-      en: 'Official Cisco reference for Catalyst VLAN creation and trunking.',
-      fr: 'Documentation officielle Cisco sur la création de VLANs et le trunking Catalyst.',
-    },
-  },
-  {
-    id: 'ref-kali',
-    category: { en: 'Security Testing', fr: 'Tests Sécurité' },
-    title: 'Kali Linux Official Documentation & Tooling Overview',
-    source: 'Kali.org',
-    url: 'https://www.kali.org/docs/introduction/what-is-kali-linux/',
-    note: {
-      en: 'Reference for ethical security validation in isolated lab segments.',
-      fr: 'Documentation de référence pour les tests de détection en laboratoire isolé.',
+      en: 'Official Cisco reference for Catalyst VLAN creation and 802.1Q trunking.',
+      fr: 'Documentation officielle Cisco sur la création de VLANs et le trunking 802.1Q Catalyst.',
     },
   },
   {
     id: 'ref-ad-ds',
+    kind: 'docs',
     category: { en: 'Systems', fr: 'Systèmes' },
     title: 'Active Directory Domain Services Overview',
     source: 'Microsoft Learn',
@@ -1356,25 +1490,15 @@ export const REFERENCE_ARTICLES: ReferenceArticle[] = [
     },
   },
   {
-    id: 'ref-vmware',
-    category: { en: 'Virtualization', fr: 'Virtualisation' },
-    title: 'Type-1 Hypervisors & Virtual Infrastructure Glossary',
-    source: 'VMware',
-    url: 'https://www.vmware.com/topics/glossary/content/hypervisor.html',
+    id: 'ref-cloudflare-netsec',
+    kind: 'docs',
+    category: { en: 'Cybersecurity', fr: 'Cybersécurité' },
+    title: 'What Is Network Security? Core Controls & Architecture',
+    source: 'Cloudflare Learning',
+    url: 'https://www.cloudflare.com/learning/security/what-is-network-security/',
     note: {
-      en: 'Helpful architecture primer comparing Type-1 ESXi and Type-2 hypervisors.',
-      fr: 'Comparatif clair entre hyperviseurs de type 1 (ESXi) et de type 2.',
-    },
-  },
-  {
-    id: 'ref-docker',
-    category: { en: 'Automation', fr: 'Automatisation' },
-    title: 'Docker Overview & Container Architecture',
-    source: 'Docker Docs',
-    url: 'https://docs.docker.com/get-started/overview/',
-    note: {
-      en: 'Official guide for packaging lightweight scripts and SOC utility services.',
-      fr: 'Guide officiel pour conteneuriser des scripts et services SOC légers.',
+      en: 'Clear foundational guide on firewalls, segmentation, and defense-in-depth.',
+      fr: 'Référence claire sur les pare-feu, la segmentation et la défense en profondeur.',
     },
   },
 ]

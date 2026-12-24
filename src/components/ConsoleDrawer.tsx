@@ -143,11 +143,12 @@ export function ConsoleDrawer({
     }
 
     if (cmd === 'show projects') {
+      const sorted = [...PROJECTS].sort((a, b) => a.indexNum.localeCompare(b.indexNum))
       pushLines([
-        { kind: 'accent', text: `Indexed ${PROJECTS.length} engineering projects:` },
-        ...PROJECTS.map((p) => ({
+        { kind: 'accent', text: `Indexed ${sorted.length} engineering projects:` },
+        ...sorted.map((p) => ({
           kind: 'out' as const,
-          text: `  ${p.indexNum}. ${p.title[lang]} [${p.period}]`,
+          text: `  ${p.indexNum}. ${p.title[lang]} [${p.period}]${p.repoUrl ? ' [GitHub]' : ''}`,
         })),
       ])
       return

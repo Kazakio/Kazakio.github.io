@@ -49,6 +49,28 @@ function MonographDiagram({ id }: { id: (typeof PROJECTS)[number]['schematicId']
         </g>
       )}
 
+      {id === 'pqc-cbom' && (
+        <g>
+          <path d="M 142 62 L 194 62 M 346 62 L 392 36 M 346 62 L 392 88" fill="none" stroke="var(--accent)" strokeWidth="1.6" />
+          <rect x="18" y="30" width="124" height="64" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" />
+          <text x="80" y="53" textAnchor="middle" fill="var(--ink-primary)" fontSize="10.5" fontFamily="var(--font-mono)" fontWeight="600">SSH / TLS / IOS</text>
+          <text x="80" y="69" textAnchor="middle" fill="var(--ink-muted)" fontSize="8.8" fontFamily="var(--font-mono)">RFC 4253 Wire</text>
+          <text x="80" y="83" textAnchor="middle" fill="var(--ink-muted)" fontSize="8.3" fontFamily="var(--font-mono)">IKEv2 · IPsec</text>
+
+          <rect x="194" y="24" width="152" height="76" rx="10" fill="var(--bg-surface)" stroke="var(--accent)" strokeWidth="1.6" />
+          <circle cx="332" cy="38" r="3.2" fill="var(--signal-ok)" />
+          <text x="270" y="52" textAnchor="middle" fill="var(--accent)" fontSize="11" fontFamily="var(--font-mono)" fontWeight="600">FIPS 203 ENGINE</text>
+          <text x="270" y="70" textAnchor="middle" fill="var(--ink-secondary)" fontSize="9.2" fontFamily="var(--font-mono)">ML-KEM · CNSA 2.0</text>
+          <text x="270" y="86" textAnchor="middle" fill="var(--ink-muted)" fontSize="8.5" fontFamily="var(--font-mono)">Fail-Closed Guard</text>
+
+          <rect x="392" y="16" width="130" height="38" rx="8" fill="var(--bg-surface)" stroke="var(--signal-ok)" />
+          <text x="457" y="39" textAnchor="middle" fill="var(--ink-primary)" fontSize="9.8" fontFamily="var(--font-mono)">CYCLONEDX 1.6</text>
+
+          <rect x="392" y="70" width="130" height="38" rx="8" fill="var(--bg-surface)" stroke="var(--signal-warn)" />
+          <text x="457" y="93" textAnchor="middle" fill="var(--ink-primary)" fontSize="9.8" fontFamily="var(--font-mono)">GRADE A–F AUDIT</text>
+        </g>
+      )}
+
       {id === 'soc-lab' && (
         <g>
           <path d="M 134 62 L 182 62 M 298 62 L 352 26 M 298 62 L 352 62 M 298 62 L 352 98" fill="none" stroke="var(--accent)" strokeWidth="1.6" />
@@ -141,8 +163,9 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
   const [viewTab, setViewTab] = useState<'architecture' | 'code'>('architecture')
   const [copiedCode, setCopiedCode] = useState(false)
 
-  const filtered =
-    filter === 'all' ? PROJECTS : PROJECTS.filter((project) => project.category === filter)
+  const filtered = (
+    filter === 'all' ? [...PROJECTS] : PROJECTS.filter((project) => project.category === filter)
+  ).sort((a, b) => a.indexNum.localeCompare(b.indexNum))
   const loaded = filtered.find((p) => p.id === selectedId) ?? filtered[0] ?? PROJECTS[0]
 
   const handleCopySnippet = async (snippet: string) => {
@@ -275,9 +298,23 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
                     </div>
                   </div>
 
-                  <span className="shrink-0 font-mono text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-                    {formatProjectPeriod(project.period, lang)}
-                  </span>
+                  <div className="flex shrink-0 flex-col items-end gap-1">
+                    <span className="font-mono text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+                      {formatProjectPeriod(project.period, lang)}
+                    </span>
+                    {project.repoUrl && (
+                      <span
+                        className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[9.5px] font-semibold uppercase"
+                        style={{
+                          borderColor: 'var(--border-strong)',
+                          color: 'var(--signal-ok)',
+                          backgroundColor: 'var(--bg-canvas)',
+                        }}
+                      >
+                        GitHub
+                      </span>
+                    )}
+                  </div>
                 </button>
               )
             })}

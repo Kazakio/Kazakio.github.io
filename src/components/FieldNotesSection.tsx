@@ -9,8 +9,13 @@ interface FieldNotesSectionProps {
 export function FieldNotesSection({ lang }: FieldNotesSectionProps) {
   const [selectedId, setSelectedId] = useState<string>(RUNBOOKS[0].id)
   const [copiedCmdIdx, setCopiedCmdIdx] = useState<number | null>(null)
+  const [refFilter, setRefFilter] = useState<'all' | 'medium' | 'docs'>('all')
 
   const activeRunbook = RUNBOOKS.find((rb) => rb.id === selectedId) ?? RUNBOOKS[0]
+  const visibleArticles =
+    refFilter === 'all'
+      ? REFERENCE_ARTICLES
+      : REFERENCE_ARTICLES.filter((a) => (a.kind ?? 'docs') === refFilter)
 
   const handleCopyCommand = async (cmd: string, idx: number) => {
     try {
@@ -141,13 +146,41 @@ export function FieldNotesSection({ lang }: FieldNotesSectionProps) {
           </div>
         </div>
 
-        {/* Curated Vendor Docs */}
+        {/* Curated Medium Articles & Official Docs */}
         <div className="mt-14">
-          <p className="mb-5 font-mono text-xs font-semibold uppercase" style={{ color: 'var(--ink-muted)' }}>
-            {UI_COPY.runbooks.refsHeading[lang]}
-          </p>
-          <div className="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
-            {REFERENCE_ARTICLES.map((article) => (
+          <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em]" style={{ color: 'var(--ink-muted)' }}>
+              {lang === 'en' ? 'Curated Medium Picks & Technical References' : 'Sélection Medium & Références Techniques'}
+            </p>
+            <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter references">
+              {(
+                [
+                  { id: 'all', label: lang === 'en' ? 'All' : 'Tous' },
+                  { id: 'medium', label: 'Medium' },
+                  { id: 'docs', label: lang === 'en' ? 'Official Docs' : 'Docs Officielles' },
+                ] as const
+              ).map((tab) => {
+                const active = refFilter === tab.id
+                return (
+                  <button
+                    key={tab.id}
+                    role="tab"
+                    type="button"
+                    aria-selected={active}
+                    onClick={() => setRefFilter(tab.id)}
+                    className={`min-h-[34px] cursor-pointer rounded-full px-3.5 py-1 font-mono text-[11px] font-semibold ${
+                      active ? 'btn-chrome' : 'btn-stealth'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+            {visibleArticles.map((article) => (
               <a
                 key={article.id}
                 href={article.url}
@@ -157,19 +190,21 @@ export function FieldNotesSection({ lang }: FieldNotesSectionProps) {
                 style={{ borderColor: 'var(--border-subtle)' }}
               >
                 <div>
-                  <div className="flex items-center justify-between font-mono text-[11px]">
-                    <span style={{ color: 'var(--accent)' }}>{article.category[lang]}</span>
-                    <span style={{ color: 'var(--ink-muted)' }}>{article.source}</span>
+                  <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
+                    <span style={{ color: article.kind === 'medium' ? 'var(--signal-ok)' : 'var(--accent)' }}>
+                      {article.category[lang]}
+                    </span>
+                    <span className="truncate" style={{ color: 'var(--ink-muted)' }}>{article.source}</span>
                   </div>
-                  <h4 className="mt-2 text-sm font-bold leading-snug group-hover:text-[var(--accent)]" style={{ color: 'var(--ink-primary)' }}>
+                  <h4 className="font-display mt-2 text-sm font-bold leading-snug group-hover:text-[var(--ink-primary)]" style={{ color: 'var(--ink-primary)' }}>
                     {article.title}
                   </h4>
-                  <p className="mt-1 text-xs leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+                  <p className="mt-1.5 text-xs leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
                     {article.note[lang]}
                   </p>
                 </div>
                 <span className="mt-3 inline-flex items-center gap-1 font-mono text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-                  <span>{UI_COPY.runbooks.openExternal[lang]}</span>
+                  <span>{article.kind === 'medium' ? (lang === 'en' ? 'Read on Medium' : 'Lire sur Medium') : UI_COPY.runbooks.openExternal[lang]}</span>
                   <ArrowUpRight className="h-3 w-3" />
                 </span>
               </a>
