@@ -108,13 +108,13 @@ export function SocTopologySimulator({ lang }: SocTopologySimulatorProps) {
       className="scroll-mt-28 border-b py-16 sm:py-22 lg:scroll-mt-20"
       style={{ borderColor: 'var(--border-subtle)' }}
     >
-      <div className="mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <div className="mb-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs font-semibold uppercase" style={{ color: 'var(--accent)' }}>
-              {lang === 'en' ? '02 — Interactive Network & SOC Lab' : '02 — Lab Réseau & SOC Interactif'}
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em]" style={{ color: 'var(--ink-muted)' }}>
+              {lang === 'en' ? '02 // Interactive Network & SOC Lab' : '02 // Lab Réseau & SOC Interactif'}
             </p>
-            <h2 id="soc-lab-heading" className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl" style={{ color: 'var(--ink-primary)' }}>
+            <h2 id="soc-lab-heading" className="font-display mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl" style={{ color: 'var(--ink-primary)' }}>
               {UI_COPY.soc.title[lang]}
             </h2>
             <p className="mt-2 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--ink-secondary)' }}>
@@ -129,7 +129,7 @@ export function SocTopologySimulator({ lang }: SocTopologySimulatorProps) {
               aria-selected={labMode === 'topology'}
               onClick={() => setLabMode('topology')}
               className={`min-h-[40px] cursor-pointer rounded-full px-4 py-2 text-xs font-semibold ${
-                labMode === 'topology' ? 'btn-sapphire' : 'btn-hairline'
+                labMode === 'topology' ? 'btn-chrome' : 'btn-stealth'
               }`}
             >
               {lang === 'en' ? 'SOC Topology' : 'Topologie SOC'}
@@ -140,7 +140,7 @@ export function SocTopologySimulator({ lang }: SocTopologySimulatorProps) {
               aria-selected={labMode === 'cidr'}
               onClick={() => setLabMode('cidr')}
               className={`min-h-[40px] cursor-pointer rounded-full px-4 py-2 text-xs font-semibold ${
-                labMode === 'cidr' ? 'btn-sapphire' : 'btn-hairline'
+                labMode === 'cidr' ? 'btn-chrome' : 'btn-stealth'
               }`}
             >
               {lang === 'en' ? 'IPv4 CIDR & Wildcard' : 'Calculateur CIDR'}
@@ -148,7 +148,7 @@ export function SocTopologySimulator({ lang }: SocTopologySimulatorProps) {
           </div>
         </div>
 
-        <div className="monograph-surface overflow-hidden rounded-2xl">
+        <div className="obsidian-glass overflow-hidden rounded-2xl">
           {labMode === 'cidr' ? (
             <CidrCalculatorPanel lang={lang} />
           ) : (
@@ -216,7 +216,7 @@ export function SocTopologySimulator({ lang }: SocTopologySimulatorProps) {
                             ? 'Pause simulation'
                             : 'Mettre la simulation en pause'
                       }
-                      className="btn-hairline inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium"
+                      className="btn-stealth inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium"
                     >
                       {isPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
                       <span className="hidden sm:inline">{isPaused ? (lang === 'en' ? 'Resume' : 'Reprendre') : 'Pause'}</span>
@@ -224,7 +224,7 @@ export function SocTopologySimulator({ lang }: SocTopologySimulatorProps) {
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="btn-hairline inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full"
+                      className="btn-stealth inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full"
                       aria-label={UI_COPY.soc.reset[lang]}
                     >
                       <RotateCcw className="h-3.5 w-3.5" />
@@ -320,8 +320,8 @@ export function SocTopologySimulator({ lang }: SocTopologySimulatorProps) {
                 </div>
               </div>
 
-              {/* Tablet & Desktop Optical Porcelain Schematic (md+) */}
-              <div className="optical-grid hidden overflow-x-auto px-6 py-7 md:block" style={{ backgroundColor: 'var(--bg-canvas)' }}>
+              {/* Tablet & Desktop Obsidian Stealth Schematic (md+) */}
+              <div className="stealth-grid hidden overflow-x-auto px-6 py-7 md:block" style={{ backgroundColor: 'var(--bg-canvas)' }}>
                 <svg
                   viewBox="0 0 720 282"
                   className="mx-auto h-auto w-full max-w-[980px]"

@@ -23,13 +23,13 @@ export function SkillsMatrix({ lang }: SkillsMatrixProps) {
       className="scroll-mt-28 border-b py-16 sm:py-22 lg:scroll-mt-20"
       style={{ borderColor: 'var(--border-subtle)' }}
     >
-      <div className="mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <div className="mb-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs font-semibold uppercase" style={{ color: 'var(--accent)' }}>
-              {lang === 'en' ? '04 — Technical Capabilities' : '04 — Compétences Techniques'}
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em]" style={{ color: 'var(--ink-muted)' }}>
+              {lang === 'en' ? '04 // Technical Capabilities' : '04 // Compétences Techniques'}
             </p>
-            <h2 id="skills-heading" className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl" style={{ color: 'var(--ink-primary)' }}>
+            <h2 id="skills-heading" className="font-display mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl" style={{ color: 'var(--ink-primary)' }}>
               {UI_COPY.skills.title[lang]}
             </h2>
             <p className="mt-2 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--ink-secondary)' }}>
@@ -54,7 +54,7 @@ export function SkillsMatrix({ lang }: SkillsMatrixProps) {
                   aria-pressed={active}
                   onClick={() => setContextFilter(btn.id)}
                   className={`min-h-[36px] cursor-pointer rounded-full px-3.5 py-1 text-xs font-semibold ${
-                    active ? 'btn-sapphire' : 'btn-hairline'
+                    active ? 'btn-chrome' : 'btn-stealth'
                   }`}
                 >
                   {btn.label}
@@ -80,7 +80,7 @@ export function SkillsMatrix({ lang }: SkillsMatrixProps) {
                     <span className="font-mono text-xs font-semibold" style={{ color: 'var(--accent)' }}>
                       0{gIdx + 1}
                     </span>
-                    <h3 className="text-lg font-extrabold" style={{ color: 'var(--ink-primary)' }}>
+                    <h3 className="font-display text-lg font-extrabold" style={{ color: 'var(--ink-primary)' }}>
                       {group.title[lang]}
                     </h3>
                   </div>

@@ -243,12 +243,7 @@ export function ResumeModal({ open, onClose, lang }: ResumeModalProps) {
       onClick={onClose}
     >
       <div
-        className="modal-enter flex max-h-[94vh] w-full max-w-[880px] flex-col overflow-hidden rounded-2xl border"
-        style={{
-          backgroundColor: 'var(--bg-surface)',
-          borderColor: 'var(--border-strong)',
-          boxShadow: 'var(--shadow-soft)',
-        }}
+        className="modal-enter obsidian-glass flex max-h-[94vh] w-full max-w-[880px] flex-col overflow-hidden rounded-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Action Toolbar (hidden when printing) */}
@@ -303,7 +298,7 @@ export function ResumeModal({ open, onClose, lang }: ResumeModalProps) {
             <a
               href={cvVersion === 'en' ? '/CV-Kacem-Zaki-EN-ATS.pdf' : '/CV-Kacem-Zaki-FR.pdf'}
               download={cvVersion === 'en' ? 'CV-Kacem-Zaki-EN-ATS.pdf' : 'CV-Kacem-Zaki-FR.pdf'}
-              className="btn-hairline inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase"
+              className="btn-stealth inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase"
             >
               <Download className="h-3.5 w-3.5" />
               <span>PDF ({cvVersion.toUpperCase()})</span>
@@ -312,7 +307,7 @@ export function ResumeModal({ open, onClose, lang }: ResumeModalProps) {
             <button
               type="button"
               onClick={() => window.print()}
-              className="btn-sapphire inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full px-4 py-1.5 font-mono text-[11px] font-semibold uppercase"
+              className="btn-chrome inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full px-4 py-1.5 font-mono text-[11px] font-bold uppercase"
             >
               <Printer className="h-3.5 w-3.5" />
               <span>{lang === 'en' ? 'Print / Save PDF' : 'Imprimer / PDF'}</span>
@@ -321,7 +316,7 @@ export function ResumeModal({ open, onClose, lang }: ResumeModalProps) {
             <button
               type="button"
               onClick={onClose}
-              className="btn-hairline inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full"
+              className="btn-stealth inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full"
               aria-label="Close resume preview"
             >
               <X className="h-4 w-4" />

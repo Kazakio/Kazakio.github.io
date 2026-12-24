@@ -226,22 +226,22 @@ export function ConsoleDrawer({
       onClick={onClose}
     >
       <div
-        className="modal-enter monograph-surface flex max-h-[84vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl"
+        className="modal-enter obsidian-glass flex max-h-[84vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div
           className="flex items-center justify-between border-b px-4 py-3"
           style={{
-            backgroundColor: '#0E1525',
-            borderColor: 'rgba(236, 242, 255, 0.12)',
+            backgroundColor: '#0B0D12',
+            borderColor: 'rgba(228, 234, 245, 0.12)',
           }}
         >
           <div className="flex items-center gap-2">
-            <Terminal className="h-4 w-4" style={{ color: '#5C85FF' }} />
+            <Terminal className="h-4 w-4" style={{ color: '#E4EAF5' }} />
             <h2
               id="cli-modal-title"
               className="font-mono text-xs font-semibold uppercase"
-              style={{ color: '#F2F5FC' }}
+              style={{ color: '#F4F6FA' }}
             >
               kazaki@soc-lab — CLI Inspector
             </h2>
@@ -251,8 +251,8 @@ export function ConsoleDrawer({
             onClick={onClose}
             className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border"
             style={{
-              borderColor: 'rgba(236, 242, 255, 0.2)',
-              color: '#F2F5FC',
+              borderColor: 'rgba(228, 234, 245, 0.22)',
+              color: '#F4F6FA',
             }}
             aria-label="Close console"
           >
@@ -263,7 +263,7 @@ export function ConsoleDrawer({
         <div
           ref={scrollRef}
           className="min-h-[240px] flex-1 space-y-1.5 overflow-y-auto p-4 font-mono text-xs leading-relaxed"
-          style={{ backgroundColor: '#080C15' }}
+          style={{ backgroundColor: '#050608' }}
         >
           {lines.map((line) => (
             <div
@@ -272,12 +272,12 @@ export function ConsoleDrawer({
               style={{
                 color:
                   line.kind === 'cmd'
-                    ? '#F2F5FC'
+                    ? '#FFFFFF'
                     : line.kind === 'accent'
-                      ? '#5C85FF'
+                      ? '#34D399'
                       : line.kind === 'error'
-                        ? '#F87171'
-                        : '#B4C1D9',
+                        ? '#FB7185'
+                        : '#A8B2C4',
               }}
             >
               {line.text}
@@ -288,8 +288,8 @@ export function ConsoleDrawer({
         <div
           className="flex flex-wrap gap-1.5 border-t px-4 py-2.5"
           style={{
-            backgroundColor: '#0E1525',
-            borderColor: 'rgba(236, 242, 255, 0.12)',
+            backgroundColor: '#0B0D12',
+            borderColor: 'rgba(228, 234, 245, 0.12)',
           }}
         >
           {QUICK_COMMANDS.map((cmd) => (
@@ -297,10 +297,10 @@ export function ConsoleDrawer({
               key={cmd}
               type="button"
               onClick={() => executeCommand(cmd)}
-              className="min-h-[30px] cursor-pointer rounded-full border px-2.5 py-1 font-mono text-[11px] transition-colors hover:border-[#5C85FF]"
+              className="min-h-[30px] cursor-pointer rounded-full border px-2.5 py-1 font-mono text-[11px] transition-colors hover:border-[#E4EAF5]"
               style={{
-                borderColor: 'rgba(236, 242, 255, 0.18)',
-                color: '#B4C1D9',
+                borderColor: 'rgba(228, 234, 245, 0.2)',
+                color: '#CFD6E3',
               }}
             >
               {cmd}
@@ -312,8 +312,8 @@ export function ConsoleDrawer({
           onSubmit={handleSubmit}
           className="flex items-center gap-2 border-t px-4 py-3 font-mono text-xs"
           style={{
-            backgroundColor: '#080C15',
-            borderColor: 'rgba(236, 242, 255, 0.12)',
+            backgroundColor: '#050608',
+            borderColor: 'rgba(228, 234, 245, 0.12)',
           }}
         >
           <span className="shrink-0 font-semibold" style={{ color: '#34D399' }}>
@@ -327,7 +327,7 @@ export function ConsoleDrawer({
             placeholder="help"
             aria-label="Enter console command"
             className="w-full bg-transparent text-xs focus:outline-none"
-            style={{ color: '#F2F5FC' }}
+            style={{ color: '#F4F6FA' }}
           />
         </form>
       </div>

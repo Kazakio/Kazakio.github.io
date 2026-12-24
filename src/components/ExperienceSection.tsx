@@ -30,13 +30,13 @@ export function ExperienceSection({ lang }: ExperienceSectionProps) {
       className="scroll-mt-28 border-b py-16 sm:py-22 lg:scroll-mt-20"
       style={{ borderColor: 'var(--border-subtle)' }}
     >
-      <div className="mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <div className="mb-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs font-semibold uppercase" style={{ color: 'var(--accent)' }}>
-              {lang === 'en' ? '03 — Experience & Credentials' : '03 — Parcours & Certifications'}
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em]" style={{ color: 'var(--ink-muted)' }}>
+              {lang === 'en' ? '03 // Experience & Credentials' : '03 // Parcours & Certifications'}
             </p>
-            <h2 id="experience-heading" className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl" style={{ color: 'var(--ink-primary)' }}>
+            <h2 id="experience-heading" className="font-display mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl" style={{ color: 'var(--ink-primary)' }}>
               {UI_COPY.experience.title[lang]}
             </h2>
             <p className="mt-2 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--ink-secondary)' }}>
@@ -59,7 +59,7 @@ export function ExperienceSection({ lang }: ExperienceSectionProps) {
                   type="button"
                   onClick={() => setFilter(tab.id)}
                   className={`min-h-[38px] cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold ${
-                    active ? 'btn-sapphire' : 'btn-hairline'
+                    active ? 'btn-chrome' : 'btn-stealth'
                   }`}
                 >
                   {tab.label}
@@ -95,7 +95,7 @@ export function ExperienceSection({ lang }: ExperienceSectionProps) {
               </div>
 
               <div className="lg:col-span-4">
-                <h3 className="text-lg font-extrabold leading-snug" style={{ color: 'var(--ink-primary)' }}>
+                <h3 className="font-display text-lg font-extrabold leading-snug" style={{ color: 'var(--ink-primary)' }}>
                   {entry.role[lang]}
                 </h3>
                 <p className="mt-1 text-sm font-medium" style={{ color: 'var(--ink-secondary)' }}>

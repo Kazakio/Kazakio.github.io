@@ -29,12 +29,12 @@ export function FieldNotesSection({ lang }: FieldNotesSectionProps) {
       className="scroll-mt-28 border-b py-16 sm:py-22 lg:scroll-mt-20"
       style={{ borderColor: 'var(--border-subtle)' }}
     >
-      <div className="mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <div className="mb-10 max-w-2xl">
-          <p className="font-mono text-xs font-semibold uppercase" style={{ color: 'var(--accent)' }}>
-            {lang === 'en' ? '05 — Field Runbooks & Reference Shelf' : '05 — Fiches Terrain & Ressources'}
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em]" style={{ color: 'var(--ink-muted)' }}>
+            {lang === 'en' ? '05 // Field Runbooks & Reference Shelf' : '05 // Fiches Terrain & Ressources'}
           </p>
-          <h2 id="runbooks-heading" className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl" style={{ color: 'var(--ink-primary)' }}>
+          <h2 id="runbooks-heading" className="font-display mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl" style={{ color: 'var(--ink-primary)' }}>
             {UI_COPY.runbooks.title[lang]}
           </h2>
           <p className="mt-2 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--ink-secondary)' }}>
@@ -42,7 +42,7 @@ export function FieldNotesSection({ lang }: FieldNotesSectionProps) {
           </p>
         </div>
 
-        {/* Inline Split Monograph Runbook Reader */}
+        {/* Inline Split Smoked-Glass Runbook Reader */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="divide-y border-y lg:col-span-4" style={{ borderColor: 'var(--border-subtle)' }} role="tablist" aria-label="Field runbooks">
             {RUNBOOKS.map((rb) => {
@@ -57,19 +57,26 @@ export function FieldNotesSection({ lang }: FieldNotesSectionProps) {
                     setSelectedId(rb.id)
                     setCopiedCmdIdx(null)
                   }}
-                  className="flex w-full cursor-pointer flex-col px-3 py-4 text-left transition-colors"
+                  className="relative flex w-full cursor-pointer flex-col px-4 py-4 text-left transition-colors"
                   style={{
                     borderColor: 'var(--border-subtle)',
                     backgroundColor: active ? 'var(--accent-soft)' : 'transparent',
                   }}
                 >
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-2 bottom-2 left-0 w-[2.5px] rounded-full"
+                      style={{ background: 'var(--chrome-grad)' }}
+                    />
+                  )}
                   <div className="flex items-center justify-between font-mono text-xs">
-                    <span className="font-semibold" style={{ color: active ? 'var(--accent)' : 'var(--ink-muted)' }}>
+                    <span className="font-semibold" style={{ color: active ? 'var(--ink-primary)' : 'var(--ink-muted)' }}>
                       {rb.code} · {rb.category[lang]}
                     </span>
                     <span style={{ color: 'var(--ink-muted)' }}>{rb.readTime}</span>
                   </div>
-                  <h3 className="mt-1.5 text-sm font-bold leading-snug sm:text-base" style={{ color: active ? 'var(--accent)' : 'var(--ink-primary)' }}>
+                  <h3 className="font-display mt-1.5 text-sm font-bold leading-snug sm:text-base" style={{ color: active ? 'var(--ink-primary)' : 'var(--ink-secondary)' }}>
                     {rb.title[lang]}
                   </h3>
                 </button>
@@ -77,7 +84,7 @@ export function FieldNotesSection({ lang }: FieldNotesSectionProps) {
             })}
           </div>
 
-          <div className="monograph-surface rounded-2xl p-6 sm:p-7 lg:col-span-8">
+          <div className="obsidian-glass rounded-2xl p-6 sm:p-7 lg:col-span-8">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-3 font-mono text-xs" style={{ borderColor: 'var(--border-subtle)' }}>
               <span className="font-semibold" style={{ color: 'var(--accent)' }}>
                 {activeRunbook.code} — {activeRunbook.category[lang]}
@@ -106,7 +113,7 @@ export function FieldNotesSection({ lang }: FieldNotesSectionProps) {
                       <button
                         type="button"
                         onClick={() => handleCopyCommand(sec.command!, idx)}
-                        className="btn-hairline absolute top-2.5 right-2.5 inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 font-mono text-[10px] font-medium"
+                        className="btn-stealth absolute top-2.5 right-2.5 inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 font-mono text-[10px] font-medium"
                       >
                         {copiedCmdIdx === idx ? (
                           <>

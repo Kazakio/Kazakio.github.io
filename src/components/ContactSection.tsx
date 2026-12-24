@@ -75,16 +75,16 @@ export function ContactSection({ lang }: ContactSectionProps) {
 
   return (
     <section id="contact" aria-labelledby="contact-heading" className="scroll-mt-28 py-16 sm:py-22 lg:scroll-mt-20">
-      <div className="mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <div className="mb-12 max-w-2xl">
-          <p className="font-mono text-xs font-semibold uppercase" style={{ color: 'var(--accent)' }}>
-            {lang === 'en' ? '06 — Direct Contact' : '06 — Contact Direct'}
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em]" style={{ color: 'var(--ink-muted)' }}>
+            {lang === 'en' ? '06 // Direct Contact' : '06 // Contact Direct'}
           </p>
-          <h2 id="contact-heading" className="mt-2 text-3xl font-extrabold tracking-tight sm:text-5xl" style={{ color: 'var(--ink-primary)' }}>
+          <h2 id="contact-heading" className="font-display mt-2 text-3xl font-extrabold tracking-tight sm:text-5xl" style={{ color: 'var(--ink-primary)' }}>
             {lang === 'en' ? (
               <>
                 Let’s build{' '}
-                <span className="font-editorial font-normal italic" style={{ color: 'var(--accent)' }}>
+                <span className="font-editorial text-chrome font-normal italic">
                   resilient
                 </span>{' '}
                 networks.
@@ -92,7 +92,7 @@ export function ContactSection({ lang }: ContactSectionProps) {
             ) : (
               <>
                 Construisons des réseaux{' '}
-                <span className="font-editorial font-normal italic" style={{ color: 'var(--accent)' }}>
+                <span className="font-editorial text-chrome font-normal italic">
                   résilients.
                 </span>
               </>
@@ -115,7 +115,7 @@ export function ContactSection({ lang }: ContactSectionProps) {
                   {PROFILE.email}
                 </a>
               </div>
-              <button type="button" onClick={() => handleCopy('email', PROFILE.email)} className="btn-hairline inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 font-mono text-xs font-medium">
+              <button type="button" onClick={() => handleCopy('email', PROFILE.email)} className="btn-stealth inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 font-mono text-xs font-medium">
                 {copiedKey === 'email' ? (
                   <>
                     <Check className="h-3.5 w-3.5" style={{ color: 'var(--signal-ok)' }} />
@@ -139,7 +139,7 @@ export function ContactSection({ lang }: ContactSectionProps) {
                   {PROFILE.phone}
                 </a>
               </div>
-              <button type="button" onClick={() => handleCopy('phone', PROFILE.phone)} className="btn-hairline inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 font-mono text-xs font-medium">
+              <button type="button" onClick={() => handleCopy('phone', PROFILE.phone)} className="btn-stealth inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 font-mono text-xs font-medium">
                 {copiedKey === 'phone' ? (
                   <>
                     <Check className="h-3.5 w-3.5" style={{ color: 'var(--signal-ok)' }} />
@@ -185,7 +185,7 @@ export function ContactSection({ lang }: ContactSectionProps) {
           </div>
 
           {/* Direct-to-kacemzaaki@gmail.com Form (No visitor email required) */}
-          <div className="monograph-surface rounded-2xl p-6 sm:p-8 lg:col-span-7">
+          <div className="obsidian-glass rounded-2xl p-6 sm:p-8 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-mono text-xs font-semibold uppercase" style={{ color: 'var(--accent)' }}>
                 {UI_COPY.contact.formHeading[lang]}
@@ -210,7 +210,7 @@ export function ContactSection({ lang }: ContactSectionProps) {
                 <button
                   type="button"
                   onClick={() => setFormState('idle')}
-                  className="btn-hairline mt-4 min-h-[40px] cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold"
+                  className="btn-stealth mt-4 min-h-[40px] cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold"
                 >
                   {lang === 'en' ? 'Send another message' : 'Envoyer un autre message'}
                 </button>
@@ -294,7 +294,7 @@ export function ContactSection({ lang }: ContactSectionProps) {
                     <p className="text-sm font-medium" style={{ color: 'var(--ink-primary)' }}>
                       {UI_COPY.contact.errorBody[lang]}
                     </p>
-                    <a href={buildMailtoHref()} className="btn-hairline inline-flex min-h-[38px] items-center gap-2 rounded-full px-3.5 font-mono text-xs font-semibold">
+                    <a href={buildMailtoHref()} className="btn-stealth inline-flex min-h-[38px] items-center gap-2 rounded-full px-3.5 font-mono text-xs font-semibold">
                       <Mail className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
                       <span>{lang === 'en' ? 'Open in Mail app' : 'Ouvrir dans votre messagerie'}</span>
                     </a>
@@ -305,7 +305,7 @@ export function ContactSection({ lang }: ContactSectionProps) {
                   <button
                     type="submit"
                     disabled={formState === 'submitting'}
-                    className="btn-sapphire inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+                    className="btn-chrome inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-full px-6 py-2.5 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     <span>{formState === 'submitting' ? UI_COPY.contact.sending[lang] : UI_COPY.contact.sendBtn[lang]}</span>
                     <ArrowUpRight className="h-4 w-4" />

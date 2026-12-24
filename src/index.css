@@ -1,57 +1,72 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
 
-:root {
-  --font-serif: 'Instrument Serif', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-
-  /* Flagship Light — Cool Optical Porcelain & Electric Sapphire Fibre */
-  --bg-canvas: #F7F9FC;
-  --bg-surface: #FFFFFF;
-  --bg-surface-2: #EEF2F8;
-  --border-subtle: rgba(12, 18, 32, 0.11);
-  --border-strong: rgba(12, 18, 32, 0.24);
-
-  --ink-primary: #0C1220;
-  --ink-secondary: #3B4963;
-  --ink-muted: #5F6F8C;
-
-  --accent: #1B4BFF;
-  --accent-soft: rgba(27, 75, 255, 0.08);
-  --accent-ink: #FFFFFF;
-  --signal-ok: #059669;
-  --signal-ok-soft: rgba(5, 150, 105, 0.10);
-  --signal-warn: #D97706;
-  --signal-crit: #DC2626;
-
-  --grid-hairline: rgba(12, 18, 32, 0.042);
-  --shadow-soft: 0 1px 2px rgba(12, 18, 32, 0.04), 0 14px 36px -22px rgba(12, 18, 32, 0.14);
-  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+@theme {
+  --font-display: "Syne", system-ui, -apple-system, sans-serif;
+  --font-editorial: "Instrument Serif", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-.dark {
-  /* Midnight Optical Fibre Dark Mode */
-  --bg-canvas: #080C15;
-  --bg-surface: #0E1525;
-  --bg-surface-2: #141E33;
-  --border-subtle: rgba(236, 242, 255, 0.11);
-  --border-strong: rgba(236, 242, 255, 0.24);
+/* ==========================================================================
+   KACEM ZAKI (KAZAKI) — V5: OBSIDIAN & LIQUID SILVER STEALTH
+   Default: Deep Matte Obsidian (#050608) + Liquid Chrome Silver (#E2E8F4)
+   Toggle : Gallery Brushed Platinum (#F2F4F7) + Pure Obsidian (#07090D)
+   ========================================================================== */
+:root,
+html.dark {
+  color-scheme: dark;
+  --bg-canvas: #050608;
+  --bg-surface: #0b0d12;
+  --bg-surface-2: #11151e;
+  --glass-bg: rgba(13, 16, 23, 0.72);
+  --glass-bg-strong: rgba(17, 21, 30, 0.88);
+  --ink-primary: #f4f6fa;
+  --ink-secondary: #a8b2c4;
+  --ink-muted: #768298;
+  --accent: #e4eaf5;
+  --accent-dim: #aeb8cc;
+  --accent-ink: #050608;
+  --accent-soft: rgba(228, 234, 245, 0.08);
+  --border-subtle: rgba(228, 234, 245, 0.09);
+  --border-strong: rgba(228, 234, 245, 0.22);
+  --border-chrome: rgba(255, 255, 255, 0.34);
+  --signal-ok: #34d399;
+  --signal-ok-soft: rgba(52, 211, 153, 0.13);
+  --signal-warn: #fbbf24;
+  --signal-crit: #fb7185;
+  --fiber-beam: #bae6fd;
+  --grid-line: rgba(228, 234, 245, 0.036);
+  --shadow-obsidian: 0 28px 64px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.11);
+  --chrome-grad: linear-gradient(118deg, #ffffff 0%, #d4dce9 44%, #8d99ae 82%, #f4f7fc 100%);
+  --btn-chrome-bg: linear-gradient(135deg, #ffffff 0%, #d9e0ec 52%, #b8c2d4 100%);
+}
 
-  --ink-primary: #F2F5FC;
-  --ink-secondary: #B4C1D9;
-  --ink-muted: #7F91B2;
-
-  --accent: #5C85FF;
-  --accent-soft: rgba(92, 133, 255, 0.14);
-  --accent-ink: #060B18;
-  --signal-ok: #34D399;
-  --signal-ok-soft: rgba(52, 211, 153, 0.12);
-  --signal-warn: #FBBF24;
-  --signal-crit: #F87171;
-
-  --grid-hairline: rgba(236, 242, 255, 0.042);
-  --shadow-soft: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 20px 44px -26px rgba(0, 0, 0, 0.72);
+html.light {
+  color-scheme: light;
+  --bg-canvas: #f2f4f7;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #e9edf3;
+  --glass-bg: rgba(255, 255, 255, 0.82);
+  --glass-bg-strong: rgba(255, 255, 255, 0.94);
+  --ink-primary: #07090d;
+  --ink-secondary: #374151;
+  --ink-muted: #5b6577;
+  --accent: #0c111a;
+  --accent-dim: #334155;
+  --accent-ink: #f8fafc;
+  --accent-soft: rgba(12, 17, 26, 0.06);
+  --border-subtle: rgba(12, 17, 26, 0.10);
+  --border-strong: rgba(12, 17, 26, 0.24);
+  --border-chrome: rgba(12, 17, 26, 0.42);
+  --signal-ok: #059669;
+  --signal-ok-soft: rgba(5, 150, 105, 0.10);
+  --signal-warn: #b45309;
+  --signal-crit: #be123c;
+  --fiber-beam: #0f172a;
+  --grid-line: rgba(12, 17, 26, 0.045);
+  --shadow-obsidian: 0 24px 52px -24px rgba(7, 9, 13, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --chrome-grad: linear-gradient(118deg, #07090d 0%, #3d485c 48%, #0f172a 100%);
+  --btn-chrome-bg: linear-gradient(135deg, #161c28 0%, #07090d 100%);
 }
 
 @layer base {
@@ -60,8 +75,8 @@
     color: var(--ink-primary);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    overflow-x: clip;
   }
 
   body {
@@ -69,17 +84,8 @@
     min-height: 100vh;
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
-    line-height: 1.62;
-    overflow-x: clip;
-  }
-
-  h1, h2, h3, h4 {
-    font-family: var(--font-sans);
-    letter-spacing: -0.03em;
-  }
-
-  code, pre, kbd, .font-mono {
-    font-family: var(--font-mono);
+    overflow-x: hidden;
+    transition: background-color 220ms ease, color 220ms ease;
   }
 
   ::selection {
@@ -90,174 +96,204 @@
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
-    border-radius: 4px;
   }
+}
+
+/* Display & Editorial Typography */
+.font-display {
+  font-family: var(--font-display);
 }
 
 .font-editorial {
-  font-family: var(--font-serif);
+  font-family: var(--font-editorial);
 }
 
-/* Subtle architectural optical-grid paper */
-.optical-grid {
+/* Shimmering Liquid Chrome Metallic Text */
+.text-chrome {
+  background: var(--chrome-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Stealth Architectural Optical Grid */
+.stealth-grid {
   background-image:
-    linear-gradient(to right, var(--grid-hairline) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-hairline) 1px, transparent 1px);
-  background-size: 72px 72px;
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Ambient Smoked-Obsidian Radial Aura */
+.obsidian-aura {
+  background:
+    radial-gradient(62% 48% at 74% 18%, rgba(228, 234, 245, 0.085) 0%, transparent 68%),
+    radial-gradient(45% 42% at 18% 72%, rgba(186, 230, 253, 0.045) 0%, transparent 65%);
+}
+
+html.light .obsidian-aura {
+  background:
+    radial-gradient(60% 48% at 74% 16%, rgba(15, 23, 42, 0.045) 0%, transparent 70%),
+    radial-gradient(45% 42% at 18% 72%, rgba(15, 23, 42, 0.03) 0%, transparent 65%);
 }
 
 @layer components {
-  .monograph-surface {
-    background-color: var(--bg-surface);
+  /* Smoked Obsidian Glass Monolith Surface */
+  .obsidian-glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     border: 1px solid var(--border-subtle);
-    box-shadow: var(--shadow-soft);
+    box-shadow: var(--shadow-obsidian);
   }
 
-  .btn-sapphire {
-    background-color: var(--accent);
+  /* Liquid Chrome Primary Button */
+  .btn-chrome {
+    background: var(--btn-chrome-bg);
     color: var(--accent-ink);
-    border: 1px solid var(--accent);
-    transition: opacity 160ms ease, transform 160ms var(--ease-editorial);
+    border: 1px solid var(--border-chrome);
+    box-shadow: 0 10px 28px -10px rgba(228, 234, 245, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    transition: transform 160ms ease, filter 160ms ease, box-shadow 180ms ease;
   }
 
-  .btn-sapphire:hover {
-    opacity: 0.9;
+  .btn-chrome:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+    box-shadow: 0 14px 34px -10px rgba(228, 234, 245, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.85);
   }
 
-  .btn-hairline {
-    background-color: var(--bg-surface);
+  html.light .btn-chrome {
+    box-shadow: 0 12px 26px -10px rgba(7, 9, 13, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+
+  /* Smoked Hairline Glass Button */
+  .btn-stealth {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
     color: var(--ink-primary);
     border: 1px solid var(--border-strong);
-    transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+    transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
   }
 
-  .btn-hairline:hover {
+  .btn-stealth:hover {
     border-color: var(--accent);
-    color: var(--accent);
+    background: var(--accent-soft);
+    transform: translateY(-1px);
   }
 }
 
-/* Hero editorial choreography */
-@keyframes glideUp {
+/* Optical Fiber Packet Animations */
+@keyframes signalFlow {
   from {
-    opacity: 0;
-    transform: translateY(14px);
+    stroke-dashoffset: 36;
   }
   to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.glide-1 {
-  animation: glideUp 540ms var(--ease-editorial) both;
-}
-
-.glide-2 {
-  animation: glideUp 600ms var(--ease-editorial) 90ms both;
-}
-
-.glide-3 {
-  animation: glideUp 660ms var(--ease-editorial) 170ms both;
-}
-
-@keyframes sheetSlide {
-  from {
-    opacity: 0;
-    transform: translateX(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.sheet-enter {
-  animation: sheetSlide 240ms var(--ease-editorial) both;
-}
-
-@keyframes modalFade {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.modal-enter {
-  animation: modalFade 200ms var(--ease-editorial) both;
-}
-
-/* Animated optical-fibre packet dashes */
-@keyframes fiberFlow {
-  to {
-    stroke-dashoffset: -44;
+    stroke-dashoffset: 0;
   }
 }
 
 .signal-edge {
-  stroke-dasharray: 5 9;
-  animation: fiberFlow 1.3s linear infinite;
+  stroke-dasharray: 6 6;
+  animation: signalFlow 1.5s linear infinite;
 }
 
 .signal-edge-fast {
-  stroke-dasharray: 7 7;
-  animation: fiberFlow 0.68s linear infinite;
+  stroke-dasharray: 7 5;
+  animation: signalFlow 0.72s linear infinite;
 }
 
 .signal-paused {
   animation-play-state: paused !important;
 }
 
+@keyframes stealthRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stealth-1 {
+  animation: stealthRise 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stealth-2 {
+  animation: stealthRise 640ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+.stealth-3 {
+  animation: stealthRise 720ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both;
+}
+
+@keyframes modalRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-enter {
+  animation: modalRise 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes radarSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.arch-orbit {
+  animation: radarSpin 38s linear infinite;
+  transform-origin: center;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--bg-canvas);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
-  border-radius: 999px;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .glide-1,
-  .glide-2,
-  .glide-3,
-  .sheet-enter,
-  .modal-enter,
   .signal-edge,
-  .signal-edge-fast {
+  .signal-edge-fast,
+  .stealth-1,
+  .stealth-2,
+  .stealth-3,
+  .modal-enter,
+  .arch-orbit {
     animation: none !important;
-    transition: none !important;
   }
 }
 
-/* Exact 1-Page A4 Print / Save as PDF rules for CV Dossier */
-@media print {
-  @page {
-    size: A4;
-    margin: 12mm;
-  }
+/* ==========================================================================
+   PRINT / SAVE AS PDF — EXACT 1-PAGE A4 CV (EN ATS or FR)
+   ========================================================================== */
+@page {
+  size: A4;
+  margin: 10mm 11mm;
+}
 
+@media print {
+  html,
   body {
     background: #ffffff !important;
-    color: #111111 !important;
+    color: #111827 !important;
+  }
+
+  .no-print {
+    display: none !important;
   }
 
   body * {
@@ -271,18 +307,17 @@
 
   #printable-resume {
     position: absolute;
-    inset: 0;
+    left: 0;
+    top: 0;
     width: 100%;
     max-width: none !important;
     margin: 0 !important;
     padding: 0 !important;
+    background: #ffffff !important;
+    color: #1f2937 !important;
     border: none !important;
     box-shadow: none !important;
-    background: #ffffff !important;
-    color: #111111 !important;
-  }
-
-  .no-print {
-    display: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 }

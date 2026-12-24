@@ -1,31 +1,32 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050608" />
+    <title>Kacem Zaki (Kazaki) — Networks, Systems &amp; SOC Security</title>
     <meta
       name="description"
-      content="Kacem Zaki (Kazaki) — Networking, Systems & SOC Cybersecurity Monograph built with React. Virtualized SOC Lab, Cisco Catalyst, FortiGate, Wazuh SIEM, ELK Stack, AI SOC Agent & IPv4 CIDR Lab."
+      content="Portfolio of Kacem Zaki (Kazaki), Computer Networks & Security Bachelor student at EURELEC Casablanca and Systems & Networks intern specializing in Cisco, FortiGate, Wazuh SIEM, ELK, and autonomous AI SOC labs."
     />
-    <meta name="theme-color" content="#F7F9FC" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="shortcut icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
-    <title>Kacem Zaki — Networks, Systems & Cybersecurity</title>
     <script>
-      (function () {
-        var saved = localStorage.getItem('kazaki-v4-theme');
-        if (saved === 'dark') {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
-        }
-      })();
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('kazaki-v5-theme')
+          var isLight = saved === 'light'
+          document.documentElement.classList.toggle('dark', !isLight)
+          document.documentElement.classList.toggle('light', isLight)
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', isLight ? '#F2F4F7' : '#050608')
+        } catch (e) {}
+      })()
     </script>
   </head>
   <body>

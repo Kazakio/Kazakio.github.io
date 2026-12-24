@@ -162,29 +162,29 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
       className="scroll-mt-28 border-b py-16 sm:py-22 lg:scroll-mt-20"
       style={{ borderColor: 'var(--border-subtle)' }}
     >
-      <div className="mx-auto max-w-[1260px] px-4 sm:px-6 lg:px-8">
-        {/* Editorial Section Header + Full-Width Single-Row Filter Pills */}
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+        {/* Stealth Editorial Section Header + Full-Width Single-Row Filter Pills */}
         <div className="mb-10 flex flex-col gap-5">
           <div className="max-w-3xl">
-            <p className="font-mono text-xs font-semibold uppercase" style={{ color: 'var(--accent)' }}>
-              {lang === 'en' ? '01 — Selected Works & Labs' : '01 — Projets & Laboratoires'}
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em]" style={{ color: 'var(--ink-muted)' }}>
+              {lang === 'en' ? '01 // Selected Works & Labs' : '01 // Projets & Laboratoires'}
             </p>
             <h2
               id="projects-heading"
-              className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl"
+              className="font-display mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl"
               style={{ color: 'var(--ink-primary)' }}
             >
               {lang === 'en' ? (
                 <>
                   Built in the lab,{' '}
-                  <span className="font-editorial font-normal italic" style={{ color: 'var(--accent)' }}>
+                  <span className="font-editorial text-chrome font-normal italic">
                     proven in the field.
                   </span>
                 </>
               ) : (
                 <>
                   Conçus en lab,{' '}
-                  <span className="font-editorial font-normal italic" style={{ color: 'var(--accent)' }}>
+                  <span className="font-editorial text-chrome font-normal italic">
                     éprouvés sur le terrain.
                   </span>
                 </>
@@ -216,7 +216,7 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
                     }
                   }}
                   className={`min-h-[38px] cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold whitespace-nowrap ${
-                    active ? 'btn-sapphire' : 'btn-hairline'
+                    active ? 'btn-chrome' : 'btn-stealth'
                   }`}
                 >
                   {UI_COPY.projects[item.labelKey][lang]}
@@ -226,9 +226,9 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
           </div>
         </div>
 
-        {/* Open-Canvas Interactive Monograph Split */}
+        {/* Open-Canvas Interactive Dossier Split */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Left: Clean Hairline-Ruled Project Index */}
+          {/* Left: Hairline-Ruled Stealth Index with Liquid-Chrome Active Beam */}
           <div className="divide-y border-y lg:col-span-5" style={{ borderColor: 'var(--border-subtle)' }} role="listbox" aria-label="Engineering projects">
             {filtered.map((project) => {
               const active = project.id === loaded.id
@@ -242,23 +242,30 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
                     setSelectedId(project.id)
                     setCopiedCode(false)
                   }}
-                  className="group flex w-full cursor-pointer items-start justify-between gap-3 px-3 py-4 text-left transition-colors"
+                  className="group relative flex w-full cursor-pointer items-start justify-between gap-3 px-4 py-4 text-left transition-colors"
                   style={{
                     borderColor: 'var(--border-subtle)',
                     backgroundColor: active ? 'var(--accent-soft)' : 'transparent',
                   }}
                 >
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-2 bottom-2 left-0 w-[2.5px] rounded-full"
+                      style={{ background: 'var(--chrome-grad)' }}
+                    />
+                  )}
                   <div className="flex min-w-0 items-start gap-3">
                     <span
                       className="mt-0.5 font-mono text-xs font-semibold"
-                      style={{ color: active ? 'var(--accent)' : 'var(--ink-muted)' }}
+                      style={{ color: active ? 'var(--ink-primary)' : 'var(--ink-muted)' }}
                     >
                       {project.indexNum}
                     </span>
                     <div className="min-w-0">
                       <p
-                        className="text-sm font-bold leading-snug transition-colors group-hover:text-[var(--accent)] sm:text-[15px]"
-                        style={{ color: active ? 'var(--accent)' : 'var(--ink-primary)' }}
+                        className="font-display text-sm font-bold leading-snug transition-colors group-hover:text-[var(--ink-primary)] sm:text-[15px]"
+                        style={{ color: active ? 'var(--ink-primary)' : 'var(--ink-secondary)' }}
                       >
                         {project.title[lang]}
                       </p>
@@ -276,8 +283,8 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
             })}
           </div>
 
-          {/* Right: Luminous Monograph Technical Dossier Sheet */}
-          <div className="monograph-surface flex flex-col justify-between overflow-hidden rounded-2xl lg:col-span-7">
+          {/* Right: Smoked Obsidian Glass Technical Dossier Sheet */}
+          <div className="obsidian-glass flex flex-col justify-between overflow-hidden rounded-2xl lg:col-span-7">
             <div>
               {/* Sheet Header */}
               <div
@@ -321,15 +328,15 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
                 </div>
               </div>
 
-              {/* Clean Optical Blueprint Schematic Banner */}
-              <div className="optical-grid border-b px-4 py-4 sm:px-6" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-canvas)' }}>
+              {/* Clean Stealth Blueprint Schematic Banner */}
+              <div className="stealth-grid border-b px-4 py-4 sm:px-6" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-canvas)' }}>
                 <MonographDiagram id={loaded.schematicId} />
               </div>
 
               {/* Body */}
               <div className="p-5 sm:p-7">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="text-xl font-extrabold sm:text-2xl" style={{ color: 'var(--ink-primary)' }}>
+                  <h3 className="font-display text-xl font-extrabold sm:text-2xl" style={{ color: 'var(--ink-primary)' }}>
                     {loaded.title[lang]}
                   </h3>
                   <span className="font-mono text-xs" style={{ color: 'var(--ink-muted)' }}>
@@ -375,7 +382,7 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
                       <button
                         type="button"
                         onClick={() => handleCopySnippet(loaded.codeSnippet)}
-                        className="btn-hairline inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-full px-3 font-mono text-[11px] font-medium"
+                        className="btn-stealth inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-full px-3 font-mono text-[11px] font-medium"
                       >
                         {copiedCode ? (
                           <>

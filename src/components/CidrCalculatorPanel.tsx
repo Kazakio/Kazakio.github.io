@@ -72,7 +72,7 @@ export function CidrCalculatorPanel({ lang }: CidrCalculatorPanelProps) {
                     setInput(preset.cidr)
                   }}
                   className={`min-h-[36px] cursor-pointer rounded-full px-3 py-1 font-mono text-[11px] font-medium ${
-                    active ? 'btn-sapphire' : 'btn-hairline'
+                    active ? 'btn-chrome' : 'btn-stealth'
                   }`}
                 >
                   {preset.label} · {preset.cidr}
@@ -140,7 +140,7 @@ export function CidrCalculatorPanel({ lang }: CidrCalculatorPanelProps) {
             <button
               type="button"
               onClick={() => handleCopyAcl(result.ciscoAcl)}
-              className="btn-hairline inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 font-mono text-xs font-medium"
+              className="btn-stealth inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 font-mono text-xs font-medium"
             >
               {copiedAcl ? (
                 <>

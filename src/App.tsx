@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowUp, Terminal } from 'lucide-react'
 import { Lang, PROFILE } from './data/portfolioData'
-import { MonographNav } from './components/MonographNav'
+import { StealthNav } from './components/StealthNav'
 import { Hero } from './components/Hero'
 import { ProjectsSection } from './components/ProjectsSection'
 import { SocTopologySimulator } from './components/SocTopologySimulator'
@@ -20,10 +20,10 @@ export default function App() {
     return saved === 'fr' ? 'fr' : 'en'
   })
 
-  // V4 opens in luminous Optical Porcelain Light mode, toggleable to Midnight Fibre Dark
+  // V5 opens in Obsidian & Liquid Silver Stealth Dark mode, toggleable to Brushed Platinum Light
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
-    const saved = localStorage.getItem('kazaki-v4-theme')
-    return saved === 'dark' ? 'dark' : 'light'
+    const saved = localStorage.getItem('kazaki-v5-theme')
+    return saved === 'light' ? 'light' : 'dark'
   })
 
   const [activeSection, setActiveSection] = useState<string>('overview')
@@ -44,11 +44,12 @@ export default function App() {
   }, [lang])
 
   useEffect(() => {
-    localStorage.setItem('kazaki-v4-theme', theme)
+    localStorage.setItem('kazaki-v5-theme', theme)
     document.documentElement.classList.toggle('dark', theme === 'dark')
+    document.documentElement.classList.toggle('light', theme === 'light')
     const metaTheme = document.querySelector('meta[name="theme-color"]')
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#080C15' : '#F7F9FC')
+      metaTheme.setAttribute('content', theme === 'dark' ? '#050608' : '#F2F4F7')
     }
   }, [theme])
 
@@ -94,7 +95,7 @@ export default function App() {
         {lang === 'en' ? 'Skip to content' : 'Aller au contenu'}
       </a>
 
-      <MonographNav
+      <StealthNav
         lang={lang}
         onToggleLang={() => setLang((prev) => (prev === 'en' ? 'fr' : 'en'))}
         theme={theme}
@@ -121,11 +122,11 @@ export default function App() {
           backgroundColor: 'var(--bg-surface)',
         }}
       >
-        <div className="mx-auto flex max-w-[1260px] flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <div>
-            <p className="text-sm font-bold" style={{ color: 'var(--ink-primary)' }}>
+            <p className="font-display text-sm font-bold" style={{ color: 'var(--ink-primary)' }}>
               {PROFILE.name}{' '}
-              <span className="font-editorial font-normal italic" style={{ color: 'var(--accent)' }}>
+              <span className="font-editorial text-chrome font-normal italic">
                 ({PROFILE.handle})
               </span>{' '}
               — {PROFILE.location[lang]}
@@ -140,21 +141,21 @@ export default function App() {
               href={PROFILE.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-hairline inline-flex min-h-[36px] items-center rounded-full px-3.5 font-mono text-xs font-medium"
+              className="btn-stealth inline-flex min-h-[36px] items-center rounded-full px-3.5 font-mono text-xs font-medium"
             >
               GitHub ↗
             </a>
             <button
               type="button"
               onClick={() => setResumeOpen(true)}
-              className="btn-hairline min-h-[36px] cursor-pointer rounded-full px-3.5 font-mono text-xs font-medium"
+              className="btn-stealth min-h-[36px] cursor-pointer rounded-full px-3.5 font-mono text-xs font-medium"
             >
               CV (ATS / FR)
             </button>
             <button
               type="button"
               onClick={() => setConsoleOpen(true)}
-              className="btn-hairline inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full px-3.5 font-mono text-xs font-medium"
+              className="btn-stealth inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full px-3.5 font-mono text-xs font-medium"
             >
               <Terminal className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
               <span>CLI (Ctrl+K)</span>
@@ -179,7 +180,7 @@ export default function App() {
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label={lang === 'en' ? 'Back to top' : 'Retour en haut'}
-          className="btn-hairline no-print fixed right-4 bottom-5 z-30 inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-full px-3.5 font-mono text-xs font-semibold shadow-md sm:right-6 sm:bottom-6"
+          className="btn-stealth no-print fixed right-4 bottom-5 z-30 inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full px-3.5 font-mono text-xs font-semibold shadow-lg sm:right-6 sm:bottom-6"
         >
           <ArrowUp className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
           <span className="hidden sm:inline">{lang === 'en' ? 'Top' : 'Haut'}</span>

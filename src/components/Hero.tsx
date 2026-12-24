@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import { ArrowDownRight, ArrowUpRight, ShieldCheck } from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight, Radio } from 'lucide-react'
 import { Lang, METHODOLOGY, PROFILE, UI_COPY } from '../data/portfolioData'
-import { OpticalFiberCanvas } from './OpticalFiberCanvas'
+import { ObsidianFiberStage } from './ObsidianFiberStage'
 
 interface HeroProps {
   lang: Lang
@@ -9,53 +9,63 @@ interface HeroProps {
   onOpenResume: () => void
 }
 
-interface HeroNode {
+interface FiberLayer {
   id: string
+  num: string
   label: string
-  sub: string
+  role: string
   ip: string
+  status: string
   note: { en: string; fr: string }
 }
 
-const HERO_FIBER_NODES: HeroNode[] = [
+const FIBER_LAYERS: FiberLayer[] = [
   {
     id: 'fortigate',
+    num: '01',
     label: 'FortiGate VM / 200D',
-    sub: 'Perimeter & Inter-VLAN ACL',
-    ip: '10.10.0.1',
+    role: 'Perimeter Firewall & Inter-VLAN ACL',
+    ip: '10.10.0.1/24',
+    status: 'ENFORCING',
     note: {
-      en: 'Enforces strict VLAN isolation and forwards firewall syslogs directly to Wazuh & ELK.',
-      fr: 'Applique l’isolation inter-VLAN et transmet les journaux syslog vers Wazuh & ELK.',
+      en: 'Isolates SOC, DMZ, and TEST VLANs while streaming perimeter firewall syslogs straight to Wazuh & ELK.',
+      fr: 'Isole les VLANs SOC, DMZ et TEST tout en transmettant les journaux pare-feu vers Wazuh & ELK.',
     },
   },
   {
     id: 'catalyst',
+    num: '02',
     label: 'Cisco Catalyst 3750',
-    sub: '802.1Q · SSHv2 · Port Security',
-    ip: '10.10.99.2',
+    role: '802.1Q Trunk · SSHv2 · Port Security',
+    ip: '10.10.99.2/24',
+    status: 'HARDENED',
     note: {
-      en: 'Hardened via PuTTY serial console with dedicated SOC, DMZ, and TEST VLAN segmentation.',
-      fr: 'Durci via console PuTTY avec segmentation dédiée des VLANs SOC, DMZ et TEST.',
+      en: 'Configured via PuTTY serial console with sticky MAC port security, STP protection, and SSH-only access.',
+      fr: 'Configuré via console série PuTTY avec port security MAC, protection STP et accès SSHv2 exclusif.',
     },
   },
   {
     id: 'soc',
+    num: '03',
     label: 'VLAN 10 · SOC Core',
-    sub: 'Wazuh · ELK · TheHive · AI Agent',
+    role: 'Wazuh SIEM · ELK · TheHive · AI Agent',
     ip: '10.10.10.0/24',
+    status: 'MONITORING',
     note: {
-      en: 'SIEM ingestion paired with my Bachelor AI SOC Agent capstone and Python Telegram alerting.',
-      fr: 'Supervision SIEM couplée à mon projet de licence Agent SOC IA et aux alertes Telegram Python.',
+      en: 'Real-time SIEM ingestion paired with my Bachelor AI SOC Agent capstone and Python Telegram alerting.',
+      fr: 'Ingestion SIEM temps réel couplée à mon projet de licence Agent SOC IA et alertes Telegram Python.',
     },
   },
   {
     id: 'dmz',
+    num: '04',
     label: 'VLAN 20 · DMZ & Ops',
-    sub: 'Zabbix · Grafana · Servers',
+    role: 'Zabbix · Grafana · Linux & Win Servers',
     ip: '10.10.20.0/24',
+    status: 'VERIFIED',
     note: {
-      en: 'Monitored Linux/Windows targets tracked in Zabbix + Grafana and validated against Kali scans.',
-      fr: 'Serveurs supervisés sous Zabbix + Grafana et validés par des tests contrôlés Kali Linux.',
+      en: 'Monitored server segment tracked via Zabbix + Grafana and stress-tested with controlled Kali drills.',
+      fr: 'Segment serveurs supervisé via Zabbix + Grafana et validé par des simulations contrôlées Kali Linux.',
     },
   },
 ]
@@ -75,7 +85,7 @@ function getCasablancaTime(): string {
 }
 
 export function Hero({ lang, theme, onOpenResume }: HeroProps) {
-  const [activeNodeId, setActiveNodeId] = useState<string>('soc')
+  const [activeId, setActiveId] = useState<string>('soc')
   const [casaTime, setCasaTime] = useState<string>(() => getCasablancaTime())
 
   useEffect(() => {
@@ -83,216 +93,185 @@ export function Hero({ lang, theme, onOpenResume }: HeroProps) {
     return () => window.clearInterval(id)
   }, [])
 
-  const activeNode = HERO_FIBER_NODES.find((n) => n.id === activeNodeId) ?? HERO_FIBER_NODES[2]
+  const activeIdx = Math.max(0, FIBER_LAYERS.findIndex((n) => n.id === activeId))
+  const activeLayer = FIBER_LAYERS[activeIdx] ?? FIBER_LAYERS[2]
 
   return (
-    <section id="overview" className="optical-grid relative scroll-mt-28 overflow-hidden border-b lg:scroll-mt-20" style={{ borderColor: 'var(--border-subtle)' }}>
-      <OpticalFiberCanvas theme={theme} />
+    <section
+      id="overview"
+      className="stealth-grid obsidian-aura relative scroll-mt-28 overflow-hidden border-b lg:scroll-mt-20"
+      style={{ borderColor: 'var(--border-subtle)' }}
+    >
+      <ObsidianFiberStage theme={theme} />
 
-      <div className="relative z-10 mx-auto max-w-[1260px] px-4 pt-5 pb-12 sm:px-6 sm:pt-7 sm:pb-16 lg:px-8 lg:pt-8">
-        {/* Top Airy Editorial Status Bar (Zero Pills or Clutter) */}
+      <div className="relative z-10 mx-auto max-w-[1280px] px-4 pt-4 pb-12 sm:px-6 sm:pt-5 sm:pb-16 lg:px-8 lg:pt-6">
+        {/* Stealth Top Telemetry Hairline */}
         <div
-          className="glide-1 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b pb-3 font-mono text-xs"
+          className="stealth-1 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b pb-2.5 font-mono text-[11px] tracking-wide"
           style={{ borderColor: 'var(--border-subtle)', color: 'var(--ink-muted)' }}
         >
           <span className="inline-flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full" style={{ backgroundColor: 'var(--signal-ok)' }} />
+            <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: 'var(--signal-ok)' }} />
             <span style={{ color: 'var(--ink-primary)' }}>{PROFILE.availability[lang]}</span>
           </span>
           <span className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span>Casablanca · {casaTime} GMT</span>
-            <span className="hidden sm:inline" style={{ color: 'var(--border-strong)' }}>|</span>
-            <span className="hidden sm:inline">EURELEC Bac+3 · CMC DTS (Mention Bien)</span>
+            <span>CASABLANCA · {casaTime} GMT</span>
+            <span className="hidden sm:inline" style={{ color: 'var(--border-strong)' }}>//</span>
+            <span className="hidden sm:inline">EURELEC BAC+3 · CMC DTS (MENTION BIEN)</span>
           </span>
         </div>
 
-        {/* Monumental Open-Canvas Editorial Headline */}
-        <div className="glide-2 mt-5 max-w-5xl sm:mt-7">
-          <h1
-            className="font-extrabold tracking-[-0.035em]"
-            style={{
-              fontSize: 'clamp(2.2rem, 4.75vw, 4.25rem)',
-              lineHeight: 1.03,
-              color: 'var(--ink-primary)',
-            }}
-          >
-            {lang === 'en' ? (
-              <>
-                Engineering resilient networks{' '}
-                <span className="font-editorial font-normal italic" style={{ color: 'var(--accent)' }}>
-                  &amp; observable SOC
-                </span>{' '}
-                architectures.
-              </>
-            ) : (
-              <>
-                Concevoir des réseaux résilients{' '}
-                <span className="font-editorial font-normal italic" style={{ color: 'var(--accent)' }}>
-                  &amp; des architectures SOC
-                </span>{' '}
-                observables.
-              </>
-            )}
-          </h1>
-        </div>
-
-        {/* SIGNATURE SPLIT BAND: Left Moroccan-Arch Portrait Capsule + Right Live Interactive 4-Layer Fiber Map */}
-        <div className="glide-3 mt-7 grid grid-cols-1 items-start gap-8 lg:mt-9 lg:grid-cols-12 lg:gap-10">
-          {/* Left: Architectural Moroccan-Arch Natural Portrait Capsule */}
-          <figure className="mx-auto w-full max-w-[262px] sm:max-w-[278px] lg:col-span-4 lg:mx-0">
-            <div className="relative p-2">
-              {/* Outer offset sapphire hairline arch */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 rounded-t-full border"
-                style={{ borderColor: 'var(--border-strong)' }}
-              />
-              <div
-                className="relative overflow-hidden rounded-t-full border p-1.5"
-                style={{
-                  backgroundColor: 'var(--bg-surface)',
-                  borderColor: 'var(--accent)',
-                  boxShadow: 'var(--shadow-soft)',
-                }}
-              >
-                <div
-                  className="relative aspect-[4/4.65] w-full overflow-hidden rounded-t-full"
-                  style={{ backgroundColor: '#CDD3DC' }}
-                >
-                  <img
-                    src="/images/kacem-zaki-silver.png"
-                    alt={PROFILE.name}
-                    width={278}
-                    height={323}
-                    className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
-                  />
-                  {/* Subtle specular silver highlight sheen */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 rounded-t-full"
-                    style={{
-                      background:
-                        'linear-gradient(132deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.04) 30%, rgba(255,255,255,0) 56%, rgba(255,255,255,0.10) 100%)',
-                      boxShadow:
-                        theme === 'dark'
-                          ? 'inset 0 1px 0 rgba(255,255,255,0.45), inset 0 0 24px rgba(8,12,21,0.32)'
-                          : 'inset 0 1px 0 rgba(255,255,255,0.65), inset 0 0 18px rgba(15,23,42,0.10)',
-                    }}
-                  />
-                </div>
-              </div>
-            </div>
-
-            <figcaption className="mt-3 flex flex-col gap-1 px-1 font-mono text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-              <span className="whitespace-nowrap">33.5731° N, 7.5898° W · Casablanca</span>
-              <span className="inline-flex items-center gap-4 font-medium">
-                <a
-                  href={PROFILE.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="whitespace-nowrap hover:text-[var(--accent)] hover:underline"
-                  style={{ color: 'var(--ink-primary)' }}
-                >
-                  GitHub ↗
-                </a>
-                <a
-                  href={PROFILE.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="whitespace-nowrap hover:text-[var(--accent)] hover:underline"
-                  style={{ color: 'var(--ink-primary)' }}
-                >
-                  LinkedIn ↗
-                </a>
+        {/* MAIN FLAGSHIP ABOVE-THE-FOLD ASYMMETRIC STAGE */}
+        <div className="mt-5 grid grid-cols-1 items-center gap-8 lg:mt-6 lg:grid-cols-12 lg:gap-10">
+          {/* LEFT 7 COLS: Monumental Liquid-Chrome Typography + Live Unboxed Optical Bus + CTAs */}
+          <div className="stealth-2 lg:col-span-7">
+            <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em]" style={{ color: 'var(--ink-muted)' }}>
+              <Radio className="h-3.5 w-3.5" style={{ color: 'var(--signal-ok)' }} />
+              <span>
+                {lang === 'en'
+                  ? 'NETWORK ENGINEERING · SYSTEMS · SOC SECURITY'
+                  : 'RÉSEAUX · SYSTÈMES · CYBERSÉCURITÉ SOC'}
               </span>
-            </figcaption>
-          </figure>
+            </p>
 
-          {/* Right: Summary + Interactive Live Optical-Fiber VLAN Strip + Primary Actions */}
-          <div className="flex flex-col justify-between lg:col-span-8">
-            <p className="max-w-[64ch] text-base leading-relaxed sm:text-[17px]" style={{ color: 'var(--ink-secondary)' }}>
+            <h1
+              className="font-display mt-3 font-extrabold tracking-[-0.035em]"
+              style={{
+                fontSize: 'clamp(2.1rem, 4.0vw, 3.65rem)',
+                lineHeight: 1.02,
+                color: 'var(--ink-primary)',
+              }}
+            >
+              {lang === 'en' ? (
+                <>
+                  Securing networks{' '}
+                  <span className="font-editorial text-chrome font-normal italic">
+                    &amp; autonomous SOC
+                  </span>{' '}
+                  defense.
+                </>
+              ) : (
+                <>
+                  Sécuriser les réseaux{' '}
+                  <span className="font-editorial text-chrome font-normal italic">
+                    &amp; la défense SOC
+                  </span>{' '}
+                  autonome.
+                </>
+              )}
+            </h1>
+
+            <p className="mt-4 max-w-[60ch] text-sm leading-relaxed sm:text-[15px]" style={{ color: 'var(--ink-secondary)' }}>
               {PROFILE.summary[lang]}
             </p>
 
-            {/* Interactive Live Optical-Fiber Architecture Strip (Directly in Hero!) */}
-            <div className="monograph-surface mt-5 rounded-2xl p-4 sm:p-5">
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase" style={{ color: 'var(--accent)' }}>
-                  <ShieldCheck className="h-3.5 w-3.5" />
-                  <span>
-                    {lang === 'en' ? 'Interactive Architecture Preview — Select a Layer' : 'Aperçu d’Architecture — Sélectionnez un Nœud'}
-                  </span>
+            {/* LIVE UNBOXED OPTICAL-FIBER DEFENSE BUS (Smoked Obsidian Glass HUD, zero generic SaaS cards) */}
+            <div
+              className="obsidian-glass mt-5 rounded-2xl p-4"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-2.5 font-mono text-[11px]" style={{ borderColor: 'var(--border-subtle)' }}>
+                <span className="inline-flex items-center gap-2 uppercase tracking-wider" style={{ color: 'var(--ink-primary)' }}>
+                  <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: 'var(--signal-ok)' }} />
+                  <span>{lang === 'en' ? 'Optical Defense Path' : 'Chaîne Optique de Défense'}</span>
                 </span>
-                <span className="font-mono text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-                  {activeNode.ip}
+                <span className="inline-flex items-center gap-2" style={{ color: 'var(--ink-muted)' }}>
+                  <span>{activeLayer.ip}</span>
+                  <span style={{ color: 'var(--signal-ok)' }}>[{activeLayer.status}]</span>
                 </span>
               </div>
 
-              {/* 4 Connected Optical Fiber Nodes */}
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4" role="tablist" aria-label="Hero network layers">
-                {HERO_FIBER_NODES.map((node, idx) => {
-                  const active = node.id === activeNode.id
-                  return (
-                    <button
-                      key={node.id}
-                      role="tab"
-                      type="button"
-                      aria-selected={active}
-                      onClick={() => setActiveNodeId(node.id)}
-                      onMouseEnter={() => setActiveNodeId(node.id)}
-                      className="flex min-h-[68px] cursor-pointer flex-col justify-between rounded-xl border p-2.5 text-left transition-all"
-                      style={{
-                        backgroundColor: active ? 'var(--accent-soft)' : 'var(--bg-canvas)',
-                        borderColor: active ? 'var(--accent)' : 'var(--border-subtle)',
-                      }}
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="font-mono text-[10px] font-semibold" style={{ color: active ? 'var(--accent)' : 'var(--ink-muted)' }}>
-                          0{idx + 1}
+              {/* Animated SVG Fiber Spine Connecting 4 Selectable Optical Nodes */}
+              <div className="relative mt-3.5">
+                <div className="pointer-events-none absolute top-[16px] right-4 left-4 hidden h-[1px] sm:block" style={{ backgroundColor: 'var(--border-strong)' }}>
+                  <div
+                    className="h-full transition-all duration-300"
+                    style={{
+                      width: `${(activeIdx / (FIBER_LAYERS.length - 1)) * 100}%`,
+                      background: 'var(--chrome-grad)',
+                    }}
+                  />
+                </div>
+
+                <div
+                  className="grid grid-cols-2 gap-2.5 sm:grid-cols-4"
+                  role="tablist"
+                  aria-label="Hero network layers"
+                >
+                  {FIBER_LAYERS.map((node) => {
+                    const active = node.id === activeLayer.id
+                    return (
+                      <button
+                        key={node.id}
+                        role="tab"
+                        type="button"
+                        aria-selected={active}
+                        onClick={() => setActiveId(node.id)}
+                        onMouseEnter={() => setActiveId(node.id)}
+                        className="group relative flex cursor-pointer flex-col items-start rounded-xl px-2.5 py-2 text-left transition-colors"
+                        style={{
+                          backgroundColor: active ? 'var(--accent-soft)' : 'transparent',
+                        }}
+                      >
+                        <span className="relative z-10 inline-flex items-center gap-1.5 rounded-full pr-1.5" style={{ backgroundColor: 'var(--bg-surface)' }}>
+                          <span
+                            className="flex h-4 w-4 items-center justify-center rounded-full border transition-all"
+                            style={{
+                              borderColor: active ? 'var(--accent)' : 'var(--border-strong)',
+                              backgroundColor: 'var(--bg-canvas)',
+                            }}
+                          >
+                            <span
+                              className="h-1.5 w-1.5 rounded-full"
+                              style={{ backgroundColor: active ? 'var(--signal-ok)' : 'var(--ink-muted)' }}
+                            />
+                          </span>
+                          <span
+                            className="font-mono text-[10px] font-semibold tracking-wider"
+                            style={{ color: active ? 'var(--ink-primary)' : 'var(--ink-muted)' }}
+                          >
+                            {node.num}
+                          </span>
                         </span>
                         <span
-                          className="h-2 w-2 rounded-full"
-                          style={{ backgroundColor: active ? 'var(--signal-ok)' : 'var(--border-strong)' }}
-                        />
-                      </div>
-                      <div className="mt-1.5">
-                        <p className="text-xs font-bold leading-snug" style={{ color: 'var(--ink-primary)' }}>
+                          className="mt-1.5 text-xs font-bold leading-tight transition-colors group-hover:text-[var(--ink-primary)]"
+                          style={{ color: active ? 'var(--ink-primary)' : 'var(--ink-secondary)' }}
+                        >
                           {node.label}
-                        </p>
-                        <p className="mt-0.5 text-[11px] leading-tight" style={{ color: 'var(--ink-muted)' }}>
-                          {node.sub}
-                        </p>
-                      </div>
-                    </button>
-                  )
-                })}
+                        </span>
+                        <span className="mt-0.5 font-mono text-[10px] leading-snug" style={{ color: 'var(--ink-muted)' }}>
+                          {node.ip}
+                        </span>
+                      </button>
+                    )
+                  })}
+                </div>
               </div>
 
-              {/* Active Layer Live Note */}
+              {/* Active Node Telemetry Readout */}
               <div
-                className="mt-3 flex flex-col justify-between gap-2 border-t pt-3 sm:flex-row sm:items-center"
+                className="mt-3 flex flex-col justify-between gap-2 border-t pt-2.5 sm:flex-row sm:items-center"
                 style={{ borderColor: 'var(--border-subtle)' }}
               >
-                <p className="text-xs leading-relaxed sm:text-sm" style={{ color: 'var(--ink-secondary)' }}>
-                  <strong style={{ color: 'var(--ink-primary)' }}>{activeNode.label}:</strong>{' '}
-                  {activeNode.note[lang]}
+                <p className="text-xs leading-relaxed sm:text-[13px]" style={{ color: 'var(--ink-secondary)' }}>
+                  <strong style={{ color: 'var(--ink-primary)' }}>{activeLayer.role}:</strong>{' '}
+                  {activeLayer.note[lang]}
                 </p>
                 <a
                   href="#soc-lab"
-                  className="inline-flex shrink-0 items-center gap-1 font-mono text-xs font-semibold hover:underline"
-                  style={{ color: 'var(--accent)' }}
+                  className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] font-semibold uppercase tracking-wider hover:underline"
+                  style={{ color: 'var(--ink-primary)' }}
                 >
-                  <span>{lang === 'en' ? 'Open full SOC lab' : 'Ouvrir le lab SOC'}</span>
+                  <span>{lang === 'en' ? 'Full SOC Lab' : 'Lab SOC'}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>
             </div>
 
-            {/* Clean Editorial CTAs — visible directly above the fold on desktop */}
+            {/* Liquid-Chrome Primary & Stealth Glass CTAs */}
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
-                className="btn-sapphire inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 py-2 text-sm font-semibold"
+                className="btn-chrome inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 py-2 text-sm font-bold"
               >
                 <span>{UI_COPY.hero.viewProjects[lang]}</span>
                 <ArrowDownRight className="h-4 w-4" />
@@ -300,7 +279,7 @@ export function Hero({ lang, theme, onOpenResume }: HeroProps) {
 
               <a
                 href="#soc-lab"
-                className="btn-hairline inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold"
+                className="btn-stealth inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold"
               >
                 <span>{lang === 'en' ? 'SOC Lab & CIDR Tool' : 'Lab SOC & Outil CIDR'}</span>
               </a>
@@ -316,17 +295,123 @@ export function Hero({ lang, theme, onOpenResume }: HeroProps) {
               </button>
             </div>
           </div>
+
+          {/* RIGHT 5 COLS: Smoked-Glass Specular Arch Monolith + Shiny Silver-Grey Portrait */}
+          <figure className="stealth-3 relative mx-auto w-full max-w-[330px] sm:max-w-[360px] lg:col-span-5 lg:ml-auto lg:mr-0">
+            {/* Subtle luminous silver aura directly behind arch */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-6 rounded-t-full opacity-60 blur-3xl"
+              style={{
+                background:
+                  theme === 'dark'
+                    ? 'radial-gradient(circle at 50% 40%, rgba(228,234,245,0.22), transparent 70%)'
+                    : 'radial-gradient(circle at 50% 40%, rgba(12,17,26,0.12), transparent 70%)',
+              }}
+            />
+
+            {/* Precision Engraved Architectural Arch Monolith */}
+            <div className="obsidian-glass relative rounded-t-[200px] rounded-b-2xl p-3">
+              {/* Outer fine coordinate ring marks along dome */}
+              <svg
+                viewBox="0 0 360 360"
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-3 left-1/2 h-[340px] w-[340px] -translate-x-1/2 opacity-35"
+              >
+                <circle
+                  cx="180"
+                  cy="180"
+                  r="172"
+                  fill="none"
+                  stroke="var(--accent)"
+                  strokeWidth="0.7"
+                  strokeDasharray="2 10"
+                  className="arch-orbit"
+                />
+              </svg>
+
+              {/* Inner Chrome-Rimmed Portrait Frame */}
+              <div
+                className="relative overflow-hidden rounded-t-[188px] rounded-b-xl border"
+                style={{
+                  borderColor: 'var(--border-chrome)',
+                  backgroundColor: '#C5CCD6',
+                }}
+              >
+                <div className="relative aspect-[4/4.45] w-full overflow-hidden">
+                  <img
+                    src="/images/kacem-zaki-silver.png"
+                    alt={PROFILE.name}
+                    width={360}
+                    height={400}
+                    className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
+                  />
+                  {/* Smoked obsidian bottom vignette + specular liquid-chrome top rim */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                      background:
+                        'linear-gradient(180deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 24%, rgba(5,6,8,0) 68%, rgba(5,6,8,0.58) 100%)',
+                      boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.55)',
+                    }}
+                  />
+                  {/* Floating Stealth Identity Plate inside bottom of arch */}
+                  <div className="pointer-events-none absolute right-3.5 bottom-3 left-3.5 flex items-end justify-between text-white">
+                    <div>
+                      <p className="font-display text-sm font-bold tracking-wide text-white">Kacem Zaki</p>
+                      <p className="font-mono text-[10px] tracking-wider text-white/75">
+                        NET · SYS · SOC ANALYST
+                      </p>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/55 px-2.5 py-1 font-mono text-[10px] text-white backdrop-blur-md">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#34D399]" />
+                      <span>GMT</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Clean Engraved Monolith Plinth Metadata */}
+              <figcaption
+                className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1.5 pb-0.5 font-mono text-[11px]"
+                style={{ color: 'var(--ink-muted)' }}
+              >
+                <span className="whitespace-nowrap">33.5731° N · 7.5898° W</span>
+                <span className="inline-flex items-center gap-3.5 font-semibold">
+                  <a
+                    href={PROFILE.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="whitespace-nowrap hover:underline"
+                    style={{ color: 'var(--ink-primary)' }}
+                  >
+                    GitHub ↗
+                  </a>
+                  <a
+                    href={PROFILE.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="whitespace-nowrap hover:underline"
+                    style={{ color: 'var(--ink-primary)' }}
+                  >
+                    LinkedIn ↗
+                  </a>
+                </span>
+              </figcaption>
+            </div>
+          </figure>
         </div>
 
-        {/* Airy Editorial Philosophy Statement */}
+        {/* Editorial Philosophy Statement */}
         <blockquote
-          className="font-editorial mt-11 max-w-4xl border-l-2 pl-5 text-xl leading-snug italic sm:text-2xl"
-          style={{ borderColor: 'var(--accent)', color: 'var(--ink-primary)' }}
+          className="font-editorial mt-12 max-w-4xl border-l pl-5 text-2xl leading-snug italic sm:text-[28px]"
+          style={{ borderColor: 'var(--border-chrome)', color: 'var(--ink-primary)' }}
         >
           “{PROFILE.philosophyQuote[lang]}”
         </blockquote>
 
-        {/* Clean Unboxed 4-Step Sequential Operating Rail */}
+        {/* 4-Step Laser-Ruled Engineering Doctrine */}
         <ol
           className="mt-10 grid grid-cols-1 gap-6 border-t pt-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8"
           style={{ borderColor: 'var(--border-subtle)' }}
@@ -341,10 +426,10 @@ export function Hero({ lang, theme, onOpenResume }: HeroProps) {
                   {item.artifact}
                 </span>
               </div>
-              <h2 className="mt-1.5 text-base font-bold" style={{ color: 'var(--ink-primary)' }}>
+              <h2 className="font-display mt-2 text-base font-bold" style={{ color: 'var(--ink-primary)' }}>
                 {item.title[lang]}
               </h2>
-              <p className="mt-1 text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+              <p className="mt-1.5 text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
                 {item.description[lang]}
               </p>
             </li>
