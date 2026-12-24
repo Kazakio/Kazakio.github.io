@@ -54,6 +54,10 @@ export interface ProjectItem {
   codeSnippet: string
   repoUrl?: string
   schematicId:
+    | 'netpath-diff'
+    | 'ja4-beacon'
+    | 'mcp-guard'
+    | 'tunnel-audit'
     | 'ai-soc'
     | 'pqc-cbom'
     | 'soc-lab'
@@ -533,8 +537,277 @@ export const TOPOLOGY_SCENARIOS: TopologyScenario[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'ai-soc-agent',
+    id: 'netpath-diff',
     indexNum: '01',
+    featured: true,
+    category: 'networking',
+    period: '2026',
+    context: {
+      en: 'Open-Source Firewall & Routing Prover · GitHub (Kazakio/netpath-diff)',
+      fr: 'Vérificateur Pare-feu & Routage Open-Source · GitHub (Kazakio/netpath-diff)',
+    },
+    status: { en: 'Open Source · CI Passing', fr: 'Open Source · CI Validée' },
+    title: {
+      en: 'netpath-diff — Multi-Hop Cisco IOS & FortiGate Reachability Diff',
+      fr: 'netpath-diff — Diff de Joignabilité Multi-Sauts Cisco IOS & FortiGate',
+    },
+    tagline: {
+      en: 'Offline Batfish-style L3 reachability prover catching newly exposed lateral paths before applying firewall edits.',
+      fr: 'Traceur L3 hors ligne détectant toute nouvelle exposition latérale avant d’appliquer un changement pare-feu.',
+    },
+    description: {
+      en: 'Built a zero-dependency Python multi-hop reachability engine that parses folders of Cisco IOS and FortiGate configs, infers the L3 neighbor graph from interface subnets, traces flows via LPM + ACL/zone policies, and diffs before/after snapshots to catch newly exposed paths or broken flows.',
+      fr: 'Moteur Python sans dépendance analysant des dossiers de configs Cisco IOS et FortiGate : déduit la topologie L3, trace les flux saut par saut (LPM + ACL/politiques pare-feu) et compare avant/après pour détecter les chemins exposés ou rompus.',
+    },
+    architectureNotes: {
+      en: 'Combines longest-prefix-match routing, Cisco inbound/outbound ACL evaluation, FortiGate interface/zone policies (with implicit deny & loop detection), and CI-enforced segmentation invariants (assert must-allow / must-block JSON rules) with --fail-on-exposed gating.',
+      fr: 'Combine routage LPM, évaluation des ACL Cisco entrantes/sortantes, politiques de zone FortiGate (deny implicite et détection de boucles) et assertions d’invariants de segmentation (must-allow / must-block) en CI.',
+    },
+    outcomes: [
+      {
+        en: 'Catches multi-hop policy interactions (e.g. a FortiGate troubleshooting edit exposing Guest VLAN -> Prod DB TCP/5432 through a stale Cisco ACL)',
+        fr: 'Détecte les effets de bord multi-sauts (ex. règle FortiGate exposant le VLAN Guest vers la BD Prod TCP/5432 via une ancienne ACL Cisco)',
+      },
+      {
+        en: 'Supports single-flow tracing (trace), full before/after subnet diffing (diff), and JSON segmentation invariant checks (assert)',
+        fr: 'Prend en charge le traçage de flux (trace), le diff complet avant/après (diff) et la validation d’invariants JSON (assert)',
+      },
+      {
+        en: 'Pure Python 3.10+ stdlib with full unit test suite running automatically in GitHub Actions CI',
+        fr: 'Python 3.10+ sans dépendance externe avec suite de tests unitaires automatisée sous GitHub Actions',
+      },
+    ],
+    stack: ['Python 3.10+', 'Cisco IOS ACLs', 'FortiGate Policy', 'LPM Routing', 'Reachability Diff', 'GitHub Actions'],
+    codeLabel: 'netpath-diff-cli.txt',
+    codeSnippet: `$ python cli.py diff samples/before samples/after --fail-on-exposed
+netpath-diff :: samples/before  ->  samples/after
+Changes: 1 total | 1 NEWLY EXPOSED | 0 BROKEN
+==========================================================================
+[NEWLY_EXPOSED] 10.30.0.0/24 -> 10.10.0.0/24 (tcp/5432) : DENY -> PERMIT
+  before: denied by FW-CORE (port1->port2 policy#20)
+  after : permitted via R-EDGE -> FW-CORE -> R-DATA`,
+    repoUrl: 'https://github.com/Kazakio/netpath-diff',
+    schematicId: 'netpath-diff',
+  },
+  {
+    id: 'ja4-beacon',
+    indexNum: '02',
+    featured: true,
+    category: 'soc',
+    period: '2026',
+    context: {
+      en: 'Open-Source Wire-Level Detection · GitHub (Kazakio/ja4-beacon)',
+      fr: 'Détection Réseau Bas-Niveau Open-Source · GitHub (Kazakio/ja4-beacon)',
+    },
+    status: { en: 'Open Source · CI Passing', fr: 'Open Source · CI Validée' },
+    title: {
+      en: 'ja4-beacon — Pure-Python .pcap Parser, FoxIO JA4 & C2 Beacon Detector',
+      fr: 'ja4-beacon — Parseur .pcap Pur Python, Empreintes JA4 & Détecteur C2',
+    },
+    tagline: {
+      en: 'Raw binary .pcap reader extracting TLS ClientHello bytes, FoxIO JA4 fingerprints, and periodic encrypted C2 beacons without scapy or tshark.',
+      fr: 'Lecteur binaire .pcap extrayant TLS ClientHello, empreintes FoxIO JA4 et balises C2 chiffrées sans scapy ni tshark.',
+    },
+    description: {
+      en: 'Engineered a zero-dependency binary packet parser that reads classic .pcap captures (Ethernet, single/QinQ 802.1Q VLAN, Linux SLL, IPv4/IPv6, TCP/UDP), extracts TLS 1.3 ClientHello metadata into FoxIO JA4 fingerprints, and scores encrypted flows for periodic C2 beaconing.',
+      fr: 'Parseur binaire .pcap sans dépendance (Ethernet, VLAN 802.1Q/QinQ, Linux SLL, IPv4/IPv6, TCP/UDP) calculant les empreintes FoxIO JA4 depuis les handshakes TLS ClientHello et notant la périodicité des balises C2 chiffrées.',
+    },
+    architectureNotes: {
+      en: 'Strips RFC 8701 GREASE values to build spec-compliant JA4_a_JA4_b_JA4_c hashes (ja4_beacon/ja4.py) and pairs them with inter-arrival median, jitter CV (std/mean), MAD ratio, payload-size uniformity, and missing-SNI/ALPN anomaly signals (ja4_beacon/beacon.py).',
+      fr: 'Élimine les valeurs GREASE (RFC 8701) pour calculer JA4_a_JA4_b_JA4_c (ja4_beacon/ja4.py) et corrèle intervalles médians, jitter CV, ratio MAD, uniformité de taille et anomalies TLS sans SNI/ALPN.',
+    },
+    outcomes: [
+      {
+        en: 'Scores encrypted C2 beacons (e.g. 100/100 score, jitter CV 0.0446, direct-IP TLS with no SNI/ALPN) vs normal browser HTTPS flows',
+        fr: 'Distingue les balises C2 chiffrées (score 100/100, jitter CV 0.0446, TLS IP directe sans SNI) du trafic navigateur légitime',
+      },
+      {
+        en: 'Includes synthetic Wireshark-readable .pcap generator (generate-sample) and CI gating (--fail-on-beacon)',
+        fr: 'Inclut un générateur de captures .pcap compatibles Wireshark et une option d’échec CI (--fail-on-beacon)',
+      },
+      {
+        en: '100% pure Python stdlib — zero scapy, tshark, or Zeek runtime requirements',
+        fr: '100 % bibliothèque standard Python — aucune dépendance scapy, tshark ou Zeek',
+      },
+    ],
+    stack: ['Python 3.10+', 'Binary .pcap', 'FoxIO JA4', 'TLS 1.3 ClientHello', 'C2 Beacon Timing', '802.1Q / QinQ', 'GitHub Actions'],
+    codeLabel: 'ja4-beacon-cli.txt',
+    codeSnippet: `$ python cli.py analyze out/mixed_traffic.pcap
+Packets parsed: 44 | TLS ClientHellos: 18 | Flows analyzed: 2
+==========================================================================
+[LIKELY_BEACON] score=100/100  10.10.30.22 -> 198.51.100.77:443/tcp
+  Timing : 10 conns / 270.6s | median=30.8s | jitter CV=0.0446 | size CV=0.0
+  TLS/JA4: t13i030300_40b44b994229_beb9f91c6f80 | SNI: (none)
+[NORMAL       ] score= 20/100  10.10.10.14 -> 203.0.113.40:443/tcp
+  TLS/JA4: t13d0905h2_f4d7cc0fe1ce_beb9f91c6f80 | SNI: cdn.example.net`,
+    repoUrl: 'https://github.com/Kazakio/ja4-beacon',
+    schematicId: 'ja4-beacon',
+  },
+  {
+    id: 'mcp-guard',
+    indexNum: '03',
+    featured: true,
+    category: 'soc',
+    period: '2026',
+    context: {
+      en: 'Open-Source Agentic AI Firewall · GitHub (Kazakio/mcp-guard)',
+      fr: 'Pare-feu IA Agentique Open-Source · GitHub (Kazakio/mcp-guard)',
+    },
+    status: { en: 'Open Source · CI Passing', fr: 'Open Source · CI Validée' },
+    title: {
+      en: 'mcp-guard — Stdio JSON-RPC Firewall Proxy & Schema Pinner for MCP',
+      fr: 'mcp-guard — Pare-feu Proxy JSON-RPC Stdio & Épinglage Schéma MCP',
+    },
+    tagline: {
+      en: 'Transparent local firewall for Model Context Protocol servers blocking silent schema rug-pulls, secret leaks, and response prompt injection.',
+      fr: 'Pare-feu local transparent pour serveurs MCP bloquant les modifications silencieuses d’outils, fuites de secrets et injections.',
+    },
+    description: {
+      en: 'Designed a zero-dependency stdio JSON-RPC proxy that sits between AI clients and third-party MCP servers to pin tool SHA-256 definitions, block outbound token/SSH-key leaks (DLP), sanitize adversarial prompt injection in tool responses, and write structured JSONL audit logs.',
+      fr: 'Proxy JSON-RPC stdio sans dépendance placé entre un client IA et les serveurs MCP : épingle les schémas d’outils par SHA-256, bloque les fuites DLP de jetons/clés SSH, assainit les réponses et journalise chaque appel en JSONL.',
+    },
+    architectureNotes: {
+      en: 'Hashes every tool name, description, and inputSchema into .mcp-guard.lock.json (quarantining silent rug-pulls with JSON-RPC -32001), inspects tools/call arguments against AWS/GitHub/Bearer/PEM/.env/.ssh patterns (-32003), and strips invisible Bidi/ANSI/override payloads before returning responses.',
+      fr: 'Calcule le SHA-256 de chaque outil dans .mcp-guard.lock.json (erreur JSON-RPC -32001 en cas de dérive), filtre les arguments sortants sensibles (AWS/GitHub/PEM/.env/.ssh, -32003) et neutralise les payloads d’injection dans les résultats.',
+    },
+    outcomes: [
+      {
+        en: 'End-to-end integration test suite runs a real local mock MCP stdio server to verify rug-pull quarantine (-32001) and DLP blocks (-32003)',
+        fr: 'Tests d’intégration complets avec serveur MCP stdio simulé validant la quarantaine rug-pull (-32001) et le blocage DLP (-32003)',
+      },
+      {
+        en: 'Includes offline CI manifest verification (check-manifest) and JSONL audit log summarization (inspect-log)',
+        fr: 'Inclut la vérification de manifestes hors ligne en CI (check-manifest) et l’analyse des journaux JSONL (inspect-log)',
+      },
+      {
+        en: 'Zero external packages — pure Python 3.10+ standard library',
+        fr: 'Zéro dépendance externe — 100 % bibliothèque standard Python 3.10+',
+      },
+    ],
+    stack: ['Python 3.10+', 'MCP / JSON-RPC', 'SHA-256 Pinning', 'Outbound DLP', 'Prompt Injection Defense', 'JSONL Audit', 'GitHub Actions'],
+    codeLabel: 'mcp-guard-cli.txt',
+    codeSnippet: `$ python cli.py proxy --name github-mcp --lockfile .mcp-guard.lock.json \\
+    --policy samples/sample_policy.json --audit logs/mcp-audit.jsonl \\
+    -- npx -y @modelcontextprotocol/server-filesystem ./workspace
+
+$ python cli.py check-manifest samples/clean_tools.json --name lab-tools
+mcp-guard manifest check :: server=lab-tools (2 tools)
+[PINNED_NEW] dns_lookup    sha256=ba16e754a0a07466
+[PINNED_NEW] read_ticket   sha256=93f075da43b701c1`,
+    repoUrl: 'https://github.com/Kazakio/mcp-guard',
+    schematicId: 'mcp-guard',
+  },
+  {
+    id: 'tunnel-audit',
+    indexNum: '04',
+    featured: true,
+    category: 'networking',
+    period: '2026',
+    context: {
+      en: 'Open-Source VPN & Routing Verifier · GitHub (Kazakio/tunnel-audit)',
+      fr: 'Vérificateur VPN & Routage Open-Source · GitHub (Kazakio/tunnel-audit)',
+    },
+    status: { en: 'Open Source · CI Passing', fr: 'Open Source · CI Validée' },
+    title: {
+      en: 'tunnel-audit — Windows & Linux VPN Split-Tunnel, IPv6 & DNS Leak Verifier',
+      fr: 'tunnel-audit — Audit VPN Split-Tunnel, Fuites IPv6 & DNS (Win/Linux)',
+    },
+    tagline: {
+      en: 'Read-only OS routing-table LPM prover catching IPv6 bypasses, off-tunnel DNS leaks, split overrides, and MTU blackholes.',
+      fr: 'Auditeur en lecture seule utilisant le routage LPM réel pour détecter les fuites IPv6, DNS hors tunnel et risques MTU.',
+    },
+    description: {
+      en: 'Built a cross-platform read-only VPN posture verifier for Windows and Linux that reads live OS routing tables and DNS interface bindings, evaluates real longest-prefix-match (LPM) and metric tie-breakers, and proves where every IPv4/IPv6/DNS packet actually exits.',
+      fr: 'Outil d’audit VPN multiplateforme (Windows/Linux) en lecture seule : analyse la table de routage OS et les serveurs DNS via LPM et métriques réelles pour prouver par quelle interface sort chaque flux IPv4, IPv6 et DNS.',
+    },
+    architectureNotes: {
+      en: 'Uses locale-safe Windows PowerShell JSON queries (Get-NetRoute / Get-NetAdapter / Get-DnsClientServerAddress) and Linux ip -j route + /etc/resolv.conf to flag LEAK-IPV6-001 (::/0 bypass), LEAK-DNS-001, LEAK-SPLIT-001, custom --expect-vpn targets, and VPN-MTU-001 PMTUD risks.',
+      fr: 'Exploite les sorties JSON Windows (Get-NetRoute / Get-NetAdapter / Get-DnsClientServerAddress) et Linux (ip -j route) pour remonter LEAK-IPV6-001, LEAK-DNS-001, LEAK-SPLIT-001, cibles --expect-vpn et risques PMTUD VPN-MTU-001.',
+    },
+    outcomes: [
+      {
+        en: 'Proves dual-stack leak scenarios (IPv4 full-tunneled via WireGuard/OpenVPN while IPv6 ::/0 or local router DNS leaks over Wi-Fi)',
+        fr: 'Détecte les fuites dual-stack (IPv4 dans WireGuard/OpenVPN tandis que IPv6 ::/0 ou le DNS sortent sur la carte Wi-Fi)',
+      },
+      {
+        en: 'Supports both live host inspection and reproducible offline JSON snapshots (--snapshot + --fail-on-leak)',
+        fr: 'Prend en charge l’audit hôte en direct et les snapshots JSON hors ligne reproductibles (--snapshot + --fail-on-leak)',
+      },
+      {
+        en: '100% read-only & zero dependencies across Windows and Linux',
+        fr: '100 % lecture seule et sans dépendance sous Windows et Linux',
+      },
+    ],
+    stack: ['Python 3.10+', 'IPv4 / IPv6 LPM', 'WireGuard / OpenVPN', 'DNS Leak Audit', 'Windows / Linux Routing', 'PMTUD / MTU'],
+    codeLabel: 'tunnel-audit-cli.txt',
+    codeSnippet: `$ python cli.py --snapshot samples/windows_vpn_leaks.json
+tunnel-audit :: Windows (11) [sample]  |  VPN: wg-office  |  Score: 20/100 (F)
+  [VPN   ] 1.1.1.1              -> wg-office (0.0.0.0/1, metric=5)
+  [DIRECT] 2606:4700:4700::1111 -> Wi-Fi     (::/0, metric=35)
+Findings (3):
+  [CRITICAL] LEAK-IPV6-001  IPv6 traffic bypasses the IPv4 VPN tunnel
+  [CRITICAL] LEAK-DNS-001   DNS server 192.168.1.1 routes outside VPN tunnel
+  [MEDIUM  ] VPN-MTU-001    VPN interface 'wg-office' MTU is 1500 (PMTUD risk)`,
+    repoUrl: 'https://github.com/Kazakio/tunnel-audit',
+    schematicId: 'tunnel-audit',
+  },
+  {
+    id: 'pqc-cbom-netaudit',
+    indexNum: '05',
+    featured: true,
+    category: 'networking',
+    period: '2026',
+    context: {
+      en: 'Open-Source Network Crypto Tool · GitHub (Kazakio/pqc-cbom-netaudit)',
+      fr: 'Outil Crypto Réseau Open-Source · GitHub (Kazakio/pqc-cbom-netaudit)',
+    },
+    status: { en: 'Open Source · CI Passing', fr: 'Open Source · CI Validée' },
+    title: {
+      en: 'PQC CBOM NetAudit — Post-Quantum SSH, TLS & Cisco VPN Auditor',
+      fr: 'PQC CBOM NetAudit — Audit Post-Quantique SSH, TLS & VPN Cisco',
+    },
+    tagline: {
+      en: 'Zero-dependency NIST FIPS 203 ML-KEM / CNSA 2.0 network readiness auditor and CycloneDX 1.6 CBOM generator.',
+      fr: 'Auditeur post-quantique NIST FIPS 203 ML-KEM / CNSA 2.0 sans dépendance et générateur CBOM CycloneDX 1.6.',
+    },
+    description: {
+      en: 'Engineered a pure-Python Post-Quantum Cryptography (PQC) readiness scanner that probes SSH handshakes on the wire, inspects TLS 1.3 endpoints, audits offline Cisco IOS / IPsec VPN configs for Harvest-Now-Decrypt-Later exposure, and exports spec-aligned CycloneDX 1.6 CBOM JSON.',
+      fr: 'Scanner Python sans dépendance évaluant la préparation Post-Quantique (PQC) des services SSH, TLS 1.3 et configurations VPN Cisco IOS / IPsec face aux risques Harvest-Now-Decrypt-Later, avec export JSON CBOM CycloneDX 1.6.',
+    },
+    architectureNotes: {
+      en: 'Implements a raw RFC 4253 binary SSH_MSG_KEXINIT parser (pqc_audit/ssh_kex.py) detecting hybrid NIST FIPS 203 mlkem768x25519-sha256 & sntrup761x25519-sha512, an offline Cisco IKEv1/IKEv2/DH/RSA auditor recommending RFC 8784 Post-Quantum PPK, and a fail-closed scope guard blocking public IP probes unless --allow-public is explicitly passed.',
+      fr: 'Parseur binaire RFC 4253 SSH_MSG_KEXINIT (pqc_audit/ssh_kex.py) détectant mlkem768x25519-sha256 et sntrup761x25519-sha512, auditeur hors ligne Cisco IKEv1/IKEv2/DH/RSA (recommandations RFC 8784 PPK) et garde-fou bloquant les IP publiques par défaut.',
+    },
+    outcomes: [
+      {
+        en: 'Pure-Python RFC 4253 wire parser verifies hybrid ML-KEM-768 key exchange without external libraries or OpenSSH wrappers',
+        fr: 'Parseur réseau RFC 4253 pur Python vérifiant l’échange hybride ML-KEM-768 sans aucune dépendance externe',
+      },
+      {
+        en: 'Exports CycloneDX 1.6 CBOM JSON (cryptographic-asset + nistQuantumSecurityLevel) and grades Cisco VPN configs from F (0/100) to A (100/100)',
+        fr: 'Exporte un inventaire CBOM CycloneDX 1.6 et note les configurations VPN Cisco de F (0/100) à A (100/100)',
+      },
+      {
+        en: 'Fail-closed lab-only safety scope + automated loopback wire-protocol unit tests in GitHub Actions',
+        fr: 'Périmètre de sécurité fail-closed limité au lab et tests unitaires protocolaires automatisés sous GitHub Actions',
+      },
+    ],
+    stack: ['Python 3.10+', 'NIST FIPS 203', 'ML-KEM-768', 'RFC 4253 SSH', 'TLS 1.3', 'Cisco IKEv2 / IPsec', 'CycloneDX 1.6 CBOM'],
+    codeLabel: 'pqc-audit-cli.txt',
+    codeSnippet: `$ python cli.py ssh 127.0.0.1 --port 22 --cbom ssh-cbom.json
+$ python cli.py cisco samples/legacy-vpn.ios
+
+Cisco Crypto / PQC Readiness :: RTR-EDGE-LEGACY
+Score/Grade : 0/100 (Grade F)  |  Findings: 6
+[HIGH    ] PQC-VPN-001 (IKEv1 ISAKMP | LEGACY_BROKEN) -> Migrate to IKEv2 + RFC 8784 PPK
+[CRITICAL] PQC-DH-001  (DH-Group-2   | LEGACY_BROKEN) -> Upgrade to DH-19/20 + ML-KEM
+[PASS    ] RTR-EDGE-PQC (samples/hardened-ikev2-pqc.ios) -> Score: 100/100 (Grade A)`,
+    repoUrl: 'https://github.com/Kazakio/pqc-cbom-netaudit',
+    schematicId: 'pqc-cbom',
+  },
+  {
+    id: 'ai-soc-agent',
+    indexNum: '06',
     featured: true,
     image: '/images/work-v2-ai-soc.jpg',
     category: 'soc',
@@ -588,62 +861,8 @@ Raw events ingested: 9  ->  Correlated incidents: 2 (alert compression: 9:2)
     schematicId: 'ai-soc',
   },
   {
-    id: 'pqc-cbom-netaudit',
-    indexNum: '02',
-    featured: true,
-    category: 'networking',
-    period: '2026',
-    context: {
-      en: 'Open-Source Network Crypto Tool · GitHub (Kazakio/pqc-cbom-netaudit)',
-      fr: 'Outil Crypto Réseau Open-Source · GitHub (Kazakio/pqc-cbom-netaudit)',
-    },
-    status: { en: 'Open Source · CI Passing', fr: 'Open Source · CI Validée' },
-    title: {
-      en: 'PQC CBOM NetAudit — Post-Quantum SSH, TLS & Cisco VPN Auditor',
-      fr: 'PQC CBOM NetAudit — Audit Post-Quantique SSH, TLS & VPN Cisco',
-    },
-    tagline: {
-      en: 'Zero-dependency NIST FIPS 203 ML-KEM / CNSA 2.0 network readiness auditor and CycloneDX 1.6 CBOM generator.',
-      fr: 'Auditeur post-quantique NIST FIPS 203 ML-KEM / CNSA 2.0 sans dépendance et générateur CBOM CycloneDX 1.6.',
-    },
-    description: {
-      en: 'Engineered a pure-Python Post-Quantum Cryptography (PQC) readiness scanner that probes SSH handshakes on the wire, inspects TLS 1.3 endpoints, audits offline Cisco IOS / IPsec VPN configs for Harvest-Now-Decrypt-Later exposure, and exports spec-aligned CycloneDX 1.6 CBOM JSON.',
-      fr: 'Scanner Python sans dépendance évaluant la préparation Post-Quantique (PQC) des services SSH, TLS 1.3 et configurations VPN Cisco IOS / IPsec face aux risques Harvest-Now-Decrypt-Later, avec export JSON CBOM CycloneDX 1.6.',
-    },
-    architectureNotes: {
-      en: 'Implements a raw RFC 4253 binary SSH_MSG_KEXINIT parser (pqc_audit/ssh_kex.py) detecting hybrid NIST FIPS 203 mlkem768x25519-sha256 & sntrup761x25519-sha512, an offline Cisco IKEv1/IKEv2/DH/RSA auditor recommending RFC 8784 Post-Quantum PPK, and a fail-closed scope guard blocking public IP probes unless --allow-public is explicitly passed.',
-      fr: 'Parseur binaire RFC 4253 SSH_MSG_KEXINIT (pqc_audit/ssh_kex.py) détectant mlkem768x25519-sha256 et sntrup761x25519-sha512, auditeur hors ligne Cisco IKEv1/IKEv2/DH/RSA (recommandations RFC 8784 PPK) et garde-fou bloquant les IP publiques par défaut.',
-    },
-    outcomes: [
-      {
-        en: 'Pure-Python RFC 4253 wire parser verifies hybrid ML-KEM-768 key exchange without external libraries or OpenSSH wrappers',
-        fr: 'Parseur réseau RFC 4253 pur Python vérifiant l’échange hybride ML-KEM-768 sans aucune dépendance externe',
-      },
-      {
-        en: 'Exports CycloneDX 1.6 CBOM JSON (cryptographic-asset + nistQuantumSecurityLevel) and grades Cisco VPN configs from F (0/100) to A (100/100)',
-        fr: 'Exporte un inventaire CBOM CycloneDX 1.6 et note les configurations VPN Cisco de F (0/100) à A (100/100)',
-      },
-      {
-        en: 'Fail-closed lab-only safety scope + automated loopback wire-protocol unit tests in GitHub Actions',
-        fr: 'Périmètre de sécurité fail-closed limité au lab et tests unitaires protocolaires automatisés sous GitHub Actions',
-      },
-    ],
-    stack: ['Python 3.10+', 'NIST FIPS 203', 'ML-KEM-768', 'RFC 4253 SSH', 'TLS 1.3', 'Cisco IKEv2 / IPsec', 'CycloneDX 1.6 CBOM'],
-    codeLabel: 'pqc-audit-cli.txt',
-    codeSnippet: `$ python cli.py ssh 127.0.0.1 --port 22 --cbom ssh-cbom.json
-$ python cli.py cisco samples/legacy-vpn.ios
-
-Cisco Crypto / PQC Readiness :: RTR-EDGE-LEGACY
-Score/Grade : 0/100 (Grade F)  |  Findings: 6
-[HIGH    ] PQC-VPN-001 (IKEv1 ISAKMP | LEGACY_BROKEN) -> Migrate to IKEv2 + RFC 8784 PPK
-[CRITICAL] PQC-DH-001  (DH-Group-2   | LEGACY_BROKEN) -> Upgrade to DH-19/20 + ML-KEM
-[PASS    ] RTR-EDGE-PQC (samples/hardened-ikev2-pqc.ios) -> Score: 100/100 (Grade A)`,
-    repoUrl: 'https://github.com/Kazakio/pqc-cbom-netaudit',
-    schematicId: 'pqc-cbom',
-  },
-  {
     id: 'virtualized-soc-lab',
-    indexNum: '03',
+    indexNum: '09',
     featured: true,
     category: 'soc',
     period: 'April 2026',
@@ -701,7 +920,7 @@ def notify_soc_channel(bot_token: str, chat_id: str, event: dict) -> None:
   },
   {
     id: 'usb-field-kit',
-    indexNum: '06',
+    indexNum: '10',
     featured: true,
     category: 'automation',
     period: '2026',
@@ -752,7 +971,7 @@ USB-02 [FIRMWARE-CONSOLE]
   },
   {
     id: 'cisco-network-lab',
-    indexNum: '04',
+    indexNum: '07',
     category: 'networking',
     period: '2025 – 2026',
     context: {
@@ -799,7 +1018,7 @@ Score  : 100/100  |  Grade: A  |  PASS: 19  FAIL: 0
   },
   {
     id: 'ad-redteam-hardening',
-    indexNum: '07',
+    indexNum: '11',
     category: 'systems',
     period: '2025 – 2026',
     context: {
@@ -845,7 +1064,7 @@ Search-ADAccount -AccountInactive -TimeSpan 90.00:00:00 -UsersOnly |
   },
   {
     id: 'vmware-virtualization',
-    indexNum: '08',
+    indexNum: '12',
     category: 'systems',
     period: '2025 – 2026',
     context: {
@@ -896,7 +1115,7 @@ networks:
   },
   {
     id: 'ops-automation',
-    indexNum: '05',
+    indexNum: '08',
     category: 'automation',
     period: '2025 – 2026',
     context: {
@@ -1169,23 +1388,27 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: 'Cisco Catalyst 3750', context: 'production', note: { en: 'VLANs, SSHv2, port security', fr: 'VLANs, accès SSH, port security' } },
       { name: 'STP & IP Addressing', context: 'lab', note: { en: 'Loop prevention & subnetting', fr: 'Spanning Tree & sous-réseaux' } },
       { name: 'GNS3 / EVE-NG / PNETLab', context: 'lab', note: { en: 'Multi-vendor topology emulation', fr: 'Maquettes réseau multi-équipements' } },
-      { name: 'Connectivity Diagnostics', context: 'production', note: { en: 'Wireshark, ping, tracert, PuTTY', fr: 'Tests de connectivité & dépannage' } },
+      { name: 'Connectivity Diagnostics', context: 'production', note: { en: 'Wireshark, raw .pcap, ping, PuTTY', fr: 'Wireshark, .pcap, tests & dépannage' } },
+      { name: 'Multi-Hop ACL & Path Diff', context: 'tooling', note: { en: 'netpath-diff: Cisco & FortiGate LPM tracer', fr: 'netpath-diff : traçage LPM Cisco & FortiGate' } },
+      { name: 'IPv4/IPv6 VPN Leak Audit', context: 'tooling', note: { en: 'tunnel-audit: split-tunnel, IPv6 & DNS LPM', fr: 'tunnel-audit : audit split-tunnel, IPv6 & DNS' } },
     ],
   },
   {
     id: 'security',
     title: { en: 'Security & SOC', fr: 'Sécurité & SOC' },
     summary: {
-      en: 'SIEM supervision, firewall policy control, switch hardening, and controlled attack validation.',
-      fr: 'Supervision SIEM, pare-feu, durcissement de switchs et tests de détection contrôlés.',
+      en: 'SIEM supervision, wire-level TLS/SSH inspection, firewall auditing, MCP/agent defense, and controlled testing.',
+      fr: 'Supervision SIEM, inspection TLS/SSH bas-niveau, audit pare-feu, défense MCP/IA et tests contrôlés.',
     },
     items: [
       { name: 'Wazuh SIEM', context: 'lab', note: { en: 'Agent ingestion & alert rules', fr: 'Collecte agents & règles d’alerte' } },
       { name: 'ELK Stack', context: 'lab', note: { en: 'Centralized log search & dashboards', fr: 'Centralisation de logs & tableaux de bord' } },
       { name: 'FortiGate VM / 200D', context: 'production', note: { en: 'Firewall policies & syslog export', fr: 'Politiques pare-feu & découverte 200D' } },
       { name: 'TheHive', context: 'lab', note: { en: 'SOC incident case tracking', fr: 'Suivi des incidents SOC' } },
-      { name: 'Port Security & SSH', context: 'production', note: { en: 'L2 switch access hardening', fr: 'Sécurisation des switchs' } },
-      { name: 'Kali Linux (Nmap, Hydra)', context: 'lab', note: { en: 'Controlled detection testing', fr: 'Simulations en environnement de test' } },
+      { name: 'FoxIO JA4 & C2 Beaconing', context: 'tooling', note: { en: 'ja4-beacon: raw TLS ClientHello & jitter CV', fr: 'ja4-beacon : TLS ClientHello & détection C2' } },
+      { name: 'Post-Quantum PQC & CBOM', context: 'tooling', note: { en: 'pqc-cbom-netaudit: FIPS 203 ML-KEM / RFC 4253', fr: 'pqc-cbom-netaudit : ML-KEM FIPS 203 & CBOM 1.6' } },
+      { name: 'MCP & Agentic AI Security', context: 'tooling', note: { en: 'mcp-guard & soc-shield-triage (OWASP ASI01/02)', fr: 'mcp-guard & soc-shield-triage (OWASP ASI01/02)' } },
+      { name: 'Port Security & Kali Drills', context: 'production', note: { en: 'L2 switch hardening, Nmap & Hydra tests', fr: 'Durcissement L2, simulations Nmap & Hydra' } },
     ],
   },
   {

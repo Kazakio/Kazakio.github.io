@@ -6,14 +6,15 @@ interface ProjectsSectionProps {
   lang: Lang
 }
 
-type FilterOption = 'all' | ProjectCategory
+type FilterOption = 'all' | 'github' | ProjectCategory
 
-const FILTERS: Array<{ id: FilterOption; labelKey: keyof typeof UI_COPY.projects }> = [
-  { id: 'all', labelKey: 'all' },
-  { id: 'soc', labelKey: 'soc' },
-  { id: 'networking', labelKey: 'networking' },
-  { id: 'systems', labelKey: 'systems' },
-  { id: 'automation', labelKey: 'automation' },
+const FILTERS: Array<{ id: FilterOption; label: { en: string; fr: string } }> = [
+  { id: 'all', label: UI_COPY.projects.all },
+  { id: 'github', label: { en: 'GitHub Repos (8)', fr: 'Dépôts GitHub (8)' } },
+  { id: 'soc', label: UI_COPY.projects.soc },
+  { id: 'networking', label: UI_COPY.projects.networking },
+  { id: 'systems', label: UI_COPY.projects.systems },
+  { id: 'automation', label: UI_COPY.projects.automation },
 ]
 
 function formatProjectPeriod(period: string, lang: Lang): string {
@@ -27,6 +28,90 @@ function MonographDiagram({ id }: { id: (typeof PROJECTS)[number]['schematicId']
       <line x1="0" y1="62" x2="540" y2="62" stroke="var(--border-subtle)" strokeWidth="1" strokeDasharray="3 4" />
       <line x1="180" y1="0" x2="180" y2="124" stroke="var(--border-subtle)" strokeWidth="1" strokeDasharray="3 4" />
       <line x1="360" y1="0" x2="360" y2="124" stroke="var(--border-subtle)" strokeWidth="1" strokeDasharray="3 4" />
+
+      {id === 'netpath-diff' && (
+        <g>
+          <path d="M 134 62 L 184 62 M 302 62 L 348 36 M 302 62 L 348 88" fill="none" stroke="var(--accent)" strokeWidth="1.6" />
+          <rect x="20" y="34" width="114" height="56" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" />
+          <text x="77" y="56" textAnchor="middle" fill="var(--ink-primary)" fontSize="10.5" fontFamily="var(--font-mono)" fontWeight="600">BEFORE / AFTER</text>
+          <text x="77" y="73" textAnchor="middle" fill="var(--ink-muted)" fontSize="8.8" fontFamily="var(--font-mono)">IOS · FortiGate</text>
+
+          <rect x="184" y="24" width="118" height="76" rx="10" fill="var(--bg-surface)" stroke="var(--accent)" strokeWidth="1.6" />
+          <circle cx="288" cy="38" r="3.2" fill="var(--signal-ok)" />
+          <text x="243" y="54" textAnchor="middle" fill="var(--accent)" fontSize="10.5" fontFamily="var(--font-mono)" fontWeight="600">LPM PROVER</text>
+          <text x="243" y="71" textAnchor="middle" fill="var(--ink-secondary)" fontSize="8.8" fontFamily="var(--font-mono)">Multi-Hop Graph</text>
+          <text x="243" y="86" textAnchor="middle" fill="var(--ink-muted)" fontSize="8.2" fontFamily="var(--font-mono)">ACL + Zones</text>
+
+          <rect x="348" y="16" width="172" height="38" rx="8" fill="var(--bg-surface)" stroke="var(--signal-crit)" />
+          <text x="434" y="39" textAnchor="middle" fill="var(--ink-primary)" fontSize="9.5" fontFamily="var(--font-mono)">NEWLY_EXPOSED DIFF</text>
+
+          <rect x="348" y="70" width="172" height="38" rx="8" fill="var(--bg-surface)" stroke="var(--signal-ok)" />
+          <text x="434" y="93" textAnchor="middle" fill="var(--ink-primary)" fontSize="9.5" fontFamily="var(--font-mono)">CI INVARIANTS PASS</text>
+        </g>
+      )}
+
+      {id === 'ja4-beacon' && (
+        <g>
+          <path d="M 138 62 L 188 62 M 342 62 L 388 36 M 342 62 L 388 88" fill="none" stroke="var(--accent)" strokeWidth="1.6" />
+          <rect x="18" y="34" width="120" height="56" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" />
+          <text x="78" y="56" textAnchor="middle" fill="var(--ink-primary)" fontSize="10.5" fontFamily="var(--font-mono)" fontWeight="600">RAW .PCAP</text>
+          <text x="78" y="73" textAnchor="middle" fill="var(--ink-muted)" fontSize="8.8" fontFamily="var(--font-mono)">TLS ClientHello</text>
+
+          <rect x="188" y="24" width="154" height="76" rx="10" fill="var(--bg-surface)" stroke="var(--accent)" strokeWidth="1.6" />
+          <circle cx="328" cy="38" r="3.2" fill="var(--signal-ok)" />
+          <text x="265" y="52" textAnchor="middle" fill="var(--accent)" fontSize="10.8" fontFamily="var(--font-mono)" fontWeight="600">FOXIO JA4 + CV</text>
+          <text x="265" y="70" textAnchor="middle" fill="var(--ink-secondary)" fontSize="8.8" fontFamily="var(--font-mono)">GREASE Strip · MAD</text>
+          <text x="265" y="86" textAnchor="middle" fill="var(--ink-muted)" fontSize="8.2" fontFamily="var(--font-mono)">Pure Python Stdlib</text>
+
+          <rect x="388" y="16" width="134" height="38" rx="8" fill="var(--bg-surface)" stroke="var(--signal-crit)" />
+          <text x="455" y="39" textAnchor="middle" fill="var(--ink-primary)" fontSize="9.5" fontFamily="var(--font-mono)">C2 BEACON 100</text>
+
+          <rect x="388" y="70" width="134" height="38" rx="8" fill="var(--bg-surface)" stroke="var(--signal-ok)" />
+          <text x="455" y="93" textAnchor="middle" fill="var(--ink-primary)" fontSize="9.5" fontFamily="var(--font-mono)">HTTPS NORMAL</text>
+        </g>
+      )}
+
+      {id === 'mcp-guard' && (
+        <g>
+          <path d="M 134 62 L 182 62 M 356 62 L 402 62" fill="none" stroke="var(--accent)" strokeWidth="1.6" />
+          <rect x="20" y="36" width="114" height="52" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" />
+          <text x="77" y="58" textAnchor="middle" fill="var(--ink-primary)" fontSize="10.5" fontFamily="var(--font-mono)" fontWeight="600">AI CLIENT</text>
+          <text x="77" y="74" textAnchor="middle" fill="var(--ink-muted)" fontSize="8.8" fontFamily="var(--font-mono)">stdio JSON-RPC</text>
+
+          <rect x="182" y="20" width="174" height="84" rx="10" fill="var(--bg-surface)" stroke="var(--signal-ok)" strokeWidth="1.6" />
+          <circle cx="342" cy="34" r="3.2" fill="var(--signal-ok)" />
+          <text x="269" y="48" textAnchor="middle" fill="var(--signal-ok)" fontSize="11" fontFamily="var(--font-mono)" fontWeight="600">MCP-GUARD PROXY</text>
+          <text x="269" y="66" textAnchor="middle" fill="var(--ink-primary)" fontSize="8.8" fontFamily="var(--font-mono)">SHA-256 Pin · -32001</text>
+          <text x="269" y="82" textAnchor="middle" fill="var(--ink-secondary)" fontSize="8.5" fontFamily="var(--font-mono)">DLP -32003 · Sanitize</text>
+          <text x="269" y="96" textAnchor="middle" fill="var(--ink-muted)" fontSize="8" fontFamily="var(--font-mono)">JSONL Audit Log</text>
+
+          <rect x="402" y="36" width="118" height="52" rx="8" fill="var(--bg-surface)" stroke="var(--signal-warn)" />
+          <text x="461" y="58" textAnchor="middle" fill="var(--ink-primary)" fontSize="10.5" fontFamily="var(--font-mono)" fontWeight="600">MCP SERVER</text>
+          <text x="461" y="74" textAnchor="middle" fill="var(--ink-muted)" fontSize="8.8" fontFamily="var(--font-mono)">Isolated Subproc</text>
+        </g>
+      )}
+
+      {id === 'tunnel-audit' && (
+        <g>
+          <path d="M 152 62 L 198 62 M 322 62 L 368 28 M 322 62 L 368 62 M 322 62 L 368 96" fill="none" stroke="var(--accent)" strokeWidth="1.6" />
+          <rect x="20" y="34" width="132" height="56" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" />
+          <text x="86" y="56" textAnchor="middle" fill="var(--ink-primary)" fontSize="10.2" fontFamily="var(--font-mono)" fontWeight="600">OS ROUTE + DNS</text>
+          <text x="86" y="73" textAnchor="middle" fill="var(--ink-muted)" fontSize="8.8" fontFamily="var(--font-mono)">Win / Linux RO</text>
+
+          <rect x="198" y="30" width="124" height="64" rx="10" fill="var(--bg-surface)" stroke="var(--accent)" strokeWidth="1.6" />
+          <text x="260" y="57" textAnchor="middle" fill="var(--accent)" fontSize="10.5" fontFamily="var(--font-mono)" fontWeight="600">LPM ENGINE</text>
+          <text x="260" y="74" textAnchor="middle" fill="var(--ink-muted)" fontSize="8.6" fontFamily="var(--font-mono)">IPv4 + IPv6 ::/0</text>
+
+          <rect x="368" y="12" width="152" height="30" rx="6" fill="var(--bg-surface)" stroke="var(--signal-ok)" />
+          <text x="444" y="31" textAnchor="middle" fill="var(--ink-primary)" fontSize="9.2" fontFamily="var(--font-mono)">VPN TUNNEL PASS</text>
+
+          <rect x="368" y="47" width="152" height="30" rx="6" fill="var(--bg-surface)" stroke="var(--signal-crit)" />
+          <text x="444" y="66" textAnchor="middle" fill="var(--ink-primary)" fontSize="9.2" fontFamily="var(--font-mono)">LEAK-IPV6 / DNS</text>
+
+          <rect x="368" y="82" width="152" height="30" rx="6" fill="var(--bg-surface)" stroke="var(--signal-warn)" />
+          <text x="444" y="101" textAnchor="middle" fill="var(--ink-primary)" fontSize="9.2" fontFamily="var(--font-mono)">VPN-MTU PMTUD</text>
+        </g>
+      )}
 
       {id === 'ai-soc' && (
         <g>
@@ -164,7 +249,11 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
   const [copiedCode, setCopiedCode] = useState(false)
 
   const filtered = (
-    filter === 'all' ? [...PROJECTS] : PROJECTS.filter((project) => project.category === filter)
+    filter === 'all'
+      ? [...PROJECTS]
+      : filter === 'github'
+        ? PROJECTS.filter((project) => Boolean(project.repoUrl))
+        : PROJECTS.filter((project) => project.category === filter)
   ).sort((a, b) => a.indexNum.localeCompare(b.indexNum))
   const loaded = filtered.find((p) => p.id === selectedId) ?? filtered[0] ?? PROJECTS[0]
 
@@ -233,7 +322,13 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
                   aria-selected={active}
                   onClick={() => {
                     setFilter(item.id)
-                    const nextList = item.id === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === item.id)
+                    const nextList = (
+                      item.id === 'all'
+                        ? [...PROJECTS]
+                        : item.id === 'github'
+                          ? PROJECTS.filter((p) => Boolean(p.repoUrl))
+                          : PROJECTS.filter((p) => p.category === item.id)
+                    ).sort((a, b) => a.indexNum.localeCompare(b.indexNum))
                     if (nextList[0] && !nextList.some((p) => p.id === selectedId)) {
                       setSelectedId(nextList[0].id)
                     }
@@ -242,7 +337,7 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
                     active ? 'btn-chrome' : 'btn-stealth'
                   }`}
                 >
-                  {UI_COPY.projects[item.labelKey][lang]}
+                  {item.label[lang]}
                 </button>
               )
             })}
@@ -265,7 +360,7 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
                     setSelectedId(project.id)
                     setCopiedCode(false)
                   }}
-                  className="group relative flex w-full cursor-pointer items-start justify-between gap-3 px-4 py-4 text-left transition-colors"
+                  className="group relative flex w-full cursor-pointer items-start justify-between gap-3 px-4 py-3 text-left transition-colors"
                   style={{
                     borderColor: 'var(--border-subtle)',
                     backgroundColor: active ? 'var(--accent-soft)' : 'transparent',
@@ -321,7 +416,7 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
           </div>
 
           {/* Right: Smoked Obsidian Glass Technical Dossier Sheet */}
-          <div className="obsidian-glass flex flex-col justify-between overflow-hidden rounded-2xl lg:col-span-7">
+          <div className="obsidian-glass flex flex-col justify-between overflow-hidden rounded-2xl lg:sticky lg:top-24 lg:col-span-7 lg:self-start">
             <div>
               {/* Sheet Header */}
               <div
