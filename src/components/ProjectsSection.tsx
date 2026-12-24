@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, CheckCircle2, Code2, Copy, Layers } from 'lucide-react'
+import { ArrowUpRight, Check, CheckCircle2, Code2, Copy, Layers } from 'lucide-react'
 import { Lang, PROJECTS, ProjectCategory, UI_COPY } from '../data/portfolioData'
 
 interface ProjectsSectionProps {
@@ -413,24 +413,37 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
               </div>
             </div>
 
-            {/* Stack Tags Footer */}
+            {/* Stack Tags & Live GitHub Repo Footer */}
             <div
-              className="flex flex-wrap gap-1.5 border-t px-5 py-3.5 sm:px-6"
+              className="flex flex-wrap items-center justify-between gap-3 border-t px-5 py-3.5 sm:px-6"
               style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface-2)' }}
             >
-              {loaded.stack.map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded-full border px-2.5 py-0.5 font-mono text-[11px]"
-                  style={{
-                    backgroundColor: 'var(--bg-surface)',
-                    borderColor: 'var(--border-subtle)',
-                    color: 'var(--ink-secondary)',
-                  }}
+              <div className="flex flex-wrap gap-1.5">
+                {loaded.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-full border px-2.5 py-0.5 font-mono text-[11px]"
+                    style={{
+                      backgroundColor: 'var(--bg-surface)',
+                      borderColor: 'var(--border-subtle)',
+                      color: 'var(--ink-secondary)',
+                    }}
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+              {loaded.repoUrl && (
+                <a
+                  href={loaded.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-stealth inline-flex min-h-[32px] shrink-0 items-center gap-1 rounded-full px-3 font-mono text-[11px] font-semibold"
                 >
-                  {tech}
-                </span>
-              ))}
+                  <span>{lang === 'en' ? 'GitHub Repo' : 'Dépôt GitHub'}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              )}
             </div>
           </div>
         </div>

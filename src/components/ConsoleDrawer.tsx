@@ -18,7 +18,7 @@ interface LogLine {
   text: string
 }
 
-const QUICK_COMMANDS = ['help', 'whoami', 'show vlan', 'subnet 10.10.20.12/26', 'show projects', 'show certs', 'open cv']
+const QUICK_COMMANDS = ['help', 'whoami', 'show vlan', 'subnet 10.10.20.12/26', 'show projects', 'cat security.txt', 'open cv']
 
 export function ConsoleDrawer({
   open,
@@ -94,6 +94,7 @@ export function ConsoleDrawer({
         { kind: 'out', text: '  show projects     List engineering projects & labs' },
         { kind: 'out', text: '  show certs        List verified certifications & prep' },
         { kind: 'out', text: '  cat philosophy    Print working methodology' },
+        { kind: 'out', text: '  cat security.txt  Print RFC 9116 security contact file' },
         { kind: 'out', text: '  ping kazaki       Contact reachability summary' },
         { kind: 'out', text: '  lang en | fr      Switch interface language' },
         { kind: 'out', text: '  theme dark|light  Switch color theme' },
@@ -170,6 +171,17 @@ export function ConsoleDrawer({
       pushLines([
         { kind: 'accent', text: `"${PROFILE.philosophyQuote[lang]}"` },
         { kind: 'out', text: 'Loop: 01 Diagnose -> 02 Implement -> 03 Validate -> 04 Document (Odoo / Runbooks)' },
+      ])
+      return
+    }
+
+    if (cmd === 'cat security.txt' || cmd === 'security.txt') {
+      pushLines([
+        { kind: 'accent', text: 'RFC 9116 — /.well-known/security.txt' },
+        { kind: 'out', text: `Contact: mailto:${PROFILE.email}` },
+        { kind: 'out', text: 'Expires: 2027-12-31T23:59:59.000Z' },
+        { kind: 'out', text: 'Preferred-Languages: en, fr, ar' },
+        { kind: 'out', text: 'Canonical: https://kazakio.github.io/.well-known/security.txt' },
       ])
       return
     }

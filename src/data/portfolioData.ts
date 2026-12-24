@@ -590,6 +590,7 @@ export const PROJECTS: ProjectItem[] = [
         "recommended_actions": playbook,
         "case_target": "TheHive + Telegram",
     }`,
+    repoUrl: 'https://github.com/Kazakio/soc-shield-triage',
     schematicId: 'ai-soc',
   },
   {

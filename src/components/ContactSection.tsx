@@ -1,5 +1,5 @@
 import { FormEvent, useState } from 'react'
-import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react'
+import { ArrowUpRight, Check, Copy, Download, Mail } from 'lucide-react'
 import { Lang, PROFILE, UI_COPY } from '../data/portfolioData'
 
 interface ContactSectionProps {
@@ -11,7 +11,9 @@ export function ContactSection({ lang }: ContactSectionProps) {
   const [name, setName] = useState('')
   const [topic, setTopic] = useState('')
   const [message, setMessage] = useState('')
-  const [formState, setFormState] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
+  const [honeypot, setHoneypot] = useState('')
+  const [formState, setFormState] = useState<'idle' | 'submitting' | 'success' | 'activation' | 'error'>('idle')
+  const [serverNote, setServerNote] = useState<string | null>(null)
   const [validationError, setValidationError] = useState<string | null>(null)
 
   const handleCopy = async (key: 'email' | 'phone', value: string) => {
@@ -44,6 +46,7 @@ export function ContactSection({ lang }: ContactSectionProps) {
     }
 
     setFormState('submitting')
+    setServerNote(null)
     try {
       const response = await fetch(`https://formsubmit.co/ajax/${PROFILE.email}`, {
         method: 'POST',
@@ -57,15 +60,28 @@ export function ContactSection({ lang }: ContactSectionProps) {
           message: message.trim(),
           _subject: `[Portfolio] ${topic.trim() || 'Message'} — ${name.trim()}`,
           _template: 'table',
+          _honey: honeypot,
         }),
       })
 
-      if (response.ok) {
+      const data = (await response.json().catch(() => null)) as {
+        success?: boolean | string
+        message?: string
+      } | null
+
+      const okFlag = data?.success === true || data?.success === 'true'
+      const rawMsg = typeof data?.message === 'string' ? data.message : ''
+
+      if (response.ok && okFlag) {
         setFormState('success')
         setName('')
         setTopic('')
         setMessage('')
+      } else if (/activat/i.test(rawMsg)) {
+        setServerNote(rawMsg)
+        setFormState('activation')
       } else {
+        setServerNote(rawMsg || null)
         setFormState('error')
       }
     } catch {
@@ -174,13 +190,23 @@ export function ContactSection({ lang }: ContactSectionProps) {
               </a>
             </div>
 
-            <div className="py-4" style={{ borderColor: 'var(--border-subtle)' }}>
-              <p className="font-mono text-xs uppercase" style={{ color: 'var(--ink-muted)' }}>
-                {lang === 'en' ? 'Base' : 'Localisation'}
-              </p>
-              <p className="mt-1 text-base font-semibold" style={{ color: 'var(--ink-primary)' }}>
-                {PROFILE.location[lang]} — GMT
-              </p>
+            <div className="flex flex-wrap items-center justify-between gap-3 py-4" style={{ borderColor: 'var(--border-subtle)' }}>
+              <div>
+                <p className="font-mono text-xs uppercase" style={{ color: 'var(--ink-muted)' }}>
+                  {lang === 'en' ? 'Base' : 'Localisation'}
+                </p>
+                <p className="mt-1 text-base font-semibold" style={{ color: 'var(--ink-primary)' }}>
+                  {PROFILE.location[lang]} — GMT
+                </p>
+              </div>
+              <a
+                href="/kacem-zaki.vcf"
+                download="Kacem-Zaki.vcf"
+                className="btn-stealth inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full px-3.5 font-mono text-xs font-medium"
+              >
+                <Download className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
+                <span>{lang === 'en' ? 'Save Contact (.vcf)' : 'Fiche Contact (.vcf)'}</span>
+              </a>
             </div>
           </div>
 
@@ -215,8 +241,47 @@ export function ContactSection({ lang }: ContactSectionProps) {
                   {lang === 'en' ? 'Send another message' : 'Envoyer un autre message'}
                 </button>
               </div>
+            ) : formState === 'activation' ? (
+              <div className="mt-6 rounded-xl border p-6" style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--signal-warn)' }}>
+                <p className="font-mono text-xs font-semibold uppercase" style={{ color: 'var(--signal-warn)' }}>
+                  {lang === 'en' ? '1-Time Inbox Activation Sent' : 'Activation unique envoyée par e-mail'}
+                </p>
+                <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--ink-primary)' }}>
+                  {lang === 'en'
+                    ? `FormSubmit just sent a one-time "Activate Form" link to ${PROFILE.email}. Open Gmail and click it once—every message after that will arrive directly in your inbox.`
+                    : `FormSubmit vient d’envoyer un lien unique d’activation à ${PROFILE.email}. Cliquez une seule fois dessus dans Gmail pour recevoir automatiquement tous les futurs messages.`}
+                </p>
+                {serverNote && (
+                  <p className="mt-2 font-mono text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+                    {serverNote}
+                  </p>
+                )}
+                <div className="mt-4 flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setFormState('idle')}
+                    className="btn-stealth min-h-[40px] cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold"
+                  >
+                    {lang === 'en' ? 'Back to form' : 'Retour au formulaire'}
+                  </button>
+                  <a href={buildMailtoHref()} className="btn-chrome inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold">
+                    <Mail className="h-3.5 w-3.5" />
+                    <span>{lang === 'en' ? 'Send via Mail app now' : 'Envoyer via messagerie'}</span>
+                  </a>
+                </div>
+              </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
+                <input
+                  type="text"
+                  name="_honey"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                  className="hidden"
+                  aria-hidden="true"
+                />
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
                     <label htmlFor="contact-name" className="block font-mono text-xs font-semibold uppercase" style={{ color: 'var(--ink-primary)' }}>

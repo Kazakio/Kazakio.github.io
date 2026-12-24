@@ -145,6 +145,14 @@ export default function App() {
             >
               GitHub ↗
             </a>
+            <a
+              href="/.well-known/security.txt"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-stealth inline-flex min-h-[36px] items-center rounded-full px-3.5 font-mono text-xs font-medium"
+            >
+              security.txt
+            </a>
             <button
               type="button"
               onClick={() => setResumeOpen(true)}
