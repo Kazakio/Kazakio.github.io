@@ -155,18 +155,29 @@ export function Hero({ lang, theme, onOpenResume }: HeroProps) {
                   boxShadow: 'var(--shadow-soft)',
                 }}
               >
-                <div className="relative aspect-[4/4.65] w-full overflow-hidden rounded-t-full">
+                <div
+                  className="relative aspect-[4/4.65] w-full overflow-hidden rounded-t-full"
+                  style={{ backgroundColor: '#CDD3DC' }}
+                >
                   <img
-                    src={PROFILE.avatar}
+                    src="/images/kacem-zaki-silver.png"
                     alt={PROFILE.name}
                     width={278}
                     height={323}
-                    className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.03] dark:brightness-[0.94] dark:contrast-[1.03]"
+                    className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
                   />
-                  {/* Delicate inner rim integration for dark mode depth */}
+                  {/* Subtle specular silver highlight sheen */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 rounded-t-full shadow-[inset_0_0_24px_rgba(12,18,32,0.08)] dark:shadow-[inset_0_0_32px_rgba(8,12,21,0.42)]"
+                    className="pointer-events-none absolute inset-0 rounded-t-full"
+                    style={{
+                      background:
+                        'linear-gradient(132deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.04) 30%, rgba(255,255,255,0) 56%, rgba(255,255,255,0.10) 100%)',
+                      boxShadow:
+                        theme === 'dark'
+                          ? 'inset 0 1px 0 rgba(255,255,255,0.45), inset 0 0 24px rgba(8,12,21,0.32)'
+                          : 'inset 0 1px 0 rgba(255,255,255,0.65), inset 0 0 18px rgba(15,23,42,0.10)',
+                    }}
                   />
                 </div>
               </div>
