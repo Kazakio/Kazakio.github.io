@@ -1,4 +1,4 @@
-import { FormEvent, useState } from 'react'
+import { FormEvent, useRef, useState } from 'react'
 import { ArrowUpRight, Check, Copy, Download, Mail } from 'lucide-react'
 import { Lang, PROFILE, UI_COPY } from '../data/portfolioData'
 
@@ -19,6 +19,7 @@ export function ContactSection({ lang }: ContactSectionProps) {
   const [formState, setFormState] = useState<'idle' | 'submitting' | 'success' | 'activation' | 'error'>('idle')
   const [serverNote, setServerNote] = useState<string | null>(null)
   const [validationError, setValidationError] = useState<string | null>(null)
+  const lastSubmitRef = useRef<number>(0)
 
   const handleCopyEmail = async (value: string) => {
     try {
@@ -40,6 +41,23 @@ export function ContactSection({ lang }: ContactSectionProps) {
     e.preventDefault()
     setValidationError(null)
 
+    if (honeypot.trim().length > 0) {
+      // Silently drop automated honeypot bot submissions
+      setFormState('success')
+      return
+    }
+
+    const now = Date.now()
+    const remainingSec = Math.ceil((30000 - (now - lastSubmitRef.current)) / 1000)
+    if (lastSubmitRef.current > 0 && remainingSec > 0) {
+      setValidationError(
+        lang === 'en'
+          ? `Please wait ${remainingSec}s before sending another message.`
+          : `Veuillez patienter ${remainingSec}s avant d’envoyer un autre message.`,
+      )
+      return
+    }
+
     if (!name.trim() || !message.trim()) {
       setValidationError(
         lang === 'en'
@@ -49,6 +67,7 @@ export function ContactSection({ lang }: ContactSectionProps) {
       return
     }
 
+    lastSubmitRef.current = now
     setFormState('submitting')
     setServerNote(null)
 
@@ -321,6 +340,7 @@ export function ContactSection({ lang }: ContactSectionProps) {
                       id="contact-name"
                       type="text"
                       required
+                      maxLength={80}
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       autoComplete="name"
@@ -341,6 +361,7 @@ export function ContactSection({ lang }: ContactSectionProps) {
                     <input
                       id="contact-topic"
                       type="text"
+                      maxLength={120}
                       value={topic}
                       onChange={(e) => setTopic(e.target.value)}
                       placeholder={lang === 'en' ? 'SOC role, internship, or project' : 'Poste SOC, stage ou projet'}
@@ -362,6 +383,7 @@ export function ContactSection({ lang }: ContactSectionProps) {
                     id="contact-message"
                     rows={5}
                     required
+                    maxLength={2000}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder={
