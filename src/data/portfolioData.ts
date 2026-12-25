@@ -200,8 +200,8 @@ export const PROFILE: ProfileData = {
     fr: 'Concevoir des réseaux segmentés, des systèmes durcis et des labs SOC observables.',
   },
   summary: {
-    en: 'Bachelor student in Computer Networks & Security at EURELEC Casablanca, DTS graduate in Digital Infrastructure (Mention Bien, CMC), and current Systems & Networks intern at Soon Tech. From configuring Cisco Catalyst switches and FortiGate firewalls to building Wazuh + ELK SOC labs and an AI-assisted triage agent, I focus on reliable infrastructure backed by repeatable documentation.',
-    fr: 'Étudiant en Bachelor Informatique Réseaux et Sécurité à EURELEC (Casablanca), titulaire d’un DTS en Infrastructure Digitale (option Systèmes et Réseaux, mention Bien au CMC) et actuellement stagiaire systèmes et réseaux chez Soon Tech. De la configuration de switchs Cisco Catalyst et pare-feu FortiGate aux laboratoires SOC Wazuh + ELK et à l’agent SOC IA, je construis des infrastructures fiables appuyées par une documentation rigoureuse.',
+    en: 'Bachelor student in Computer Networks & Security at EURELEC Casablanca, DTS graduate in Digital Infrastructure (Systems & Networks, CMC), and current Systems & Networks intern at Soon Tech. From configuring Cisco Catalyst switches and FortiGate firewalls to building Wazuh + ELK SOC labs and open-source security tools, I focus on reliable infrastructure backed by repeatable documentation.',
+    fr: 'Étudiant en Bachelor Informatique Réseaux et Sécurité à EURELEC (Casablanca), titulaire d’un DTS en Infrastructure Digitale (option Systèmes et Réseaux, CMC) et actuellement stagiaire systèmes et réseaux chez Soon Tech. De la configuration de switchs Cisco Catalyst et pare-feu FortiGate aux laboratoires SOC Wazuh + ELK et outils sécurité open-source, je construis des infrastructures fiables appuyées par une documentation rigoureuse.',
   },
   philosophyQuote: {
     en: 'When facing a problem, I find a solution, apply it, and once validated, document it so it gets resolved even faster next time.',
@@ -385,8 +385,8 @@ export const TOPOLOGY_NODES: TopologyNode[] = [
     role: { en: 'AI Alert Triage & Python Telegram Dispatch', fr: 'Analyse IA des Alertes & Bot Telegram' },
     hardware: 'Bachelor Capstone + Python Bot',
     summary: {
-      en: 'Evolving the ARES MAROC Python Telegram alerter into an autonomous AI SOC assistant that correlates Wazuh/ELK alerts, summarizes context, and proposes containment steps.',
-      fr: 'Évolution du bot Python Telegram (ARES MAROC) vers un agent SOC IA autonome qui corrèle les alertes Wazuh/ELK, résume le contexte et propose la remédiation.',
+      en: 'Evolving the ARES IT Services Maroc Chatbot-IA / Python Telegram alerter into an autonomous AI SOC assistant that correlates Wazuh/ELK alerts, summarizes context, and proposes containment steps.',
+      fr: 'Évolution du nœud Chatbot-IA / bot Telegram Python (ARES IT Services Maroc) vers un agent SOC IA autonome qui corrèle les alertes Wazuh/ELK, résume le contexte et propose la remédiation.',
     },
     controls: ['Wazuh webhook alert ingestion', 'AI severity & context triage', 'Instant Python Telegram dispatch'],
     cliPreview: '# Python Telegram SOC Dispatcher\nsend_telegram_alert(\n  severity="HIGH", rule="5763",\n  summary="Hydra SSH brute-force from 10.10.30.45 -> isolate host"\n)',
@@ -864,44 +864,45 @@ Raw events ingested: 9  ->  Correlated incidents: 2 (alert compression: 9:2)
     id: 'virtualized-soc-lab',
     indexNum: '09',
     featured: true,
+    image: '/images/pnetlab-soc-topology.jpg',
     category: 'soc',
     period: 'April 2026',
     context: {
-      en: 'End-of-Studies Capstone (PFE) · ARES MAROC',
-      fr: 'Projet de Fin d’Études (PFE) · ARES MAROC',
+      en: 'End-of-Studies Capstone (PFE) · ARES IT SERVICES MAROC (CMC)',
+      fr: 'Projet de Fin d’Études (PFE) · ARES IT SERVICES MAROC (CMC)',
     },
     status: { en: 'Deployed & Validated', fr: 'Déployé & Validé' },
     title: {
-      en: 'Virtualized Enterprise SOC Laboratory',
-      fr: 'Laboratoire SOC Virtualisé Multi-VLAN',
+      en: 'Virtualized Enterprise SOC Laboratory (PNETLab)',
+      fr: 'Laboratoire SOC Virtualisé Multi-Switch (PNETLab)',
     },
     tagline: {
-      en: 'FortiGate VM + Wazuh SIEM + ELK + Zabbix/Grafana + TheHive + Python Telegram alerts across SOC, TEST, and DMZ VLANs.',
-      fr: 'FortiGate VM + Wazuh SIEM + ELK + Zabbix/Grafana + TheHive + bot Telegram Python sur VLANs SOC, TEST et DMZ.',
+      en: '4-switch FortiGate + DMZ + Core + SOC + TEST PNETLab topology uniting Wazuh, ELK, TheHive, Zabbix, Grafana, Chatbot-IA, and Kali drills.',
+      fr: 'Topologie PNETLab 4 switchs FortiGate + DMZ + Core + SOC + TEST : Wazuh, ELK, TheHive, Zabbix, Grafana, Chatbot-IA et tests Kali.',
     },
     description: {
-      en: 'Architected and deployed a complete virtualized Security Operations Center on PNETLab and VMware during my ARES MAROC internship. Segmented traffic into three functional VLANs (SOC, TEST, DMZ) and validated end-to-end alerting through controlled Kali Linux attack simulations.',
-      fr: 'Réalisation complète d’un laboratoire SOC virtualisé sous PNETLab et VMware lors de mon stage chez ARES MAROC. Segmentation réseau en trois VLANs (SOC, TEST, DMZ) et validation de la chaîne de détection par simulations d’attaques sous Kali Linux.',
+      en: 'Architected and deployed a complete multi-switch Security Operations Center in PNETLab during my internship at ARES IT SERVICES MAROC (CMC Digital Infrastructure capstone). Segmented Internet, DMZ, Core, SOC, and TEST zones behind a FortiGate firewall and validated detection against Kali Linux attacks.',
+      fr: 'Architecture et déploiement d’un laboratoire SOC multi-switch complet sous PNETLab lors de mon stage PFE chez ARES IT SERVICES MAROC (CMC). Segmentation Internet, DMZ, Core, SOC et TEST derrière un pare-feu FortiGate avec validation par simulations Kali Linux.',
     },
     architectureNotes: {
-      en: 'Perimeter filtering handled by FortiGate VM (complemented by hands-on discovery of a physical FortiGate 200D and Catalyst 3750 switch). Logs stream to Wazuh and ELK Stack, infrastructure availability is graphed via Zabbix + Grafana, incidents are tracked in TheHive, and critical alerts trigger a custom Python Telegram bot.',
-      fr: 'Filtrage périmétrique assuré par FortiGate VM (complété par la prise en main d’un FortiGate 200D et d’un switch Cisco Catalyst 3750). Les journaux alimentent Wazuh et ELK, la supervision s’appuie sur Zabbix + Grafana, la gestion des cas sur TheHive et les alertes critiques remontent sur Telegram via Python.',
+      en: 'Exact PNETLab topology: FortiGate links Internet (port1), DMZ-Cisco-Switch (port3 -> Web-Server, DNS-Server), and Core-Cisco-Switch (port2). Core branches into SOC-Switch (Wazuh, ELK-Stack, TheHive, Zabbix, Grafana, Chatbot-IA, Admin-SOC) and TEST-Cisco-Switch (Kali-Linux, Vuln-Target) for isolated attack-to-alert validation.',
+      fr: 'Topologie PNETLab réelle : FortiGate relie Internet (port1), DMZ-Cisco-Switch (port3 -> Web-Server, DNS-Server) et Core-Cisco-Switch (port2). Le cœur dessert SOC-Switch (Wazuh, ELK-Stack, TheHive, Zabbix, Grafana, Chatbot-IA, Admin-SOC) et TEST-Cisco-Switch (Kali-Linux, Vuln-Target).',
     },
     outcomes: [
       {
-        en: 'End-to-end detection verified against Kali Linux Nmap reconnaissance and Hydra brute-force tests',
-        fr: 'Détection de bout en bout validée face aux simulations Nmap et Hydra depuis Kali Linux',
+        en: 'End-to-end attack-to-alert pipeline verified from Kali-Linux -> Vuln-Target / DMZ across FortiGate into Wazuh, ELK-Stack, and TheHive',
+        fr: 'Chaîne détection complète validée de Kali-Linux vers Vuln-Target / DMZ via FortiGate jusqu’à Wazuh, ELK-Stack et TheHive',
       },
       {
-        en: 'Real-time alert forwarding from SIEM events straight to mobile via a custom Python Telegram bot',
-        fr: 'Remontée temps réel des alertes SIEM sur mobile grâce à un bot Telegram développé en Python',
+        en: 'Real-time alert delivery via Chatbot-IA & Python Telegram bot alongside Zabbix + Grafana infrastructure telemetry',
+        fr: 'Alertes temps réel via Chatbot-IA & bot Telegram Python couplées à la supervision Zabbix + Grafana',
       },
       {
-        en: 'Clean isolation between SOC management, DMZ services, and attacker TEST segments',
-        fr: 'Isolation stricte entre le VLAN de supervision SOC, la DMZ et le segment de test',
+        en: 'Clean L2/L3 isolation across 4 Cisco switches (DMZ-Cisco-Switch, Core-Cisco-Switch, SOC-Switch, TEST-Cisco-Switch)',
+        fr: 'Isolation L2/L3 rigoureuse sur 4 switchs Cisco (DMZ, Core, SOC et TEST)',
       },
     ],
-    stack: ['PNETLab', 'VMware', 'FortiGate VM', 'Wazuh', 'ELK Stack', 'Zabbix', 'Grafana', 'TheHive', 'Python', 'Kali Linux'],
+    stack: ['PNETLab', 'FortiGate VM', '4× Cisco Switches', 'Wazuh', 'ELK-Stack', 'TheHive', 'Zabbix', 'Grafana', 'Chatbot-IA', 'Kali-Linux'],
     codeLabel: 'telegram_alert_bot.py',
     codeSnippet: `import requests
 
@@ -975,8 +976,8 @@ USB-02 [FIRMWARE-CONSOLE]
     category: 'networking',
     period: '2025 – 2026',
     context: {
-      en: 'Personal Homelab & ARES MAROC Hardware',
-      fr: 'Lab Personnel & Matériel ARES MAROC',
+      en: 'Personal Homelab & ARES IT SERVICES MAROC Hardware',
+      fr: 'Lab Personnel & Matériel ARES IT SERVICES MAROC',
     },
     status: { en: 'Continuous Practice', fr: 'Pratique Continue' },
     title: {
@@ -1198,13 +1199,13 @@ export const EXPERIENCE: ExperienceItem[] = [
       en: 'Digital Infrastructure, Systems & Networks Intern',
       fr: 'Stagiaire — Infrastructure Digitale, Systèmes et Réseaux',
     },
-    organization: 'ARES MAROC',
+    organization: 'ARES IT SERVICES MAROC',
     location: 'Casablanca, Morocco',
     badge: { en: 'Capstone Internship (PFE)', fr: 'Stage de fin d’études' },
     highlights: [
       {
-        en: 'Built a virtualized SOC laboratory (PNETLab / VMware) integrating FortiGate VM, Wazuh SIEM, ELK Stack, Zabbix + Grafana, TheHive, and a Python Telegram alert bot.',
-        fr: 'Projet de fin d’études : laboratoire SOC virtualisé (PNETLab / VMware) intégrant FortiGate VM, Wazuh (SIEM), ELK Stack, Zabbix + Grafana, TheHive et un bot Telegram Python.',
+        en: 'Built a 4-switch virtualized SOC laboratory in PNETLab integrating FortiGate, DMZ (Web/DNS), Core, SOC (Wazuh, ELK-Stack, TheHive, Zabbix, Grafana, Chatbot-IA, Admin-SOC), and TEST (Kali-Linux, Vuln-Target).',
+        fr: 'Projet de fin d’études : laboratoire SOC virtualisé 4 switchs sous PNETLab intégrant FortiGate, DMZ (Web/DNS), Core, SOC (Wazuh, ELK-Stack, TheHive, Zabbix, Grafana, Chatbot-IA, Admin-SOC) et TEST (Kali-Linux, Vuln-Target).',
       },
       {
         en: 'Segmented the lab network into SOC, TEST, and DMZ VLANs and validated detection with Kali Linux simulations (Nmap, Hydra).',
@@ -1255,14 +1256,14 @@ export const EXPERIENCE: ExperienceItem[] = [
     },
     organization: 'Cité des Métiers et des Compétences (CMC) Rabat-Salé-Kénitra',
     location: 'Rabat-Salé-Kénitra, Morocco',
-    badge: { en: 'Systems & Networks · Mention Bien', fr: 'Option Systèmes & Réseaux · Mention Bien' },
+    badge: { en: 'Systems & Networks Track', fr: 'Option Systèmes & Réseaux' },
     highlights: [
       {
-        en: 'Graduated with Mention Bien in Systems & Networks track covering Cisco switching/routing, Windows/Linux servers, virtualization, and cybersecurity fundamentals.',
-        fr: 'Diplômé Mention Bien en option Systèmes et Réseaux : commutation/routage Cisco, serveurs Linux/Windows, virtualisation et fondamentaux cybersécurité.',
+        en: 'Completed the Systems & Networks specialization covering Cisco switching/routing, Windows/Linux servers, virtualization, and cybersecurity fundamentals.',
+        fr: 'Spécialisation Systèmes et Réseaux : commutation/routage Cisco, serveurs Linux/Windows, virtualisation et fondamentaux cybersécurité.',
       },
     ],
-    tags: ['Mention Bien', 'Systems & Networks', 'CMC'],
+    tags: ['Digital Infrastructure', 'Systems & Networks', 'CMC'],
   },
   {
     id: 'al-farabi',
@@ -1489,8 +1490,8 @@ export const RUNBOOKS: RunbookItem[] = [
       fr: 'Configuration de base et durcissement d’un Cisco Catalyst 3750',
     },
     summary: {
-      en: 'Field checklist distilled from my ARES MAROC switch setup: serial console access, VLAN separation, SSHv2-only management, and port security.',
-      fr: 'Checklist terrain issue de mon stage chez ARES MAROC : accès console série, séparation VLAN, administration SSHv2 et port-security.',
+      en: 'Field checklist distilled from my ARES IT SERVICES MAROC switch setup: serial console access, VLAN separation, SSHv2-only management, and port security.',
+      fr: 'Checklist terrain issue de mon stage chez ARES IT SERVICES MAROC : accès console série, séparation VLAN, administration SSHv2 et port-security.',
     },
     sections: [
       {
@@ -1747,8 +1748,8 @@ export const UI_COPY = {
   soc: {
     title: { en: 'Interactive SOC & VLAN Topology', fr: 'Topologie SOC & VLAN Interactive' },
     subtitle: {
-      en: 'Simulated lab environment modeled on my ARES MAROC capstone and EURELEC AI SOC project. Select any device or trigger a controlled detection drill.',
-      fr: 'Simulation interactive inspirée de mon PFE chez ARES MAROC et de mon projet Agent SOC IA. Sélectionnez un équipement ou lancez un scénario de détection.',
+      en: 'Interactive simulation & real PNETLab capture modeled on my ARES IT SERVICES MAROC capstone and EURELEC AI SOC project. Select any device or trigger a controlled detection drill.',
+      fr: 'Simulation interactive et capture PNETLab réelle issues de mon PFE chez ARES IT SERVICES MAROC et de mon projet Agent SOC IA. Sélectionnez un équipement ou lancez un scénario.',
     },
     simBadge: { en: 'Lab Simulation', fr: 'Simulation Lab' },
     pause: { en: 'Pause flow', fr: 'Pause' },

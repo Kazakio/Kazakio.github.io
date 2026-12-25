@@ -107,7 +107,7 @@ export function ConsoleDrawer({
         { kind: 'out', text: `Location : ${PROFILE.location[lang]}` },
         { kind: 'out', text: `Status   : ${PROFILE.availability[lang]}` },
         { kind: 'out', text: 'Degree   : EURELEC Casablanca — Bachelor Réseaux & Sécurité (Bac+3, 2026–2027)' },
-        { kind: 'out', text: 'Diploma  : CMC Rabat-Salé-Kénitra — DTS Infrastructure Digitale (Mention Bien)' },
+        { kind: 'out', text: 'Diploma  : CMC Rabat-Salé-Kénitra — DTS Infrastructure Digitale (Systèmes & Réseaux)' },
         { kind: 'out', text: `GitHub   : ${PROFILE.github}` },
       ])
       return

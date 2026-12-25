@@ -448,9 +448,30 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
                 </div>
               </div>
 
-              {/* Clean Stealth Blueprint Schematic Banner */}
+              {/* Clean Stealth Blueprint Schematic or Real PNETLab Lab Capture Banner */}
               <div className="stealth-grid border-b px-4 py-4 sm:px-6" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-canvas)' }}>
-                <MonographDiagram id={loaded.schematicId} />
+                {loaded.id === 'virtualized-soc-lab' && loaded.image ? (
+                  <div className="space-y-2">
+                    <div className="overflow-hidden rounded-xl border" style={{ borderColor: 'var(--border-strong)', backgroundColor: '#1d2b34' }}>
+                      <img
+                        src={loaded.image}
+                        alt={
+                          lang === 'en'
+                            ? 'Real PNETLab 4-switch SOC topology built at ARES IT SERVICES MAROC'
+                            : 'Topologie PNETLab réelle à 4 switchs réalisée chez ARES IT SERVICES MAROC'
+                        }
+                        draggable={false}
+                        className="pointer-events-none mx-auto h-auto max-h-[260px] w-full object-contain select-none"
+                      />
+                    </div>
+                    <p className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px]" style={{ color: 'var(--ink-muted)' }}>
+                      <span>PNETLAB CAPTURE // FORTIGATE · DMZ · CORE · SOC · TEST</span>
+                      <span style={{ color: 'var(--signal-ok)' }}>ARES IT SERVICES MAROC (PFE)</span>
+                    </p>
+                  </div>
+                ) : (
+                  <MonographDiagram id={loaded.schematicId} />
+                )}
               </div>
 
               {/* Body */}

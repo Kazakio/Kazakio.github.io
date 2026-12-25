@@ -116,7 +116,7 @@ export function Hero({ lang, theme }: HeroProps) {
           <span className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span>CASABLANCA · {casaTime} GMT</span>
             <span className="hidden sm:inline" style={{ color: 'var(--border-strong)' }}>//</span>
-            <span className="hidden sm:inline">EURELEC BAC+3 · CMC DTS (MENTION BIEN)</span>
+            <span className="hidden sm:inline">EURELEC BAC+3 · CMC DIGITAL INFRASTRUCTURE</span>
           </span>
         </div>
 

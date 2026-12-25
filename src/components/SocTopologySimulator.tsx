@@ -70,7 +70,7 @@ function getEdgeColor(tone: 'signal' | 'secure' | 'alert' | 'critical'): string 
 }
 
 export function SocTopologySimulator({ lang }: SocTopologySimulatorProps) {
-  const [labMode, setLabMode] = useState<'topology' | 'cidr'>('topology')
+  const [labMode, setLabMode] = useState<'topology' | 'pnetlab' | 'cidr'>('topology')
   const [scenarioId, setScenarioId] = useState<ScenarioId>('normal')
   const [selectedId, setSelectedId] = useState<TopologyNode['id']>('fortigate')
   const [isPaused, setIsPaused] = useState(false)
@@ -132,7 +132,18 @@ export function SocTopologySimulator({ lang }: SocTopologySimulatorProps) {
                 labMode === 'topology' ? 'btn-chrome' : 'btn-stealth'
               }`}
             >
-              {lang === 'en' ? 'SOC Topology' : 'Topologie SOC'}
+              {lang === 'en' ? 'Interactive SOC' : 'SOC Interactif'}
+            </button>
+            <button
+              role="tab"
+              type="button"
+              aria-selected={labMode === 'pnetlab'}
+              onClick={() => setLabMode('pnetlab')}
+              className={`min-h-[40px] cursor-pointer rounded-full px-4 py-2 text-xs font-semibold ${
+                labMode === 'pnetlab' ? 'btn-chrome' : 'btn-stealth'
+              }`}
+            >
+              {lang === 'en' ? 'Real PNETLab Capture' : 'Capture PNETLab Réelle'}
             </button>
             <button
               role="tab"
@@ -151,6 +162,89 @@ export function SocTopologySimulator({ lang }: SocTopologySimulatorProps) {
         <div className="obsidian-glass overflow-hidden rounded-2xl">
           {labMode === 'cidr' ? (
             <CidrCalculatorPanel lang={lang} />
+          ) : labMode === 'pnetlab' ? (
+            <div className="p-5 sm:p-7">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b pb-3 font-mono text-xs" style={{ borderColor: 'var(--border-subtle)' }}>
+                <span className="inline-flex items-center gap-2 font-semibold uppercase" style={{ color: 'var(--ink-primary)' }}>
+                  <span className="h-2 w-2 rounded-full" style={{ backgroundColor: 'var(--signal-ok)' }} />
+                  <span>
+                    {lang === 'en'
+                      ? 'Actual PNETLab Capstone Topology — ARES IT SERVICES MAROC'
+                      : 'Topologie PNETLab Réelle (PFE) — ARES IT SERVICES MAROC'}
+                  </span>
+                </span>
+                <span style={{ color: 'var(--ink-muted)' }}>4× Cisco Switches · FortiGate · 11 Nodes</span>
+              </div>
+
+              <div
+                className="overflow-hidden rounded-2xl border p-2 sm:p-3"
+                style={{ borderColor: 'var(--border-strong)', backgroundColor: '#1d2b34' }}
+              >
+                <img
+                  src="/images/pnetlab-soc-topology.jpg"
+                  alt={
+                    lang === 'en'
+                      ? 'Real PNETLab SOC laboratory topology deployed during ARES IT SERVICES MAROC capstone'
+                      : 'Capture PNETLab réelle du laboratoire SOC déployé chez ARES IT SERVICES MAROC'
+                  }
+                  draggable={false}
+                  className="pointer-events-none mx-auto h-auto max-h-[540px] w-full rounded-xl object-contain select-none"
+                />
+              </div>
+
+              <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {[
+                  {
+                    zone: '01 · Perimeter & Core',
+                    nodes: 'Internet · FortiGate (port1/2/3) · Core-Cisco-Switch',
+                    note:
+                      lang === 'en'
+                        ? 'Enforces zone boundaries between WAN, DMZ, SOC, and TEST switches.'
+                        : 'Applique l’isolation inter-zones entre WAN, DMZ, SOC et TEST.',
+                  },
+                  {
+                    zone: '02 · DMZ-Cisco-Switch',
+                    nodes: 'Web-Server (Gi0/1) · DNS-Server (Gi0/2)',
+                    note:
+                      lang === 'en'
+                        ? 'Isolated public-facing server segment behind FortiGate port3.'
+                        : 'Segment serveurs exposés isolé derrière port3 du FortiGate.',
+                  },
+                  {
+                    zone: '03 · SOC-Switch',
+                    nodes: 'Wazuh · ELK-Stack · TheHive · Zabbix · Grafana · Chatbot-IA · Admin-SOC',
+                    note:
+                      lang === 'en'
+                        ? 'Full SIEM ingestion, visualization, case tracking, and AI alerting.'
+                        : 'Supervision SIEM, tableaux de bord, tickets incidents et alertes IA.',
+                  },
+                  {
+                    zone: '04 · TEST-Cisco-Switch',
+                    nodes: 'Kali-Linux (Gi0/1) · Vuln-Target (Gi0/2)',
+                    note:
+                      lang === 'en'
+                        ? 'Controlled attack zone used to validate Nmap & Hydra alert pipelines.'
+                        : 'Zone de test dédiée à la validation des détections Nmap & Hydra.',
+                  },
+                ].map((seg) => (
+                  <div
+                    key={seg.zone}
+                    className="rounded-xl border p-4"
+                    style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--border-subtle)' }}
+                  >
+                    <p className="font-mono text-[11px] font-semibold uppercase" style={{ color: 'var(--signal-ok)' }}>
+                      {seg.zone}
+                    </p>
+                    <p className="mt-1.5 font-mono text-xs font-semibold leading-snug" style={{ color: 'var(--ink-primary)' }}>
+                      {seg.nodes}
+                    </p>
+                    <p className="mt-1.5 text-xs leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+                      {seg.note}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
           ) : (
             <>
               {/* Scenario Controls Bar */}
