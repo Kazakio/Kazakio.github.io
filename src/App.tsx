@@ -165,9 +165,37 @@ export default function App() {
       triggerShield()
     }
 
+    const handleAnchorClick = (e: MouseEvent) => {
+      const link = (e.target as HTMLElement | null)?.closest?.('a[href^="#"]') as HTMLAnchorElement | null
+      if (!link) return
+      const targetId = link.getAttribute('href')?.slice(1)
+      if (!targetId || targetId === 'overview' || targetId === 'main-content') return
+
+      const placeholdersExist = document.querySelector('[data-deferred-placeholder="true"]') !== null
+      if (!placeholdersExist) return
+
+      e.preventDefault()
+      window.history.pushState(null, '', `#${targetId}`)
+      window.dispatchEvent(new CustomEvent('kazaki:mount-all'))
+
+      let attempts = 0
+      const scrollWhenReady = () => {
+        attempts += 1
+        const pending = document.querySelector('[data-deferred-placeholder="true"]')
+        const targetEl = document.getElementById(targetId)
+        if ((!pending && targetEl) || attempts >= 24) {
+          targetEl?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          return
+        }
+        window.setTimeout(scrollWhenReady, 60)
+      }
+      window.setTimeout(scrollWhenReady, 60)
+    }
+
     window.addEventListener('keydown', handleKey)
     window.addEventListener('keyup', handleKeyUp)
     window.addEventListener('beforeprint', handleBeforePrint)
+    document.addEventListener('click', handleAnchorClick)
     document.addEventListener('contextmenu', handleContextMenu)
     document.addEventListener('copy', handleCopyOrCut)
     document.addEventListener('cut', handleCopyOrCut)
@@ -179,6 +207,7 @@ export default function App() {
       window.removeEventListener('keydown', handleKey)
       window.removeEventListener('keyup', handleKeyUp)
       window.removeEventListener('beforeprint', handleBeforePrint)
+      document.removeEventListener('click', handleAnchorClick)
       document.removeEventListener('contextmenu', handleContextMenu)
       document.removeEventListener('copy', handleCopyOrCut)
       document.removeEventListener('cut', handleCopyOrCut)

@@ -10,7 +10,7 @@ export function DeferredSection({ id, minHeight, children }: DeferredSectionProp
   const hostRef = useRef<HTMLDivElement | null>(null)
   const [ready, setReady] = useState<boolean>(() => {
     if (typeof window === 'undefined') return true
-    return window.location.hash === `#${id}`
+    return Boolean(window.location.hash && window.location.hash !== '#overview')
   })
 
   useEffect(() => {
@@ -18,17 +18,9 @@ export function DeferredSection({ id, minHeight, children }: DeferredSectionProp
 
     const triggerNow = () => setReady(true)
 
-    // Mount immediately on anchor click or hash change targeting any section
-    const onHash = () => triggerNow()
-    const onNavClick = (e: MouseEvent) => {
-      const link = (e.target as HTMLElement | null)?.closest?.('a[href^="#"]')
-      if (link) triggerNow()
-    }
+    window.addEventListener('hashchange', triggerNow)
+    window.addEventListener('kazaki:mount-all', triggerNow)
 
-    window.addEventListener('hashchange', onHash)
-    document.addEventListener('click', onNavClick, { passive: true })
-
-    // Mount smoothly as user scrolls near the section
     const el = hostRef.current
     const observer =
       el && typeof IntersectionObserver !== 'undefined'
@@ -44,14 +36,14 @@ export function DeferredSection({ id, minHeight, children }: DeferredSectionProp
         : null
     if (observer && el) observer.observe(el)
 
-    // Fallback idle mount after initial critical LCP/FCP window
+    // Idle mount after initial critical LCP/FCP window
     const timer = window.setTimeout(triggerNow, 2200)
 
     return () => {
       window.clearTimeout(timer)
       observer?.disconnect()
-      window.removeEventListener('hashchange', onHash)
-      document.removeEventListener('click', onNavClick)
+      window.removeEventListener('hashchange', triggerNow)
+      window.removeEventListener('kazaki:mount-all', triggerNow)
     }
   }, [ready, id])
 
@@ -60,6 +52,7 @@ export function DeferredSection({ id, minHeight, children }: DeferredSectionProp
       <div
         ref={hostRef}
         id={id}
+        data-deferred-placeholder="true"
         className="scroll-mt-28 lg:scroll-mt-20"
         style={{ minHeight }}
         aria-hidden="true"
@@ -72,6 +65,7 @@ export function DeferredSection({ id, minHeight, children }: DeferredSectionProp
       fallback={
         <div
           id={id}
+          data-deferred-placeholder="true"
           className="scroll-mt-28 lg:scroll-mt-20"
           style={{ minHeight }}
           aria-hidden="true"
