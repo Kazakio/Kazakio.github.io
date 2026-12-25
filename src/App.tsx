@@ -238,7 +238,7 @@ export default function App() {
           </h1>
           <p className="mt-3 text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
             {unauthorizedOrigin
-              ? 'This portfolio design and content are protected (© 2026 Kacem Zaki — All Rights Reserved) and authorized exclusively at https://kazakio.github.io/.'
+              ? 'This portfolio design and content are protected (© 2027 Kacem Zaki — All Rights Reserved) and authorized exclusively at https://kazakio.github.io/.'
               : 'For security against clickjacking and unauthorized framing, please open this portfolio directly in your browser.'}
           </p>
           <a
@@ -322,7 +322,7 @@ export default function App() {
               — {PROFILE.location[lang]}
             </p>
             <p className="mt-0.5 font-mono text-xs" style={{ color: 'var(--ink-muted)' }}>
-              © 2026 {PROFILE.name}. Built with React 19, TypeScript &amp; Tailwind CSS.
+              © 2027 {PROFILE.name}. {lang === 'en' ? 'All rights reserved.' : 'Tous droits réservés.'}
             </p>
           </div>
 
@@ -378,7 +378,7 @@ export default function App() {
               Content Protection Active
             </p>
             <p className="font-display mt-2 text-lg font-bold" style={{ color: 'var(--ink-primary)' }}>
-              © 2026 Kacem Zaki (Kazaki)
+              © 2027 Kacem Zaki (Kazaki)
             </p>
             <p className="mt-1.5 text-xs leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
               {lang === 'en'
