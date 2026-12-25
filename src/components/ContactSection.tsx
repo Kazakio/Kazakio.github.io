@@ -169,7 +169,7 @@ export function ContactSection({ lang }: ContactSectionProps) {
         <ScrollReveal>
           <div className="mb-12 max-w-2xl">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em]" style={{ color: 'var(--signal-info)' }}>
-              {lang === 'en' ? '06 // Direct Contact' : '06 // Contact Direct'}
+              {lang === 'en' ? '08 // Direct Contact' : '08 // Contact Direct'}
             </p>
             <h2 id="contact-heading" className="font-display mt-2 text-3xl font-extrabold tracking-tight sm:text-5xl" style={{ color: 'var(--ink-primary)' }}>
               {lang === 'en' ? (

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>https://kazakio.github.io/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://kazakio.github.io/images/kacem-zaki-silver.png</image:loc>
+      <image:title>Kacem Zaki (Kazaki) — Networks, Systems and SOC Cybersecurity</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kazakio.github.io/og-preview.png</image:loc>
+      <image:title>Kacem Zaki (Kazaki) Portfolio Preview</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kazakio.github.io/images/pnetlab-soc-topology.jpg</image:loc>
+      <image:title>Virtualized Enterprise SOC Laboratory Topology in PNETLab — ARES IT SERVICES MAROC</image:title>
+    </image:image>
+  </url>
+</urlset>

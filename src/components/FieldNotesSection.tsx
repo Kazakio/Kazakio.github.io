@@ -28,7 +28,7 @@ export function FieldNotesSection({ lang }: FieldNotesSectionProps) {
         <ScrollReveal>
           <div className="mb-10 max-w-2xl">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em]" style={{ color: 'var(--signal-info)' }}>
-              {lang === 'en' ? '05 // Field Runbooks & Reference Shelf' : '05 // Fiches Terrain & Ressources'}
+              {lang === 'en' ? '07 // Field Runbooks & Reference Shelf' : '07 // Fiches Terrain & Ressources'}
             </p>
             <h2 id="runbooks-heading" className="font-display mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl" style={{ color: 'var(--ink-primary)' }}>
               {UI_COPY.runbooks.title[lang]}

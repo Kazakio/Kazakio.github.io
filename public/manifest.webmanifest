@@ -1,0 +1,21 @@
+{
+  "name": "Kacem Zaki (Kazaki) — Networks, Systems & SOC Security",
+  "short_name": "Kacem Zaki",
+  "description": "Portfolio of Kacem Zaki (Kazaki), Computer Networks, Systems Administration & SOC Cybersecurity specialist in Casablanca, Morocco.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090B10",
+  "theme_color": "#090B10",
+  "icons": [
+    {
+      "src": "/images/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -16,9 +16,11 @@ const NAV_ITEMS: Array<{ id: string; num: string; key: keyof typeof UI_COPY.nav 
   { id: 'projects', num: '01', key: 'projects' },
   { id: 'soc-lab', num: '02', key: 'socLab' },
   { id: 'experience', num: '03', key: 'experience' },
-  { id: 'skills', num: '04', key: 'skills' },
-  { id: 'runbooks', num: '05', key: 'runbooks' },
-  { id: 'contact', num: '06', key: 'contact' },
+  { id: 'education', num: '04', key: 'education' },
+  { id: 'certifications', num: '05', key: 'certifications' },
+  { id: 'skills', num: '06', key: 'skills' },
+  { id: 'runbooks', num: '07', key: 'runbooks' },
+  { id: 'contact', num: '08', key: 'contact' },
 ]
 
 export function StealthNav({
@@ -100,19 +102,19 @@ export function StealthNav({
 
         {/* Centered Stealth Navigation */}
         <nav aria-label="Primary navigation" className="hidden lg:block">
-          <ul className="flex items-center gap-5 xl:gap-7">
-            {NAV_ITEMS.filter((i) => i.id !== 'overview').map((item) => {
+          <ul className="flex items-center gap-3.5 xl:gap-5">
+            {NAV_ITEMS.filter((i) => i.id !== 'overview' && i.id !== 'contact').map((item) => {
               const active = activeSection === item.id
               return (
                 <li key={item.id} className="shrink-0">
                   <a
                     href={`#${item.id}`}
-                    className="relative inline-flex items-baseline gap-1.5 py-2 text-[13px] font-medium tracking-wide whitespace-nowrap transition-colors duration-150"
+                    className="relative inline-flex items-baseline gap-1 py-2 text-[12.5px] font-medium tracking-wide whitespace-nowrap transition-colors duration-150 xl:text-[13px]"
                     style={{
                       color: active ? 'var(--ink-primary)' : 'var(--ink-muted)',
                     }}
                   >
-                    <span className="font-mono text-[10px]" style={{ color: active ? 'var(--accent)' : 'var(--ink-muted)' }}>
+                    <span className="font-mono text-[10px]" style={{ color: active ? 'var(--signal-info)' : 'var(--ink-muted)' }}>
                       {item.num}
                     </span>
                     <span className="hover:text-[var(--ink-primary)]">{UI_COPY.nav[item.key][lang]}</span>

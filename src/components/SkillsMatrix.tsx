@@ -29,7 +29,7 @@ export function SkillsMatrix({ lang }: SkillsMatrixProps) {
           <div className="mb-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em]" style={{ color: 'var(--signal-info)' }}>
-                {lang === 'en' ? '04 // Technical Capabilities' : '04 // Compétences Techniques'}
+                {lang === 'en' ? '06 // Technical Capabilities' : '06 // Compétences Techniques'}
               </p>
               <h2 id="skills-heading" className="font-display mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl" style={{ color: 'var(--ink-primary)' }}>
                 {UI_COPY.skills.title[lang]}

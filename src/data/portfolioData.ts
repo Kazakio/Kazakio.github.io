@@ -86,9 +86,16 @@ export interface CertificationItem {
   id: string
   title: string
   issuer: string
+  platform?: string
   date: BilingualText
   status: 'earned' | 'in-progress'
+  kind: 'cert' | 'badge' | 'workshop' | 'in-progress'
   domain: BilingualText
+  summary: BilingualText
+  credentialId?: string
+  verifyUrl?: string
+  image?: string
+  skills?: string[]
 }
 
 export interface ActivityItem {
@@ -229,9 +236,9 @@ export const PROFILE: ProfileData = {
       detail: { en: 'SOC, DMZ & TEST validated via Kali', fr: 'SOC, DMZ & TEST validés sous Kali' },
     },
     {
-      value: '4 Certs',
-      label: { en: 'Credentials & Prep', fr: 'Certifications & Prépa' },
-      detail: { en: 'IBM, Google ×2, Cisco CCST in progress', fr: 'IBM, Google ×2, Cisco CCST en cours' },
+      value: '5 Certs',
+      label: { en: 'Verified Credentials', fr: 'Certificats Vérifiés' },
+      detail: { en: 'IBM, Google ×2, Cisco, DigiGirlz + CCST prep', fr: 'IBM, Google ×2, Cisco, DigiGirlz + prépa CCST' },
     },
   ],
 }
@@ -1348,34 +1355,103 @@ export const CERTIFICATIONS: CertificationItem[] = [
   {
     id: 'ibm-netsec',
     title: 'Computer Networks and Network Security',
-    issuer: 'IBM (Coursera)',
-    date: { en: 'October 2026', fr: 'Octobre 2026' },
+    issuer: 'IBM',
+    platform: 'Coursera',
+    date: { en: 'Oct 31, 2026', fr: '31 Oct. 2026' },
     status: 'earned',
+    kind: 'cert',
     domain: { en: 'Network Security', fr: 'Sécurité Réseau' },
+    summary: {
+      en: 'Validates core enterprise networking protocols, perimeter firewall defense, network hardening, and threat mitigation principles.',
+      fr: 'Valide les protocoles réseau d’entreprise, la défense périmétrique par pare-feu, le durcissement réseau et la réduction des menaces.',
+    },
+    credentialId: 'J0JJ7N4XWQ0N',
+    verifyUrl: 'https://coursera.org/verify/J0JJ7N4XWQ0N',
+    image: '/images/certs/cert-ibm-netsec.jpg',
+    skills: ['TCP/IP', 'Network Defense', 'Firewalls', 'Packet Security'],
   },
   {
     id: 'google-ai',
     title: 'AI Fundamentals',
-    issuer: 'Google (Coursera)',
-    date: { en: 'October 2026', fr: 'Octobre 2026' },
+    issuer: 'Google',
+    platform: 'Coursera',
+    date: { en: 'Oct 25, 2026', fr: '25 Oct. 2026' },
     status: 'earned',
+    kind: 'cert',
     domain: { en: 'Applied AI', fr: 'IA Appliquée' },
+    summary: {
+      en: 'Covers practical artificial intelligence workflows, structured prompting, and responsible AI automation applied to SOC triage and IT ops.',
+      fr: 'Couvre l’intégration pratique de l’IA, le prompting structuré et l’automatisation responsable appliquée au triage SOC et à l’exploitation IT.',
+    },
+    credentialId: '4DFZVMJIQREM',
+    verifyUrl: 'https://coursera.org/verify/4DFZVMJIQREM',
+    image: '/images/certs/cert-google-ai.jpg',
+    skills: ['Applied AI', 'AI Workflows', 'Prompt Engineering', 'Responsible AI'],
   },
   {
     id: 'google-support',
     title: 'Technical Support Fundamentals',
-    issuer: 'Google (Coursera)',
-    date: { en: 'September 2026', fr: 'Septembre 2026' },
+    issuer: 'Google',
+    platform: 'Coursera',
+    date: { en: 'Sep 2, 2026', fr: '2 Sept. 2026' },
     status: 'earned',
-    domain: { en: 'IT Operations', fr: 'Support & Systèmes' },
+    kind: 'cert',
+    domain: { en: 'IT Systems & Support', fr: 'Systèmes & Support IT' },
+    summary: {
+      en: 'Certifies structured hardware/OS troubleshooting, client workstation administration, networking fundamentals, and end-user support.',
+      fr: 'Certifie le dépannage matériel et système structuré, l’administration de postes clients, les bases réseau et l’assistance utilisateur.',
+    },
+    credentialId: 'Q1QRW7WUUZ1O',
+    verifyUrl: 'https://coursera.org/verify/Q1QRW7WUUZ1O',
+    image: '/images/certs/cert-google-techsupport.jpg',
+    skills: ['Troubleshooting', 'OS Admin', 'Networking Basics', 'Field Support'],
+  },
+  {
+    id: 'cisco-hardware',
+    title: 'Computer Hardware Basics',
+    issuer: 'Cisco Networking Academy',
+    platform: 'Verified Badge',
+    date: { en: 'Apr 18, 2025', fr: '18 Avr. 2025' },
+    status: 'earned',
+    kind: 'badge',
+    domain: { en: 'Hardware & Diagnostics', fr: 'Matériel & Diagnostic' },
+    summary: {
+      en: 'Verified Cisco Networking Academy credential confirming hands-on PC, laptop, and mobile hardware assembly, upgrades, and diagnostics.',
+      fr: 'Badge vérifié Cisco Networking Academy attestant la maîtrise de l’installation, de la maintenance et du diagnostic matériel informatique.',
+    },
+    image: '/images/certs/cert-cisco-hardware.jpg',
+    skills: ['Device Maintenance', 'Laptops', 'Mobile Devices', 'PC Hardware'],
+  },
+  {
+    id: 'digigirlz-ai',
+    title: 'Hacking the Future: AI & Cybersecurity Workshop',
+    issuer: 'DigiGirlz FSAC',
+    platform: 'Certificate of Participation',
+    date: { en: 'Mar 9, 2025', fr: '9 Mars 2025' },
+    status: 'earned',
+    kind: 'workshop',
+    domain: { en: 'AI Security & Defense', fr: 'Sécurité IA & Défense' },
+    summary: {
+      en: 'Hands-on workshop exploring artificial intelligence security, adversarial defense concepts, and emerging cybersecurity challenges.',
+      fr: 'Atelier pratique consacré à la sécurité de l’intelligence artificielle, aux défenses adversariales et aux nouveaux enjeux cybersécurité.',
+    },
+    image: '/images/certs/cert-digigirlz-ai.jpg',
+    skills: ['AI Security', 'Adversarial Defense', 'Cybersecurity'],
   },
   {
     id: 'cisco-ccst',
     title: 'Cisco CCST Networking',
     issuer: 'Cisco',
-    date: { en: 'In Preparation', fr: 'En préparation' },
+    platform: 'Certification Track',
+    date: { en: 'In Preparation · 2026', fr: 'En préparation · 2026' },
     status: 'in-progress',
+    kind: 'in-progress',
     domain: { en: 'Cisco Routing & Switching', fr: 'Routage & Commutation Cisco' },
+    summary: {
+      en: 'Active preparation for Cisco Certified Support Technician Networking covering IPv4/IPv6 addressing, VLAN switching, routing, and CLI troubleshooting.',
+      fr: 'Préparation active à la certification officielle Cisco CCST Networking : adressage IPv4/IPv6, VLANs, routage et dépannage Cisco IOS.',
+    },
+    skills: ['Cisco IOS', 'VLANs & 802.1Q', 'Subnetting', 'CLI Troubleshooting'],
   },
 ]
 
@@ -1791,7 +1867,9 @@ export const UI_COPY = {
     overview: { en: 'Overview', fr: 'Profil' },
     socLab: { en: 'SOC Lab', fr: 'Lab SOC' },
     projects: { en: 'Projects', fr: 'Projets' },
-    experience: { en: 'Experience', fr: 'Parcours' },
+    experience: { en: 'Experience', fr: 'Expériences' },
+    education: { en: 'Education', fr: 'Formation' },
+    certifications: { en: 'Certs', fr: 'Certifs' },
     skills: { en: 'Skills', fr: 'Compétences' },
     runbooks: { en: 'Runbooks', fr: 'Fiches' },
     contact: { en: 'Contact', fr: 'Contact' },
@@ -1835,16 +1913,36 @@ export const UI_COPY = {
     snippet: { en: 'Representative Config / Script', fr: 'Extrait de Configuration / Script' },
   },
   experience: {
-    title: { en: 'Where I’ve Contributed & Trained', fr: 'Parcours Terrain, Formation & Certifications' },
+    title: { en: 'Hands-On Field Experience', fr: 'Expériences Professionnelles' },
     subtitle: {
-      en: 'Hands-on IT internships in Casablanca supporting real client networks, building SOC labs, and continuously earning industry credentials.',
-      fr: 'Stages terrain à Casablanca auprès d’entreprises réelles, conception de labs SOC et certifications reconnues.',
+      en: 'Real-world IT systems, networking, and SOC security internships in Casablanca supporting enterprise infrastructure and client environments.',
+      fr: 'Stages terrain en entreprises à Casablanca : administration systèmes et réseaux, interventions clients et mise en place de laboratoires SOC.',
     },
-    timelineHeading: { en: 'Career & Academic Timeline', fr: 'Expériences & Formation' },
+    timelineHeading: { en: 'Professional Experience', fr: 'Expériences Professionnelles' },
     certsHeading: { en: 'Certifications', fr: 'Certifications' },
-    activitiesHeading: { en: 'Competitions & Community', fr: 'Compétitions & Activités' },
+    activitiesHeading: { en: 'Competitions & Community', fr: 'Compétitions & Vie Technique' },
     workTag: { en: 'Experience', fr: 'Expérience' },
     eduTag: { en: 'Education', fr: 'Formation' },
+  },
+  education: {
+    title: { en: 'Academic Formation & Training', fr: 'Formation & Parcours Académique' },
+    subtitle: {
+      en: 'Structured academic progression in computer networks, digital infrastructure, and cybersecurity across EURELEC Casablanca and CMC Rabat-Salé-Kénitra.',
+      fr: 'Parcours académique dédié aux réseaux informatiques, à l’infrastructure digitale et à la cybersécurité à EURELEC Casablanca et au CMC Rabat-Salé-Kénitra.',
+    },
+    activitiesHeading: { en: 'Technical Competitions & Campus Engagement', fr: 'Compétitions Techniques & Conférences' },
+  },
+  certifications: {
+    title: { en: 'Verified Certifications & Badges', fr: 'Certifications & Badges Vérifiés' },
+    subtitle: {
+      en: 'Click any certificate card to inspect the full credential in high resolution or verify it directly on the official issuer platform.',
+      fr: 'Cliquez sur n’importe quel certificat pour l’inspecter en plein écran ou vérifier son authenticité directement sur la plateforme officielle.',
+    },
+    all: { en: 'All Credentials', fr: 'Tous les certificats' },
+    verified: { en: 'Verified (5)', fr: 'Vérifiés (5)' },
+    inProgress: { en: 'In Preparation (1)', fr: 'En préparation (1)' },
+    inspect: { en: 'Inspect Certificate', fr: 'Voir le certificat' },
+    verifyOfficial: { en: 'Verify on Coursera', fr: 'Vérifier sur Coursera' },
   },
   skills: {
     title: { en: 'How I Help Teams Succeed', fr: 'Mes Domaines d’Intervention' },

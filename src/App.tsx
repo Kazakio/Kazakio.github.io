@@ -6,12 +6,24 @@ import { Hero } from './components/Hero'
 import { ProjectsSection } from './components/ProjectsSection'
 import { SocTopologySimulator } from './components/SocTopologySimulator'
 import { ExperienceSection } from './components/ExperienceSection'
+import { EducationSection } from './components/EducationSection'
+import { CertificationsSection } from './components/CertificationsSection'
 import { SkillsMatrix } from './components/SkillsMatrix'
 import { FieldNotesSection } from './components/FieldNotesSection'
 import { ContactSection } from './components/ContactSection'
 import { ConsoleDrawer } from './components/ConsoleDrawer'
 
-const SECTION_IDS = ['overview', 'projects', 'soc-lab', 'experience', 'skills', 'runbooks', 'contact']
+const SECTION_IDS = [
+  'overview',
+  'projects',
+  'soc-lab',
+  'experience',
+  'education',
+  'certifications',
+  'skills',
+  'runbooks',
+  'contact',
+]
 
 export default function App() {
   const [lang, setLang] = useState<Lang>(() => {
@@ -40,6 +52,19 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('kazaki-lang', lang)
     document.documentElement.lang = lang
+    document.title =
+      lang === 'en'
+        ? 'Kacem Zaki (Kazaki) — Networking, Systems & SOC Cybersecurity Portfolio'
+        : 'Kacem Zaki (Kazaki) — Portfolio Réseaux, Systèmes & Cybersécurité SOC'
+    const metaDesc = document.querySelector('meta[name="description"]')
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        'content',
+        lang === 'en'
+          ? 'Portfolio of Kacem Zaki (Kazaki), Computer Networks & Security Bachelor student at EURELEC Casablanca and Systems & Networks Intern at Soon Tech. Explore Cisco, FortiGate, Wazuh SIEM SOC labs, 8 open-source security repositories, and verified IBM, Google & Cisco certifications.'
+          : 'Portfolio de Kacem Zaki (Kazaki), étudiant en Bachelor Réseaux & Sécurité à EURELEC Casablanca et stagiaire Systèmes & Réseaux chez Soon Tech. Découvrez ses labs SOC (FortiGate, Wazuh, ELK), 8 dépôts GitHub cybersécurité et certifications vérifiées IBM, Google & Cisco.',
+      )
+    }
   }, [lang])
 
   useEffect(() => {
@@ -162,6 +187,8 @@ export default function App() {
         <ProjectsSection lang={lang} />
         <SocTopologySimulator lang={lang} />
         <ExperienceSection lang={lang} />
+        <EducationSection lang={lang} />
+        <CertificationsSection lang={lang} />
         <SkillsMatrix lang={lang} />
         <FieldNotesSection lang={lang} />
         <ContactSection lang={lang} />

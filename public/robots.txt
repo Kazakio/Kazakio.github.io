@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kazakio.github.io/
+Sitemap: https://kazakio.github.io/sitemap.xml
