@@ -44,7 +44,26 @@ const SECTION_IDS = [
   'contact',
 ]
 
+const ALLOWED_HOSTS = new Set(['kazakio.github.io', 'localhost', '127.0.0.1', '[::1]'])
+
+function isAuthorizedHost(): boolean {
+  if (typeof window === 'undefined') return true
+  const host = window.location.hostname.toLowerCase()
+  return host === '' || ALLOWED_HOSTS.has(host)
+}
+
+function isEmbeddedInFrame(): boolean {
+  if (typeof window === 'undefined') return false
+  try {
+    return window.self !== window.top
+  } catch {
+    return true
+  }
+}
+
 export default function App() {
+  const [unauthorizedOrigin] = useState<boolean>(() => !isAuthorizedHost())
+  const [framedEmbed] = useState<boolean>(() => isEmbeddedInFrame())
   const [lang, setLang] = useState<Lang>(() => {
     const saved = localStorage.getItem('kazaki-lang')
     return saved === 'fr' ? 'fr' : 'en'
@@ -118,9 +137,17 @@ export default function App() {
         triggerShield()
         return
       }
+      if (e.key === 'F12') {
+        e.preventDefault()
+        return
+      }
       if (!isEditable(e.target) && (e.ctrlKey || e.metaKey)) {
         const key = e.key.toLowerCase()
-        if (key === 'c' || key === 'u' || key === 's' || key === 'p') {
+        if (e.shiftKey && (key === 'i' || key === 'j' || key === 'c')) {
+          e.preventDefault()
+          return
+        }
+        if (key === 'a' || key === 'c' || key === 'u' || key === 's' || key === 'p') {
           e.preventDefault()
           if (key === 'p' || key === 's') triggerShield()
         }
@@ -196,8 +223,43 @@ export default function App() {
     }
   }, [])
 
+  if (unauthorizedOrigin || framedEmbed) {
+    return (
+      <div
+        className="flex min-h-screen items-center justify-center p-6 text-center"
+        style={{ backgroundColor: 'var(--bg-canvas)', color: 'var(--ink-primary)' }}
+      >
+        <div className="obsidian-glass max-w-lg rounded-2xl p-8">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em]" style={{ color: 'var(--signal-crit)' }}>
+            {unauthorizedOrigin ? 'Unauthorized Mirror Detected' : 'Protected Portfolio Frame Guard'}
+          </p>
+          <h1 className="font-display mt-3 text-2xl font-extrabold" style={{ color: 'var(--ink-primary)' }}>
+            Official Portfolio of Kacem Zaki (Kazaki)
+          </h1>
+          <p className="mt-3 text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+            {unauthorizedOrigin
+              ? 'This portfolio design and content are protected (© 2026 Kacem Zaki — All Rights Reserved) and authorized exclusively at https://kazakio.github.io/.'
+              : 'For security against clickjacking and unauthorized framing, please open this portfolio directly in your browser.'}
+          </p>
+          <a
+            href="https://kazakio.github.io/"
+            target="_top"
+            rel="noopener noreferrer"
+            className="btn-chrome mt-6 inline-flex min-h-[44px] items-center justify-center rounded-full px-6 py-2.5 text-sm font-bold"
+          >
+            Open Official Portfolio ↗
+          </a>
+        </div>
+      </div>
+    )
+  }
+
   return (
-    <div className="min-h-screen" style={{ backgroundColor: 'var(--bg-canvas)', color: 'var(--ink-primary)' }}>
+    <div
+      className="min-h-screen"
+      data-author="Kacem Zaki (Kazaki) — https://kazakio.github.io/"
+      style={{ backgroundColor: 'var(--bg-canvas)', color: 'var(--ink-primary)' }}
+    >
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold"

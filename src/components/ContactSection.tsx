@@ -1,4 +1,4 @@
-import { FormEvent, useRef, useState } from 'react'
+import { FormEvent, useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Check, Copy, Download, Mail } from 'lucide-react'
 import { Lang, PROFILE, UI_COPY } from '../data/portfolioData'
 import { ScrollReveal } from './ScrollReveal'
@@ -20,7 +20,39 @@ export function ContactSection({ lang }: ContactSectionProps) {
   const [formState, setFormState] = useState<'idle' | 'submitting' | 'success' | 'activation' | 'error'>('idle')
   const [serverNote, setServerNote] = useState<string | null>(null)
   const [validationError, setValidationError] = useState<string | null>(null)
+  const mountTimeRef = useRef<number>(0)
   const lastSubmitRef = useRef<number>(0)
+
+  useEffect(() => {
+    mountTimeRef.current = Date.now()
+  }, [])
+
+  const readLastSubmit = () => {
+    try {
+      const saved = Number(localStorage.getItem('kazaki-last-msg-ts') || '0')
+      return Number.isFinite(saved) ? Math.max(saved, lastSubmitRef.current) : lastSubmitRef.current
+    } catch {
+      return lastSubmitRef.current
+    }
+  }
+
+  const recordLastSubmit = (ts: number) => {
+    lastSubmitRef.current = ts
+    try {
+      localStorage.setItem('kazaki-last-msg-ts', String(ts))
+    } catch {
+      // Ignore storage restrictions
+    }
+  }
+
+  const sanitizeField = (value: string) =>
+    Array.from(value)
+      .filter((ch) => {
+        const code = ch.charCodeAt(0)
+        return code === 9 || code === 10 || code === 13 || (code >= 32 && code !== 127)
+      })
+      .join('')
+      .trim()
 
   const handleCopyEmail = async (value: string) => {
     try {
@@ -42,15 +74,16 @@ export function ContactSection({ lang }: ContactSectionProps) {
     e.preventDefault()
     setValidationError(null)
 
-    if (honeypot.trim().length > 0) {
-      // Silently drop automated honeypot bot submissions
+    if (honeypot.trim().length > 0 || Date.now() - mountTimeRef.current < 2500) {
+      // Silently drop automated honeypot or instant-submit bot traffic
       setFormState('success')
       return
     }
 
     const now = Date.now()
-    const remainingSec = Math.ceil((30000 - (now - lastSubmitRef.current)) / 1000)
-    if (lastSubmitRef.current > 0 && remainingSec > 0) {
+    const prevSubmit = readLastSubmit()
+    const remainingSec = Math.ceil((30000 - (now - prevSubmit)) / 1000)
+    if (prevSubmit > 0 && remainingSec > 0) {
       setValidationError(
         lang === 'en'
           ? `Please wait ${remainingSec}s before sending another message.`
@@ -59,7 +92,11 @@ export function ContactSection({ lang }: ContactSectionProps) {
       return
     }
 
-    if (!name.trim() || !message.trim()) {
+    const cleanName = sanitizeField(name)
+    const cleanTopic = sanitizeField(topic)
+    const cleanMessage = sanitizeField(message)
+
+    if (!cleanName || !cleanMessage) {
       setValidationError(
         lang === 'en'
           ? 'Please enter your name and your message.'
@@ -68,7 +105,17 @@ export function ContactSection({ lang }: ContactSectionProps) {
       return
     }
 
-    lastSubmitRef.current = now
+    const urlMatches = cleanMessage.match(/https?:\/\/|www\./gi)
+    if (urlMatches && urlMatches.length >= 4) {
+      setValidationError(
+        lang === 'en'
+          ? 'Too many links detected. Please keep your message concise.'
+          : 'Trop de liens détectés. Merci de garder votre message concis.',
+      )
+      return
+    }
+
+    recordLastSubmit(now)
     setFormState('submitting')
     setServerNote(null)
 
@@ -86,9 +133,9 @@ export function ContactSection({ lang }: ContactSectionProps) {
           },
           body: JSON.stringify({
             access_key: WEB3FORMS_ACCESS_KEY,
-            name: name.trim(),
-            subject: `[Portfolio] ${topic.trim() || 'Message'} — ${name.trim()}`,
-            message: message.trim(),
+            name: cleanName,
+            subject: `[Portfolio] ${cleanTopic || 'Message'} — ${cleanName}`,
+            message: cleanMessage,
             from_name: 'Kazaki Portfolio',
             botcheck: honeypot,
           }),
@@ -119,10 +166,10 @@ export function ContactSection({ lang }: ContactSectionProps) {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          name: name.trim(),
-          subject: topic.trim() || 'New portfolio message',
-          message: message.trim(),
-          _subject: `[Portfolio] ${topic.trim() || 'Message'} — ${name.trim()}`,
+          name: cleanName,
+          subject: cleanTopic || 'New portfolio message',
+          message: cleanMessage,
+          _subject: `[Portfolio] ${cleanTopic || 'Message'} — ${cleanName}`,
           _template: 'table',
           _url: 'https://kazakio.github.io/',
           _honey: honeypot,

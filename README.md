@@ -32,3 +32,7 @@ npm run build
 - `v3-titanium-instrument` — KZ-01 Milled Titanium & Recessed OLED
 - `v2-cobalt-patchbay` — Prussian Blueprint Cobalt & Machined Brass
 - `v1-swiss-carbon` — Swiss-Industrial Matte Carbon & International Orange
+
+## Copyright & Proprietary Notice
+© 2026 **Kacem Zaki (Kazaki)** — **All Rights Reserved**. See [`LICENSE`](./LICENSE).
+Unauthorized copying, cloning, re-hosting, or redistribution of this portfolio design, layout, runbooks, or personal visual assets is strictly prohibited without prior written consent.
