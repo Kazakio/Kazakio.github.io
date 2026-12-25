@@ -1,8 +1,11 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { ArrowDownRight, ArrowUpRight, Radio } from 'lucide-react'
 import { HERO_COPY, Lang, METHODOLOGY, PROFILE } from '../data/heroData'
-import { ObsidianFiberStage } from './ObsidianFiberStage'
 import { ScrollReveal } from './ScrollReveal'
+
+const ObsidianFiberStage = lazy(() =>
+  import('./ObsidianFiberStage').then((m) => ({ default: m.ObsidianFiberStage })),
+)
 
 interface HeroProps {
   lang: Lang
@@ -87,10 +90,17 @@ function getCasablancaTime(): string {
 export function Hero({ lang, theme }: HeroProps) {
   const [activeId, setActiveId] = useState<string>('soc')
   const [casaTime, setCasaTime] = useState<string>(() => getCasablancaTime())
+  const [desktopCanvasReady, setDesktopCanvasReady] = useState(false)
 
   useEffect(() => {
     const id = window.setInterval(() => setCasaTime(getCasablancaTime()), 1000)
     return () => window.clearInterval(id)
+  }, [])
+
+  useEffect(() => {
+    if (window.innerWidth < 768) return
+    const timer = window.setTimeout(() => setDesktopCanvasReady(true), 600)
+    return () => window.clearTimeout(timer)
   }, [])
 
   const activeIdx = Math.max(0, FIBER_LAYERS.findIndex((n) => n.id === activeId))
@@ -102,7 +112,11 @@ export function Hero({ lang, theme }: HeroProps) {
       className="stealth-grid obsidian-aura relative scroll-mt-28 overflow-hidden border-b lg:scroll-mt-20"
       style={{ borderColor: 'var(--border-subtle)' }}
     >
-      <ObsidianFiberStage theme={theme} />
+      {desktopCanvasReady && (
+        <Suspense fallback={null}>
+          <ObsidianFiberStage theme={theme} />
+        </Suspense>
+      )}
 
       <div className="relative z-10 mx-auto max-w-[1280px] px-4 pt-4 pb-12 sm:px-6 sm:pt-5 sm:pb-16 lg:px-8 lg:pt-6">
         {/* Stealth Top Telemetry Hairline */}

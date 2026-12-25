@@ -21,12 +21,6 @@ if (guardViolation) {
     // Ignore storage restrictions in sandboxed iframes
   }
 
-  // Activate preloaded Google Fonts stylesheet without blocking first paint (CSP-safe)
-  const fontPreload = document.getElementById('google-fonts-preload') as HTMLLinkElement | null
-  if (fontPreload && fontPreload.rel === 'preload') {
-    fontPreload.rel = 'stylesheet'
-  }
-
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <App />

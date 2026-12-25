@@ -31,16 +31,12 @@ export function DeferredSection({ id, minHeight, children }: DeferredSectionProp
                 observer?.disconnect()
               }
             },
-            { rootMargin: '550px 0px' },
+            { rootMargin: '650px 0px' },
           )
         : null
     if (observer && el) observer.observe(el)
 
-    // Idle mount after initial critical LCP/FCP window
-    const timer = window.setTimeout(triggerNow, 2200)
-
     return () => {
-      window.clearTimeout(timer)
       observer?.disconnect()
       window.removeEventListener('hashchange', triggerNow)
       window.removeEventListener('kazaki:mount-all', triggerNow)
