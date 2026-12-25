@@ -10,9 +10,15 @@ try {
   document.documentElement.classList.toggle('dark', !isLight)
   document.documentElement.classList.toggle('light', isLight)
   const meta = document.querySelector('meta[name="theme-color"]')
-  if (meta) meta.setAttribute('content', isLight ? '#F2F4F7' : '#050608')
+  if (meta) meta.setAttribute('content', isLight ? '#F4F6FA' : '#090B10')
 } catch {
   // Ignore storage restrictions in sandboxed iframes
+}
+
+// Activate preloaded Google Fonts stylesheet without blocking first paint (CSP-safe)
+const fontPreload = document.getElementById('google-fonts-preload') as HTMLLinkElement | null
+if (fontPreload && fontPreload.rel === 'preload') {
+  fontPreload.rel = 'stylesheet'
 }
 
 createRoot(document.getElementById('root')!).render(

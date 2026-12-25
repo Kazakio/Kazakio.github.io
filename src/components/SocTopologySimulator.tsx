@@ -185,7 +185,11 @@ export function SocTopologySimulator({ lang }: SocTopologySimulatorProps) {
                 style={{ borderColor: 'var(--border-strong)', backgroundColor: '#28353d' }}
               >
                 <img
-                  src="/images/pnetlab-soc-topology.jpg"
+                  src="/images/pnetlab-soc-topology.webp"
+                  width={920}
+                  height={664}
+                  loading="lazy"
+                  decoding="async"
                   alt={
                     lang === 'en'
                       ? 'Real PNETLab SOC laboratory topology deployed during ARES IT SERVICES MAROC capstone'
@@ -337,7 +341,7 @@ export function SocTopologySimulator({ lang }: SocTopologySimulatorProps) {
                   {scenario.description[lang]}
                 </p>
 
-                <div className="flex flex-wrap items-center gap-1.5" aria-label="Active packet trace path">
+                <div className="flex flex-wrap items-center gap-1.5" role="region" aria-label="Active packet trace path">
                   <span className="mr-1 font-mono text-[11px] font-semibold uppercase" style={{ color: 'var(--ink-muted)' }}>
                     {lang === 'en' ? 'Trace:' : 'Flux :'}
                   </span>

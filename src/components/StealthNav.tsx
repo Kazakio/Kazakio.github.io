@@ -190,7 +190,7 @@ export function StealthNav({
       </div>
 
       {/* 1-Tap Mobile & Tablet Quick-Jump Rail (< lg) */}
-      <div
+      <nav
         className="no-scrollbar flex items-center gap-1 overflow-x-auto border-t px-3.5 py-1.5 sm:px-6 lg:hidden"
         style={{
           borderColor: 'var(--border-subtle)',
@@ -217,7 +217,7 @@ export function StealthNav({
             </a>
           )
         })}
-      </div>
+      </nav>
 
       {/* Mobile / Tablet Drawer */}
       {mobileOpen && (

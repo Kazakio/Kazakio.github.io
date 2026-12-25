@@ -21,7 +21,7 @@ html.dark {
   --glass-bg-strong: rgba(13, 16, 24, 0.90);
   --ink-primary: #edf1f8;
   --ink-secondary: #b7c2d6;
-  --ink-muted: #8492aa;
+  --ink-muted: #94a3b8;
   --accent: #e4ebf6;
   --accent-dim: #b4c0d4;
   --accent-ink: #090b10;
@@ -51,7 +51,7 @@ html.light {
   --glass-bg-strong: rgba(255, 255, 255, 0.95);
   --ink-primary: #0f172a;
   --ink-secondary: #3b475c;
-  --ink-muted: #617087;
+  --ink-muted: #475569;
   --accent: #0f172a;
   --accent-dim: #334155;
   --accent-ink: #f8fafc;

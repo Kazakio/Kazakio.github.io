@@ -40,6 +40,7 @@ export interface ProjectItem {
   indexNum: string
   featured?: boolean
   image?: string
+  thumb?: string
   category: ProjectCategory
   period: string
   context: BilingualText
@@ -95,6 +96,7 @@ export interface CertificationItem {
   credentialId?: string
   verifyUrl?: string
   image?: string
+  cardImage?: string
   skills?: string[]
 }
 
@@ -548,7 +550,8 @@ export const PROJECTS: ProjectItem[] = [
     id: 'netpath-diff',
     indexNum: '01',
     featured: true,
-    image: '/images/work-firewall-path.jpg',
+    image: '/images/work-firewall-path.webp',
+    thumb: '/images/thumbs/work-firewall-path.webp',
     category: 'networking',
     period: '2026',
     context: {
@@ -606,7 +609,8 @@ Changes: 1 total | 1 NEWLY EXPOSED | 0 BROKEN
     id: 'ja4-beacon',
     indexNum: '02',
     featured: true,
-    image: '/images/work-ja4-crypto.jpg',
+    image: '/images/work-ja4-crypto.webp',
+    thumb: '/images/thumbs/work-ja4-crypto.webp',
     category: 'soc',
     period: '2026',
     context: {
@@ -665,7 +669,8 @@ Packets parsed: 44 | TLS ClientHellos: 18 | Flows analyzed: 2
     id: 'mcp-guard',
     indexNum: '03',
     featured: true,
-    image: '/images/work-mcp-proxy.jpg',
+    image: '/images/work-mcp-proxy.webp',
+    thumb: '/images/thumbs/work-mcp-proxy.webp',
     category: 'soc',
     period: '2026',
     context: {
@@ -724,7 +729,8 @@ mcp-guard manifest check :: server=lab-tools (2 tools)
     id: 'tunnel-audit',
     indexNum: '04',
     featured: true,
-    image: '/images/work-firewall-path.jpg',
+    image: '/images/work-firewall-path.webp',
+    thumb: '/images/thumbs/work-firewall-path.webp',
     category: 'networking',
     period: '2026',
     context: {
@@ -783,7 +789,8 @@ Findings (3):
     id: 'pqc-cbom-netaudit',
     indexNum: '05',
     featured: true,
-    image: '/images/work-ja4-crypto.jpg',
+    image: '/images/work-ja4-crypto.webp',
+    thumb: '/images/thumbs/work-ja4-crypto.webp',
     category: 'networking',
     period: '2026',
     context: {
@@ -842,7 +849,8 @@ Score/Grade : 0/100 (Grade F)  |  Findings: 6
     id: 'ai-soc-agent',
     indexNum: '06',
     featured: true,
-    image: '/images/work-v2-ai-soc.jpg',
+    image: '/images/work-v2-ai-soc.webp',
+    thumb: '/images/thumbs/work-v2-ai-soc.webp',
     category: 'soc',
     period: '2026 – 2027',
     context: {
@@ -901,7 +909,8 @@ Raw events ingested: 9  ->  Correlated incidents: 2 (alert compression: 9:2)
     id: 'virtualized-soc-lab',
     indexNum: '09',
     featured: true,
-    image: '/images/pnetlab-soc-topology.jpg',
+    image: '/images/pnetlab-soc-topology.webp',
+    thumb: '/images/thumbs/pnetlab-soc-topology.webp',
     category: 'soc',
     period: 'April 2026',
     context: {
@@ -964,7 +973,8 @@ def notify_soc_channel(bot_token: str, chat_id: str, event: dict) -> None:
     id: 'usb-field-kit',
     indexNum: '10',
     featured: true,
-    image: '/images/work-usb-kit.jpg',
+    image: '/images/work-usb-kit.webp',
+    thumb: '/images/thumbs/work-usb-kit.webp',
     category: 'automation',
     period: '2026',
     context: {
@@ -1019,7 +1029,8 @@ USB-02 [FIRMWARE-CONSOLE]
   {
     id: 'cisco-network-lab',
     indexNum: '07',
-    image: '/images/work-soc-rack.jpg',
+    image: '/images/work-soc-rack.webp',
+    thumb: '/images/thumbs/work-soc-rack.webp',
     category: 'networking',
     period: '2025 – 2026',
     context: {
@@ -1071,7 +1082,8 @@ Score  : 100/100  |  Grade: A  |  PASS: 19  FAIL: 0
   {
     id: 'ad-redteam-hardening',
     indexNum: '11',
-    image: '/images/work-ai-soc.jpg',
+    image: '/images/work-ai-soc.webp',
+    thumb: '/images/thumbs/work-ai-soc.webp',
     category: 'systems',
     period: '2025 – 2026',
     context: {
@@ -1122,7 +1134,8 @@ Search-ADAccount -AccountInactive -TimeSpan 90.00:00:00 -UsersOnly |
   {
     id: 'vmware-virtualization',
     indexNum: '12',
-    image: '/images/work-soc-rack.jpg',
+    image: '/images/work-soc-rack.webp',
+    thumb: '/images/thumbs/work-soc-rack.webp',
     category: 'systems',
     period: '2025 – 2026',
     context: {
@@ -1178,7 +1191,8 @@ networks:
   {
     id: 'ops-automation',
     indexNum: '08',
-    image: '/images/work-mcp-proxy.jpg',
+    image: '/images/work-mcp-proxy.webp',
+    thumb: '/images/thumbs/work-mcp-proxy.webp',
     category: 'automation',
     period: '2025 – 2026',
     context: {
@@ -1367,7 +1381,8 @@ export const CERTIFICATIONS: CertificationItem[] = [
     },
     credentialId: 'J0JJ7N4XWQ0N',
     verifyUrl: 'https://coursera.org/verify/J0JJ7N4XWQ0N',
-    image: '/images/certs/cert-ibm-netsec.jpg',
+    image: '/images/certs/cert-ibm-netsec.webp',
+    cardImage: '/images/certs/cert-ibm-netsec-card.webp',
     skills: ['TCP/IP', 'Network Defense', 'Firewalls', 'Packet Security'],
   },
   {
@@ -1385,7 +1400,8 @@ export const CERTIFICATIONS: CertificationItem[] = [
     },
     credentialId: '4DFZVMJIQREM',
     verifyUrl: 'https://coursera.org/verify/4DFZVMJIQREM',
-    image: '/images/certs/cert-google-ai.jpg',
+    image: '/images/certs/cert-google-ai.webp',
+    cardImage: '/images/certs/cert-google-ai-card.webp',
     skills: ['Applied AI', 'AI Workflows', 'Prompt Engineering', 'Responsible AI'],
   },
   {
@@ -1403,7 +1419,8 @@ export const CERTIFICATIONS: CertificationItem[] = [
     },
     credentialId: 'Q1QRW7WUUZ1O',
     verifyUrl: 'https://coursera.org/verify/Q1QRW7WUUZ1O',
-    image: '/images/certs/cert-google-techsupport.jpg',
+    image: '/images/certs/cert-google-techsupport.webp',
+    cardImage: '/images/certs/cert-google-techsupport-card.webp',
     skills: ['Troubleshooting', 'OS Admin', 'Networking Basics', 'Field Support'],
   },
   {
@@ -1419,7 +1436,8 @@ export const CERTIFICATIONS: CertificationItem[] = [
       en: 'Verified Cisco Networking Academy credential confirming hands-on PC, laptop, and mobile hardware assembly, upgrades, and diagnostics.',
       fr: 'Badge vérifié Cisco Networking Academy attestant la maîtrise de l’installation, de la maintenance et du diagnostic matériel informatique.',
     },
-    image: '/images/certs/cert-cisco-hardware.jpg',
+    image: '/images/certs/cert-cisco-hardware.webp',
+    cardImage: '/images/certs/cert-cisco-hardware-card.webp',
     skills: ['Device Maintenance', 'Laptops', 'Mobile Devices', 'PC Hardware'],
   },
   {
@@ -1435,7 +1453,8 @@ export const CERTIFICATIONS: CertificationItem[] = [
       en: 'Hands-on workshop exploring artificial intelligence security, adversarial defense concepts, and emerging cybersecurity challenges.',
       fr: 'Atelier pratique consacré à la sécurité de l’intelligence artificielle, aux défenses adversariales et aux nouveaux enjeux cybersécurité.',
     },
-    image: '/images/certs/cert-digigirlz-ai.jpg',
+    image: '/images/certs/cert-digigirlz-ai.webp',
+    cardImage: '/images/certs/cert-digigirlz-ai-card.webp',
     skills: ['AI Security', 'Adversarial Defense', 'Cybersecurity'],
   },
   {

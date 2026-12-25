@@ -137,7 +137,7 @@ export function SkillsMatrix({ lang }: SkillsMatrixProps) {
                   <p className="mt-0.5 font-mono text-xs" style={{ color: 'var(--ink-secondary)' }}>
                     {language.level[lang]}
                   </p>
-                  <div className="mt-2.5 flex gap-1" aria-label={`${language.name[lang]}: ${language.level[lang]}`}>
+                  <div className="mt-2.5 flex gap-1" role="img" aria-label={`${language.name[lang]}: ${language.level[lang]}`}>
                     {Array.from({ length: 5 }).map((_, i) => (
                       <span
                         key={i}

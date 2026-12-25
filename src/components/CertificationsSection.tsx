@@ -165,9 +165,12 @@ export function CertificationsSection({ lang }: CertificationsSectionProps) {
                       >
                         <div className="relative aspect-[16/11] w-full overflow-hidden p-3">
                           <img
-                            src={cert.image}
+                            src={cert.cardImage ?? cert.image}
+                            width={480}
+                            height={330}
                             alt={`${cert.title} — ${cert.issuer} certificate awarded to Kacem Zaki`}
                             loading="lazy"
+                            decoding="async"
                             draggable={false}
                             className="pointer-events-none h-full w-full rounded-lg object-contain shadow-md transition-transform duration-500 select-none group-hover:scale-[1.03]"
                           />
@@ -407,6 +410,9 @@ export function CertificationsSection({ lang }: CertificationsSectionProps) {
               >
                 <img
                   src={activeCert.image}
+                  width={960}
+                  height={680}
+                  decoding="async"
                   alt={`${activeCert.title} — ${activeCert.issuer} certificate awarded to Kacem Zaki`}
                   draggable={false}
                   className="pointer-events-none mx-auto max-h-[58dvh] w-full rounded-lg object-contain select-none"

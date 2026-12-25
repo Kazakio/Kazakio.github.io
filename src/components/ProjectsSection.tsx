@@ -379,10 +379,13 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
                           }}
                         >
                           <img
-                            src={project.image}
+                            src={project.thumb ?? project.image}
+                            width={48}
+                            height={48}
                             alt=""
                             aria-hidden="true"
                             loading="lazy"
+                            decoding="async"
                             draggable={false}
                             className={`pointer-events-none h-full w-full select-none ${
                               isPnetLab ? 'object-contain p-0.5' : 'object-cover'
@@ -449,10 +452,13 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
                           }}
                         >
                           <img
-                            src={project.image}
+                            src={project.thumb ?? project.image}
+                            width={48}
+                            height={48}
                             alt=""
                             aria-hidden="true"
                             loading="lazy"
+                            decoding="async"
                             draggable={false}
                             className={`pointer-events-none h-full w-full select-none ${
                               isPnetLab ? 'object-contain p-0.5' : 'object-cover'
@@ -584,6 +590,10 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
                       >
                         <img
                           src={loaded.image}
+                          width={920}
+                          height={517}
+                          loading="lazy"
+                          decoding="async"
                           alt={
                             loaded.id === 'virtualized-soc-lab'
                               ? lang === 'en'

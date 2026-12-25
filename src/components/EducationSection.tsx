@@ -138,10 +138,10 @@ export function EducationSection({ lang }: EducationSectionProps) {
         {/* Technical Competitions & Campus Engagement Band */}
         <ScrollReveal delayMs={100}>
           <div className="mt-12 border-t pt-8" style={{ borderColor: 'var(--border-subtle)' }}>
-            <p className="mb-5 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em]" style={{ color: 'var(--signal-info)' }}>
+            <h3 className="mb-5 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em]" style={{ color: 'var(--signal-info)' }}>
               <Award className="h-3.5 w-3.5" />
               <span>{UI_COPY.education.activitiesHeading[lang]}</span>
-            </p>
+            </h3>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {ACTIVITIES.map((act) => (
                 <div

@@ -1,0 +1,41 @@
+# Kacem Zaki (Kazaki) — Networking, Systems & SOC Cybersecurity
+
+> Official portfolio of Kacem Zaki (Kazaki), Computer Networks & Security Bachelor (Bac+3) student at EURELEC Casablanca and Systems & Networks Intern at Soon Tech (Casablanca, Morocco). Specializing in Cisco switching, FortiGate firewalls, VLAN segmentation, Wazuh/ELK/TheHive SOC operations, and open-source defensive security tooling.
+
+## Core Portfolio Sections
+
+- [Overview & Optical Defense Path](https://kazakio.github.io/#overview): Profile summary, live Casablanca GMT telemetry, and engineering doctrine.
+- [Projects & Open-Source Security Tools](https://kazakio.github.io/#projects): 12 documented projects including 8 public GitHub repositories, plain-language impact summaries, architecture diagrams, and CLI excerpts.
+- [Interactive SOC Lab & IPv4 CIDR Tool](https://kazakio.github.io/#soc-lab): Multi-VLAN SOC simulator, real ARES IT SERVICES MAROC PNETLab topology capture, and Cisco wildcard/CIDR calculator.
+- [Professional Experience](https://kazakio.github.io/#experience): Systems & Networks internship at SOON TECH and Digital Infrastructure & SOC capstone internship at ARES IT SERVICES MAROC.
+- [Academic Formation & Degrees](https://kazakio.github.io/#education): Bachelor in Computer Networks & Security (EURELEC Casablanca, 2026–2027), DTS Digital Infrastructure Systems & Networks (CMC Rabat-Salé-Kénitra, 2024–2026), Scientific Baccalaureate (2023–2024).
+- [Verified Certifications & Badges](https://kazakio.github.io/#certifications): IBM, Google, Cisco Networking Academy, and DigiGirlz FSAC credentials with interactive high-resolution inspection and direct issuer verification links.
+- [Technical Capabilities](https://kazakio.github.io/#skills): Networking, SOC Security, Linux/Windows Systems Administration, Virtualization/Cloud, Scripting/Automation, and Field Operations.
+- [Field Runbooks & Technical References](https://kazakio.github.io/#runbooks): Documented Cisco Catalyst, Wazuh/Telegram, Field USB Kit, and Post-Quantum ML-KEM runbooks plus curated Medium & official vendor guides.
+- [Direct Contact](https://kazakio.github.io/#contact): Direct message form and verified public contact channels (`kacemzaaki@gmail.com`).
+
+## Open-Source GitHub Repositories
+
+- [netpath-diff](https://github.com/Kazakio/netpath-diff): Multi-hop Cisco IOS & FortiGate firewall reachability and policy diff engine.
+- [ja4-beacon](https://github.com/Kazakio/ja4-beacon): Pure-Python raw `.pcap` parser computing FoxIO JA4 TLS fingerprints and C2 beacon scores.
+- [mcp-guard](https://github.com/Kazakio/mcp-guard): Stdio JSON-RPC security proxy and SHA-256 tool schema pinner for Model Context Protocol servers.
+- [tunnel-audit](https://github.com/Kazakio/tunnel-audit): Read-only Windows & Linux VPN split-tunnel, IPv6 leak, and DNS leak verifier.
+- [pqc-cbom-netaudit](https://github.com/Kazakio/pqc-cbom-netaudit): NIST FIPS 203 ML-KEM Post-Quantum SSH, TLS, and Cisco IPsec CBOM auditor.
+- [soc-shield-triage](https://github.com/Kazakio/soc-shield-triage): Log-injection-hardened AI SOC alert correlator aligned with OWASP Agentic Security.
+- [network-security-labs](https://github.com/Kazakio/network-security-labs): Hardened Cisco Catalyst VLAN topologies, FortiGate ACLs, and SOC lab architectures.
+- [security-preflight-kit](https://github.com/Kazakio/security-preflight-kit): Automated pre-push secret scanner, Windows host auditor, and security automation kit.
+
+## Verified Credentials
+
+- [IBM — Computer Networks and Network Security (Coursera)](https://coursera.org/verify/J0JJ7N4XWQ0N): Credential ID `J0JJ7N4XWQ0N` (Oct 31, 2026).
+- [Google — AI Fundamentals (Coursera)](https://coursera.org/verify/4DFZVMJIQREM): Credential ID `4DFZVMJIQREM` (Oct 25, 2026).
+- [Google — Technical Support Fundamentals (Coursera)](https://coursera.org/verify/Q1QRW7WUUZ1O): Credential ID `Q1QRW7WUUZ1O` (Sep 2, 2026).
+- Cisco Networking Academy — Computer Hardware Basics (Verified Badge, Apr 18, 2025).
+- DigiGirlz FSAC — Hacking the Future: AI & Cybersecurity Workshop (Mar 9, 2025).
+
+## Profiles & Machine-Readable Endpoints
+
+- [GitHub Profile](https://github.com/Kazakio)
+- [LinkedIn Profile](https://linkedin.com/in/kacem-zaki)
+- [XML Sitemap](https://kazakio.github.io/sitemap.xml)
+- [RFC 9116 Security Contact](https://kazakio.github.io/.well-known/security.txt)

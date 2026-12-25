@@ -380,7 +380,9 @@ export function Hero({ lang, theme }: HeroProps) {
               >
                 <div className="relative aspect-[4/4.45] w-full overflow-hidden">
                   <img
-                    src="/images/kacem-zaki-silver.png"
+                    src="/images/kacem-zaki-silver.webp"
+                    srcSet="/images/kacem-zaki-silver-480.webp 480w, /images/kacem-zaki-silver.webp 720w"
+                    sizes="(max-width: 640px) 270px, 360px"
                     alt={
                       lang === 'en'
                         ? 'Kacem Zaki (Kazaki) — Networking, Systems Administration and SOC Cybersecurity specialist in Casablanca, Morocco'
@@ -389,6 +391,7 @@ export function Hero({ lang, theme }: HeroProps) {
                     width={360}
                     height={400}
                     fetchPriority="high"
+                    decoding="async"
                     draggable={false}
                     className="pointer-events-none h-full w-full object-cover object-top select-none transition-transform duration-700 hover:scale-[1.03]"
                   />

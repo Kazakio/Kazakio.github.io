@@ -1,17 +1,36 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { ArrowUp, Terminal } from 'lucide-react'
 import { Lang, PROFILE } from './data/portfolioData'
 import { StealthNav } from './components/StealthNav'
 import { Hero } from './components/Hero'
-import { ProjectsSection } from './components/ProjectsSection'
-import { SocTopologySimulator } from './components/SocTopologySimulator'
-import { ExperienceSection } from './components/ExperienceSection'
-import { EducationSection } from './components/EducationSection'
-import { CertificationsSection } from './components/CertificationsSection'
-import { SkillsMatrix } from './components/SkillsMatrix'
-import { FieldNotesSection } from './components/FieldNotesSection'
-import { ContactSection } from './components/ContactSection'
-import { ConsoleDrawer } from './components/ConsoleDrawer'
+
+const ProjectsSection = lazy(() =>
+  import('./components/ProjectsSection').then((m) => ({ default: m.ProjectsSection })),
+)
+const SocTopologySimulator = lazy(() =>
+  import('./components/SocTopologySimulator').then((m) => ({ default: m.SocTopologySimulator })),
+)
+const ExperienceSection = lazy(() =>
+  import('./components/ExperienceSection').then((m) => ({ default: m.ExperienceSection })),
+)
+const EducationSection = lazy(() =>
+  import('./components/EducationSection').then((m) => ({ default: m.EducationSection })),
+)
+const CertificationsSection = lazy(() =>
+  import('./components/CertificationsSection').then((m) => ({ default: m.CertificationsSection })),
+)
+const SkillsMatrix = lazy(() =>
+  import('./components/SkillsMatrix').then((m) => ({ default: m.SkillsMatrix })),
+)
+const FieldNotesSection = lazy(() =>
+  import('./components/FieldNotesSection').then((m) => ({ default: m.FieldNotesSection })),
+)
+const ContactSection = lazy(() =>
+  import('./components/ContactSection').then((m) => ({ default: m.ContactSection })),
+)
+const ConsoleDrawer = lazy(() =>
+  import('./components/ConsoleDrawer').then((m) => ({ default: m.ConsoleDrawer })),
+)
 
 const SECTION_IDS = [
   'overview',
@@ -143,6 +162,7 @@ export default function App() {
   }, [])
 
   useEffect(() => {
+    const observed = new Set<Element>()
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
@@ -155,12 +175,25 @@ export default function App() {
       { rootMargin: '-20% 0px -56% 0px', threshold: [0.05, 0.25, 0.5] },
     )
 
-    SECTION_IDS.forEach((id) => {
-      const el = document.getElementById(id)
-      if (el) observer.observe(el)
-    })
+    const attachSections = () => {
+      SECTION_IDS.forEach((id) => {
+        const el = document.getElementById(id)
+        if (el && !observed.has(el)) {
+          observed.add(el)
+          observer.observe(el)
+        }
+      })
+    }
 
-    return () => observer.disconnect()
+    attachSections()
+    const main = document.getElementById('main-content')
+    const mutation = new MutationObserver(attachSections)
+    if (main) mutation.observe(main, { childList: true, subtree: true })
+
+    return () => {
+      mutation.disconnect()
+      observer.disconnect()
+    }
   }, [])
 
   return (
@@ -184,14 +217,30 @@ export default function App() {
 
       <main id="main-content" className="no-print">
         <Hero lang={lang} theme={theme} />
-        <ProjectsSection lang={lang} />
-        <SocTopologySimulator lang={lang} />
-        <ExperienceSection lang={lang} />
-        <EducationSection lang={lang} />
-        <CertificationsSection lang={lang} />
-        <SkillsMatrix lang={lang} />
-        <FieldNotesSection lang={lang} />
-        <ContactSection lang={lang} />
+        <Suspense fallback={<div className="min-h-[620px]" aria-hidden="true" />}>
+          <ProjectsSection lang={lang} />
+        </Suspense>
+        <Suspense fallback={<div className="min-h-[540px]" aria-hidden="true" />}>
+          <SocTopologySimulator lang={lang} />
+        </Suspense>
+        <Suspense fallback={<div className="min-h-[420px]" aria-hidden="true" />}>
+          <ExperienceSection lang={lang} />
+        </Suspense>
+        <Suspense fallback={<div className="min-h-[420px]" aria-hidden="true" />}>
+          <EducationSection lang={lang} />
+        </Suspense>
+        <Suspense fallback={<div className="min-h-[540px]" aria-hidden="true" />}>
+          <CertificationsSection lang={lang} />
+        </Suspense>
+        <Suspense fallback={<div className="min-h-[480px]" aria-hidden="true" />}>
+          <SkillsMatrix lang={lang} />
+        </Suspense>
+        <Suspense fallback={<div className="min-h-[480px]" aria-hidden="true" />}>
+          <FieldNotesSection lang={lang} />
+        </Suspense>
+        <Suspense fallback={<div className="min-h-[460px]" aria-hidden="true" />}>
+          <ContactSection lang={lang} />
+        </Suspense>
       </main>
 
       <footer
@@ -244,13 +293,17 @@ export default function App() {
         </div>
       </footer>
 
-      <ConsoleDrawer
-        open={consoleOpen}
-        onClose={() => setConsoleOpen(false)}
-        lang={lang}
-        onSetLang={setLang}
-        onSetTheme={setTheme}
-      />
+      {consoleOpen && (
+        <Suspense fallback={null}>
+          <ConsoleDrawer
+            open={consoleOpen}
+            onClose={() => setConsoleOpen(false)}
+            lang={lang}
+            onSetLang={setLang}
+            onSetTheme={setTheme}
+          />
+        </Suspense>
+      )}
 
       {captureShield && (
         <div
