@@ -452,7 +452,7 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
               <div className="stealth-grid border-b px-4 py-4 sm:px-6" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-canvas)' }}>
                 {loaded.id === 'virtualized-soc-lab' && loaded.image ? (
                   <div className="space-y-2">
-                    <div className="overflow-hidden rounded-xl border" style={{ borderColor: 'var(--border-strong)', backgroundColor: '#1d2b34' }}>
+                    <div className="overflow-hidden rounded-xl border" style={{ borderColor: 'var(--border-strong)', backgroundColor: '#28353d' }}>
                       <img
                         src={loaded.image}
                         alt={

@@ -178,7 +178,7 @@ export function SocTopologySimulator({ lang }: SocTopologySimulatorProps) {
 
               <div
                 className="overflow-hidden rounded-2xl border p-2 sm:p-3"
-                style={{ borderColor: 'var(--border-strong)', backgroundColor: '#1d2b34' }}
+                style={{ borderColor: 'var(--border-strong)', backgroundColor: '#28353d' }}
               >
                 <img
                   src="/images/pnetlab-soc-topology.jpg"
