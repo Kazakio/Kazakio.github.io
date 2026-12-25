@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowUpRight, Check, CheckCircle2, Code2, Copy, Layers } from 'lucide-react'
+import { ArrowUpRight, CheckCircle2, Code2, Layers } from 'lucide-react'
 import { Lang, PROJECTS, ProjectCategory, UI_COPY } from '../data/portfolioData'
 
 interface ProjectsSectionProps {
@@ -246,7 +246,6 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
   const [filter, setFilter] = useState<FilterOption>('all')
   const [selectedId, setSelectedId] = useState<string>(PROJECTS[0].id)
   const [viewTab, setViewTab] = useState<'architecture' | 'code'>('architecture')
-  const [copiedCode, setCopiedCode] = useState(false)
 
   const filtered = (
     filter === 'all'
@@ -256,16 +255,6 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
         : PROJECTS.filter((project) => project.category === filter)
   ).sort((a, b) => a.indexNum.localeCompare(b.indexNum))
   const loaded = filtered.find((p) => p.id === selectedId) ?? filtered[0] ?? PROJECTS[0]
-
-  const handleCopySnippet = async (snippet: string) => {
-    try {
-      await navigator.clipboard.writeText(snippet)
-      setCopiedCode(true)
-      window.setTimeout(() => setCopiedCode(false), 1800)
-    } catch {
-      setCopiedCode(false)
-    }
-  }
 
   return (
     <section
@@ -358,7 +347,6 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
                   aria-selected={active}
                   onClick={() => {
                     setSelectedId(project.id)
-                    setCopiedCode(false)
                   }}
                   className="group relative flex w-full cursor-pointer items-start justify-between gap-3 px-4 py-3 text-left transition-colors"
                   style={{
@@ -511,23 +499,9 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
                       <span className="font-mono text-xs font-semibold" style={{ color: 'var(--accent)' }}>
                         {loaded.codeLabel}
                       </span>
-                      <button
-                        type="button"
-                        onClick={() => handleCopySnippet(loaded.codeSnippet)}
-                        className="btn-stealth inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-full px-3 font-mono text-[11px] font-medium"
-                      >
-                        {copiedCode ? (
-                          <>
-                            <Check className="h-3.5 w-3.5" style={{ color: 'var(--signal-ok)' }} />
-                            <span>{UI_COPY.contact.copied[lang]}</span>
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="h-3.5 w-3.5" />
-                            <span>{UI_COPY.contact.copy[lang]}</span>
-                          </>
-                        )}
-                      </button>
+                      <span className="font-mono text-[10px] uppercase tracking-wider" style={{ color: 'var(--ink-muted)' }}>
+                        {lang === 'en' ? 'Read-Only Excerpt' : 'Extrait Lecture Seule'}
+                      </span>
                     </div>
 
                     <pre

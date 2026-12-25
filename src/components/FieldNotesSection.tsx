@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowUpRight, Check, Copy } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { Lang, REFERENCE_ARTICLES, RUNBOOKS, UI_COPY } from '../data/portfolioData'
 
 interface FieldNotesSectionProps {
@@ -8,7 +8,6 @@ interface FieldNotesSectionProps {
 
 export function FieldNotesSection({ lang }: FieldNotesSectionProps) {
   const [selectedId, setSelectedId] = useState<string>(RUNBOOKS[0].id)
-  const [copiedCmdIdx, setCopiedCmdIdx] = useState<number | null>(null)
   const [refFilter, setRefFilter] = useState<'all' | 'medium' | 'docs'>('all')
 
   const activeRunbook = RUNBOOKS.find((rb) => rb.id === selectedId) ?? RUNBOOKS[0]
@@ -16,16 +15,6 @@ export function FieldNotesSection({ lang }: FieldNotesSectionProps) {
     refFilter === 'all'
       ? REFERENCE_ARTICLES
       : REFERENCE_ARTICLES.filter((a) => (a.kind ?? 'docs') === refFilter)
-
-  const handleCopyCommand = async (cmd: string, idx: number) => {
-    try {
-      await navigator.clipboard.writeText(cmd)
-      setCopiedCmdIdx(idx)
-      window.setTimeout(() => setCopiedCmdIdx(null), 1600)
-    } catch {
-      setCopiedCmdIdx(null)
-    }
-  }
 
   return (
     <section
@@ -60,7 +49,6 @@ export function FieldNotesSection({ lang }: FieldNotesSectionProps) {
                   aria-selected={active}
                   onClick={() => {
                     setSelectedId(rb.id)
-                    setCopiedCmdIdx(null)
                   }}
                   className="relative flex w-full cursor-pointer flex-col px-4 py-4 text-left transition-colors"
                   style={{
@@ -114,31 +102,12 @@ export function FieldNotesSection({ lang }: FieldNotesSectionProps) {
                     {sec.body[lang]}
                   </p>
                   {sec.command && (
-                    <div className="relative">
-                      <button
-                        type="button"
-                        onClick={() => handleCopyCommand(sec.command!, idx)}
-                        className="btn-stealth absolute top-2.5 right-2.5 inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 font-mono text-[10px] font-medium"
-                      >
-                        {copiedCmdIdx === idx ? (
-                          <>
-                            <Check className="h-3 w-3" style={{ color: 'var(--signal-ok)' }} />
-                            <span>{UI_COPY.contact.copied[lang]}</span>
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="h-3 w-3" />
-                            <span>{UI_COPY.contact.copy[lang]}</span>
-                          </>
-                        )}
-                      </button>
-                      <pre
-                        className="overflow-x-auto rounded-xl border p-4 pr-20 font-mono text-xs leading-relaxed"
-                        style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--border-subtle)', color: 'var(--ink-primary)' }}
-                      >
-                        <code>{sec.command}</code>
-                      </pre>
-                    </div>
+                    <pre
+                      className="overflow-x-auto rounded-xl border p-4 font-mono text-xs leading-relaxed"
+                      style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--border-subtle)', color: 'var(--ink-primary)' }}
+                    >
+                      <code>{sec.command}</code>
+                    </pre>
                   )}
                 </div>
               ))}

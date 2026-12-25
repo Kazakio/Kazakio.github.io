@@ -344,7 +344,8 @@ export function Hero({ lang, theme }: HeroProps) {
                     alt={PROFILE.name}
                     width={360}
                     height={400}
-                    className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
+                    draggable={false}
+                    className="pointer-events-none h-full w-full object-cover object-top select-none transition-transform duration-700 hover:scale-[1.03]"
                   />
                   {/* Smoked obsidian bottom vignette + specular liquid-chrome top rim */}
                   <div

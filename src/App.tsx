@@ -28,6 +28,7 @@ export default function App() {
   const [activeSection, setActiveSection] = useState<string>('overview')
   const [consoleOpen, setConsoleOpen] = useState(false)
   const [showTopBtn, setShowTopBtn] = useState(false)
+  const [captureShield, setCaptureShield] = useState(false)
 
   useEffect(() => {
     const onScroll = () => setShowTopBtn(window.scrollY > 520)
@@ -52,14 +53,68 @@ export default function App() {
   }, [theme])
 
   useEffect(() => {
+    const isEditable = (target: EventTarget | null) =>
+      target instanceof HTMLElement &&
+      (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)
+
+    let shieldTimer = 0
+    const triggerShield = () => {
+      setCaptureShield(true)
+      window.clearTimeout(shieldTimer)
+      shieldTimer = window.setTimeout(() => setCaptureShield(false), 1600)
+    }
+
     const handleKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
         setConsoleOpen((prev) => !prev)
+        return
+      }
+      if (e.key === 'PrintScreen') {
+        triggerShield()
+        return
+      }
+      if (!isEditable(e.target) && (e.ctrlKey || e.metaKey)) {
+        const key = e.key.toLowerCase()
+        if (key === 'c' || key === 'u' || key === 's' || key === 'p') {
+          e.preventDefault()
+          if (key === 'p' || key === 's') triggerShield()
+        }
       }
     }
+
+    const handleKeyUp = (e: KeyboardEvent) => {
+      if (e.key === 'PrintScreen') triggerShield()
+    }
+
+    const handleContextMenu = (e: MouseEvent) => {
+      if (!isEditable(e.target)) e.preventDefault()
+    }
+
+    const handleCopyOrCut = (e: ClipboardEvent) => {
+      if (!isEditable(e.target)) e.preventDefault()
+    }
+
+    const handleDragStart = (e: DragEvent) => {
+      if (!isEditable(e.target)) e.preventDefault()
+    }
+
     window.addEventListener('keydown', handleKey)
-    return () => window.removeEventListener('keydown', handleKey)
+    window.addEventListener('keyup', handleKeyUp)
+    document.addEventListener('contextmenu', handleContextMenu)
+    document.addEventListener('copy', handleCopyOrCut)
+    document.addEventListener('cut', handleCopyOrCut)
+    document.addEventListener('dragstart', handleDragStart)
+
+    return () => {
+      window.clearTimeout(shieldTimer)
+      window.removeEventListener('keydown', handleKey)
+      window.removeEventListener('keyup', handleKeyUp)
+      document.removeEventListener('contextmenu', handleContextMenu)
+      document.removeEventListener('copy', handleCopyOrCut)
+      document.removeEventListener('cut', handleCopyOrCut)
+      document.removeEventListener('dragstart', handleDragStart)
+    }
   }, [])
 
   useEffect(() => {
@@ -169,6 +224,28 @@ export default function App() {
         onSetLang={setLang}
         onSetTheme={setTheme}
       />
+
+      {captureShield && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-6 text-center backdrop-blur-2xl"
+        >
+          <div className="obsidian-glass max-w-md rounded-2xl px-7 py-6">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em]" style={{ color: 'var(--signal-ok)' }}>
+              Content Protection Active
+            </p>
+            <p className="font-display mt-2 text-lg font-bold" style={{ color: 'var(--ink-primary)' }}>
+              © 2026 Kacem Zaki (Kazaki)
+            </p>
+            <p className="mt-1.5 text-xs leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+              {lang === 'en'
+                ? 'Original portfolio design & media are protected. Reach out via email for collaborations.'
+                : 'Le design et les contenus de ce portfolio sont protégés. Contactez-moi par e-mail pour collaborer.'}
+            </p>
+          </div>
+        </div>
+      )}
 
       {showTopBtn && (
         <button
