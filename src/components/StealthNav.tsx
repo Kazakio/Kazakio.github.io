@@ -169,7 +169,7 @@ export function StealthNav({
 
           <a
             href="#contact"
-            className="btn-chrome inline-flex h-8 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[11px] font-bold whitespace-nowrap sm:h-9 sm:px-4 sm:text-xs"
+            className="btn-chrome hidden h-8 cursor-pointer items-center gap-1 rounded-full px-3 text-xs font-bold whitespace-nowrap min-[430px]:inline-flex sm:h-9 sm:px-4"
           >
             <span>{UI_COPY.nav.contact[lang]}</span>
             <ArrowUpRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
