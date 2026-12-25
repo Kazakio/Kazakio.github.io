@@ -9,6 +9,7 @@ import {
   UI_COPY,
 } from '../data/portfolioData'
 import { CidrCalculatorPanel } from './CidrCalculatorPanel'
+import { ScrollReveal } from './ScrollReveal'
 
 interface SocTopologySimulatorProps {
   lang: Lang
@@ -109,57 +110,60 @@ export function SocTopologySimulator({ lang }: SocTopologySimulatorProps) {
       style={{ borderColor: 'var(--border-subtle)' }}
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em]" style={{ color: 'var(--ink-muted)' }}>
-              {lang === 'en' ? '02 // Interactive Network & SOC Lab' : '02 // Lab Réseau & SOC Interactif'}
-            </p>
-            <h2 id="soc-lab-heading" className="font-display mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl" style={{ color: 'var(--ink-primary)' }}>
-              {UI_COPY.soc.title[lang]}
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--ink-secondary)' }}>
-              {UI_COPY.soc.subtitle[lang]}
-            </p>
-          </div>
+        <ScrollReveal>
+          <div className="mb-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em]" style={{ color: 'var(--signal-info)' }}>
+                {lang === 'en' ? '02 // Interactive Network & SOC Lab' : '02 // Lab Réseau & SOC Interactif'}
+              </p>
+              <h2 id="soc-lab-heading" className="font-display mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl" style={{ color: 'var(--ink-primary)' }}>
+                {UI_COPY.soc.title[lang]}
+              </h2>
+              <p className="mt-2.5 text-sm leading-[1.7] sm:text-base" style={{ color: 'var(--ink-secondary)' }}>
+                {UI_COPY.soc.subtitle[lang]}
+              </p>
+            </div>
 
-          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Lab mode">
-            <button
-              role="tab"
-              type="button"
-              aria-selected={labMode === 'topology'}
-              onClick={() => setLabMode('topology')}
-              className={`min-h-[40px] cursor-pointer rounded-full px-4 py-2 text-xs font-semibold ${
-                labMode === 'topology' ? 'btn-chrome' : 'btn-stealth'
-              }`}
-            >
-              {lang === 'en' ? 'Interactive SOC' : 'SOC Interactif'}
-            </button>
-            <button
-              role="tab"
-              type="button"
-              aria-selected={labMode === 'pnetlab'}
-              onClick={() => setLabMode('pnetlab')}
-              className={`min-h-[40px] cursor-pointer rounded-full px-4 py-2 text-xs font-semibold ${
-                labMode === 'pnetlab' ? 'btn-chrome' : 'btn-stealth'
-              }`}
-            >
-              {lang === 'en' ? 'Real PNETLab Capture' : 'Capture PNETLab Réelle'}
-            </button>
-            <button
-              role="tab"
-              type="button"
-              aria-selected={labMode === 'cidr'}
-              onClick={() => setLabMode('cidr')}
-              className={`min-h-[40px] cursor-pointer rounded-full px-4 py-2 text-xs font-semibold ${
-                labMode === 'cidr' ? 'btn-chrome' : 'btn-stealth'
-              }`}
-            >
-              {lang === 'en' ? 'IPv4 CIDR & Wildcard' : 'Calculateur CIDR'}
-            </button>
+            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Lab mode">
+              <button
+                role="tab"
+                type="button"
+                aria-selected={labMode === 'topology'}
+                onClick={() => setLabMode('topology')}
+                className={`min-h-[42px] cursor-pointer rounded-full px-4 py-2 text-xs font-semibold ${
+                  labMode === 'topology' ? 'btn-chrome' : 'btn-stealth'
+                }`}
+              >
+                {lang === 'en' ? 'Interactive SOC' : 'SOC Interactif'}
+              </button>
+              <button
+                role="tab"
+                type="button"
+                aria-selected={labMode === 'pnetlab'}
+                onClick={() => setLabMode('pnetlab')}
+                className={`min-h-[42px] cursor-pointer rounded-full px-4 py-2 text-xs font-semibold ${
+                  labMode === 'pnetlab' ? 'btn-chrome' : 'btn-stealth'
+                }`}
+              >
+                {lang === 'en' ? 'Real PNETLab Capture' : 'Capture PNETLab Réelle'}
+              </button>
+              <button
+                role="tab"
+                type="button"
+                aria-selected={labMode === 'cidr'}
+                onClick={() => setLabMode('cidr')}
+                className={`min-h-[42px] cursor-pointer rounded-full px-4 py-2 text-xs font-semibold ${
+                  labMode === 'cidr' ? 'btn-chrome' : 'btn-stealth'
+                }`}
+              >
+                {lang === 'en' ? 'IPv4 CIDR & Wildcard' : 'Calculateur CIDR'}
+              </button>
+            </div>
           </div>
-        </div>
+        </ScrollReveal>
 
-        <div className="obsidian-glass overflow-hidden rounded-2xl">
+        <ScrollReveal delayMs={70}>
+          <div key={labMode} className="obsidian-glass panel-swap overflow-hidden rounded-2xl">
           {labMode === 'cidr' ? (
             <CidrCalculatorPanel lang={lang} />
           ) : labMode === 'pnetlab' ? (
@@ -591,7 +595,8 @@ export function SocTopologySimulator({ lang }: SocTopologySimulatorProps) {
               </div>
             </>
           )}
-        </div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   )

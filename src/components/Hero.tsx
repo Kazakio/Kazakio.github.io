@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { ArrowDownRight, ArrowUpRight, Radio } from 'lucide-react'
 import { Lang, METHODOLOGY, PROFILE, UI_COPY } from '../data/portfolioData'
 import { ObsidianFiberStage } from './ObsidianFiberStage'
+import { ScrollReveal } from './ScrollReveal'
 
 interface HeroProps {
   lang: Lang
@@ -124,7 +125,7 @@ export function Hero({ lang, theme }: HeroProps) {
         <div className="mt-5 grid grid-cols-1 items-center gap-8 lg:mt-6 lg:grid-cols-12 lg:gap-10">
           {/* LEFT 7 COLS: Monumental Liquid-Chrome Typography + Live Unboxed Optical Bus + CTAs */}
           <div className="stealth-2 lg:col-span-7">
-            <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em]" style={{ color: 'var(--ink-muted)' }}>
+            <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em]" style={{ color: 'var(--signal-info)' }}>
               <Radio className="h-3.5 w-3.5" style={{ color: 'var(--signal-ok)' }} />
               <span>
                 {lang === 'en'
@@ -136,33 +137,71 @@ export function Hero({ lang, theme }: HeroProps) {
             <h1
               className="font-display mt-3 font-extrabold tracking-[-0.035em]"
               style={{
-                fontSize: 'clamp(2.1rem, 4.0vw, 3.65rem)',
-                lineHeight: 1.02,
+                fontSize: 'clamp(2.05rem, 3.85vw, 3.5rem)',
+                lineHeight: 1.04,
                 color: 'var(--ink-primary)',
               }}
             >
               {lang === 'en' ? (
                 <>
-                  Securing networks{' '}
+                  I build reliable networks{' '}
                   <span className="font-editorial text-chrome font-normal italic">
-                    &amp; autonomous SOC
+                    &amp; catch cyber threats
                   </span>{' '}
-                  defense.
+                  early.
                 </>
               ) : (
                 <>
-                  Sécuriser les réseaux{' '}
+                  Je bâtis des réseaux fiables{' '}
                   <span className="font-editorial text-chrome font-normal italic">
-                    &amp; la défense SOC
+                    &amp; stoppe les menaces
                   </span>{' '}
-                  autonome.
+                  tôt.
                 </>
               )}
             </h1>
 
-            <p className="mt-4 max-w-[60ch] text-sm leading-relaxed sm:text-[15px]" style={{ color: 'var(--ink-secondary)' }}>
+            <p className="mt-3.5 max-w-[60ch] text-sm leading-[1.7] sm:text-[15px]" style={{ color: 'var(--ink-secondary)' }}>
               {PROFILE.summary[lang]}
             </p>
+
+            {/* Plain-Language 3-Pillar Commercial Value Strip */}
+            <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
+              {[
+                {
+                  dot: 'var(--signal-info)',
+                  title: lang === 'en' ? 'Keep Teams Connected' : 'Réseaux Fluides & Isolés',
+                  sub: lang === 'en' ? 'Clean VLANs, routing & firewalls' : 'VLANs, routage & pare-feu',
+                },
+                {
+                  dot: 'var(--signal-ok)',
+                  title: lang === 'en' ? 'Spot Attacks Faster' : 'Détection SOC Rapide',
+                  sub: lang === 'en' ? 'SIEM alerts, Wazuh & AI triage' : 'Alertes SIEM, Wazuh & tri IA',
+                },
+                {
+                  dot: 'var(--accent)',
+                  title: lang === 'en' ? 'Automate & Document' : 'Automatiser & Documenter',
+                  sub: lang === 'en' ? 'Python tools & repeatable fixes' : 'Outils Python & fiches claires',
+                },
+              ].map((pillar) => (
+                <div
+                  key={pillar.title}
+                  className="rounded-xl border px-3 py-2 transition-colors"
+                  style={{
+                    borderColor: 'var(--border-subtle)',
+                    backgroundColor: 'var(--bg-surface)',
+                  }}
+                >
+                  <p className="flex items-center gap-1.5 text-xs font-bold" style={{ color: 'var(--ink-primary)' }}>
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: pillar.dot }} />
+                    <span>{pillar.title}</span>
+                  </p>
+                  <p className="mt-0.5 text-[11px] leading-snug" style={{ color: 'var(--ink-muted)' }}>
+                    {pillar.sub}
+                  </p>
+                </div>
+              ))}
+            </div>
 
             {/* LIVE UNBOXED OPTICAL-FIBER DEFENSE BUS (Smoked Obsidian Glass HUD, zero generic SaaS cards) */}
             <div
@@ -248,17 +287,18 @@ export function Hero({ lang, theme }: HeroProps) {
 
               {/* Active Node Telemetry Readout */}
               <div
-                className="mt-3 flex flex-col justify-between gap-2 border-t pt-2.5 sm:flex-row sm:items-center"
+                key={activeLayer.id}
+                className="panel-swap mt-3 flex flex-col justify-between gap-2 border-t pt-2.5 sm:flex-row sm:items-center"
                 style={{ borderColor: 'var(--border-subtle)' }}
               >
-                <p className="text-xs leading-relaxed sm:text-[13px]" style={{ color: 'var(--ink-secondary)' }}>
+                <p className="text-xs leading-[1.65] sm:text-[13px]" style={{ color: 'var(--ink-secondary)' }}>
                   <strong style={{ color: 'var(--ink-primary)' }}>{activeLayer.role}:</strong>{' '}
                   {activeLayer.note[lang]}
                 </p>
                 <a
                   href="#soc-lab"
                   className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] font-semibold uppercase tracking-wider hover:underline"
-                  style={{ color: 'var(--ink-primary)' }}
+                  style={{ color: 'var(--signal-info)' }}
                 >
                   <span>{lang === 'en' ? 'Full SOC Lab' : 'Lab SOC'}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -297,7 +337,7 @@ export function Hero({ lang, theme }: HeroProps) {
           </div>
 
           {/* RIGHT 5 COLS: Smoked-Glass Specular Arch Monolith + Shiny Silver-Grey Portrait */}
-          <figure className="stealth-3 relative mx-auto w-full max-w-[330px] sm:max-w-[360px] lg:col-span-5 lg:ml-auto lg:mr-0">
+          <figure className="stealth-3 relative mx-auto w-full max-w-[270px] sm:max-w-[340px] lg:col-span-5 lg:ml-auto lg:mr-0 lg:max-w-[360px]">
             {/* Subtle luminous silver aura directly behind arch */}
             <div
               aria-hidden="true"
@@ -405,37 +445,41 @@ export function Hero({ lang, theme }: HeroProps) {
         </div>
 
         {/* Editorial Philosophy Statement */}
-        <blockquote
-          className="font-editorial mt-12 max-w-4xl border-l pl-5 text-2xl leading-snug italic sm:text-[28px]"
-          style={{ borderColor: 'var(--border-chrome)', color: 'var(--ink-primary)' }}
-        >
-          “{PROFILE.philosophyQuote[lang]}”
-        </blockquote>
+        <ScrollReveal>
+          <blockquote
+            className="font-editorial mt-12 max-w-4xl border-l-2 pl-5 text-2xl leading-snug italic sm:text-[28px]"
+            style={{ borderColor: 'var(--signal-info)', color: 'var(--ink-primary)' }}
+          >
+            “{PROFILE.philosophyQuote[lang]}”
+          </blockquote>
+        </ScrollReveal>
 
         {/* 4-Step Laser-Ruled Engineering Doctrine */}
-        <ol
-          className="mt-10 grid grid-cols-1 gap-6 border-t pt-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8"
-          style={{ borderColor: 'var(--border-subtle)' }}
-        >
-          {METHODOLOGY.map((item) => (
-            <li key={item.step} className="flex flex-col">
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="font-mono text-xs font-semibold" style={{ color: 'var(--accent)' }}>
-                  {item.step}
-                </span>
-                <span className="font-mono text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-                  {item.artifact}
-                </span>
-              </div>
-              <h2 className="font-display mt-2 text-base font-bold" style={{ color: 'var(--ink-primary)' }}>
-                {item.title[lang]}
-              </h2>
-              <p className="mt-1.5 text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                {item.description[lang]}
-              </p>
-            </li>
-          ))}
-        </ol>
+        <ScrollReveal delayMs={80}>
+          <ol
+            className="mt-10 grid grid-cols-1 gap-6 border-t pt-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8"
+            style={{ borderColor: 'var(--border-subtle)' }}
+          >
+            {METHODOLOGY.map((item) => (
+              <li key={item.step} className="flex flex-col">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="font-mono text-xs font-semibold" style={{ color: 'var(--signal-info)' }}>
+                    {item.step}
+                  </span>
+                  <span className="font-mono text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+                    {item.artifact}
+                  </span>
+                </div>
+                <h2 className="font-display mt-2 text-base font-bold" style={{ color: 'var(--ink-primary)' }}>
+                  {item.title[lang]}
+                </h2>
+                <p className="mt-1.5 text-sm leading-[1.7]" style={{ color: 'var(--ink-secondary)' }}>
+                  {item.description[lang]}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </ScrollReveal>
       </div>
     </section>
   )

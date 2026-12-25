@@ -1,6 +1,7 @@
 import { FormEvent, useRef, useState } from 'react'
 import { ArrowUpRight, Check, Copy, Download, Mail } from 'lucide-react'
 import { Lang, PROFILE, UI_COPY } from '../data/portfolioData'
+import { ScrollReveal } from './ScrollReveal'
 
 interface ContactSectionProps {
   lang: Lang
@@ -165,34 +166,37 @@ export function ContactSection({ lang }: ContactSectionProps) {
   return (
     <section id="contact" aria-labelledby="contact-heading" className="scroll-mt-28 py-16 sm:py-22 lg:scroll-mt-20">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div className="mb-12 max-w-2xl">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em]" style={{ color: 'var(--ink-muted)' }}>
-            {lang === 'en' ? '06 // Direct Contact' : '06 // Contact Direct'}
-          </p>
-          <h2 id="contact-heading" className="font-display mt-2 text-3xl font-extrabold tracking-tight sm:text-5xl" style={{ color: 'var(--ink-primary)' }}>
-            {lang === 'en' ? (
-              <>
-                Let’s build{' '}
-                <span className="font-editorial text-chrome font-normal italic">
-                  resilient
-                </span>{' '}
-                networks.
-              </>
-            ) : (
-              <>
-                Construisons des réseaux{' '}
-                <span className="font-editorial text-chrome font-normal italic">
-                  résilients.
-                </span>
-              </>
-            )}
-          </h2>
-          <p className="mt-3 text-base leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-            {UI_COPY.contact.subtitle[lang]}
-          </p>
-        </div>
+        <ScrollReveal>
+          <div className="mb-12 max-w-2xl">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em]" style={{ color: 'var(--signal-info)' }}>
+              {lang === 'en' ? '06 // Direct Contact' : '06 // Contact Direct'}
+            </p>
+            <h2 id="contact-heading" className="font-display mt-2 text-3xl font-extrabold tracking-tight sm:text-5xl" style={{ color: 'var(--ink-primary)' }}>
+              {lang === 'en' ? (
+                <>
+                  Let’s build{' '}
+                  <span className="font-editorial text-chrome font-normal italic">
+                    resilient
+                  </span>{' '}
+                  networks.
+                </>
+              ) : (
+                <>
+                  Construisons des réseaux{' '}
+                  <span className="font-editorial text-chrome font-normal italic">
+                    résilients.
+                  </span>
+                </>
+              )}
+            </h2>
+            <p className="mt-3 text-base leading-[1.7]" style={{ color: 'var(--ink-secondary)' }}>
+              {UI_COPY.contact.subtitle[lang]}
+            </p>
+          </div>
+        </ScrollReveal>
 
-        <div className="grid grid-cols-1 gap-10 border-t pt-10 lg:grid-cols-12" style={{ borderColor: 'var(--border-subtle)' }}>
+        <ScrollReveal delayMs={70}>
+          <div className="grid grid-cols-1 gap-10 border-t pt-10 lg:grid-cols-12" style={{ borderColor: 'var(--border-subtle)' }}>
           {/* Direct Channels */}
           <div className="divide-y border-b lg:col-span-5" style={{ borderColor: 'var(--border-subtle)' }}>
             <div className="flex items-center justify-between gap-3 py-4 first:pt-0" style={{ borderColor: 'var(--border-subtle)' }}>
@@ -437,6 +441,7 @@ export function ContactSection({ lang }: ContactSectionProps) {
             )}
           </div>
         </div>
+        </ScrollReveal>
       </div>
     </section>
   )

@@ -30,6 +30,30 @@ export function StealthNav({
   onOpenConsole,
 }: StealthNavProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [scrollProgress, setScrollProgress] = useState(0)
+
+  useEffect(() => {
+    let rafId = 0
+    const updateProgress = () => {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
+      setScrollProgress(Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)))
+    }
+    const onScroll = () => {
+      if (rafId) return
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0
+        updateProgress()
+      })
+    }
+    updateProgress()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
 
   useEffect(() => {
     if (!mobileOpen) return
@@ -56,7 +80,7 @@ export function StealthNav({
             className="relative flex h-2.5 w-2.5 shrink-0 items-center justify-center"
           >
             <span
-              className="absolute inline-flex h-full w-full rounded-full opacity-40"
+              className="live-pulse absolute inline-flex h-full w-full rounded-full"
               style={{ backgroundColor: 'var(--signal-ok)' }}
             />
             <span
@@ -65,7 +89,7 @@ export function StealthNav({
             />
           </span>
           <span className="flex items-baseline gap-2">
-            <span className="font-display text-[15px] font-bold tracking-tight sm:text-base" style={{ color: 'var(--ink-primary)' }}>
+            <span className="font-display text-[14px] font-bold tracking-tight sm:text-base" style={{ color: 'var(--ink-primary)' }}>
               Kacem Zaki
             </span>
             <span className="font-editorial text-chrome hidden text-lg italic sm:inline">
@@ -145,10 +169,10 @@ export function StealthNav({
 
           <a
             href="#contact"
-            className="btn-chrome inline-flex h-8 cursor-pointer items-center gap-1 rounded-full px-3 text-xs font-bold whitespace-nowrap sm:h-9 sm:px-4"
+            className="btn-chrome inline-flex h-8 cursor-pointer items-center gap-1 rounded-full px-2.5 text-[11px] font-bold whitespace-nowrap sm:h-9 sm:px-4 sm:text-xs"
           >
             <span>{UI_COPY.nav.contact[lang]}</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
+            <ArrowUpRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
           </a>
 
           <button
@@ -239,6 +263,21 @@ export function StealthNav({
           </button>
         </nav>
       )}
+
+      {/* Subtle Live Reading Progress Hairline */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 bottom-0 left-0 h-[2px] overflow-hidden"
+        style={{ backgroundColor: 'transparent' }}
+      >
+        <div
+          className="h-full transition-[width] duration-150 ease-out"
+          style={{
+            width: `${scrollProgress}%`,
+            background: 'linear-gradient(90deg, var(--signal-info) 0%, var(--signal-ok) 100%)',
+          }}
+        />
+      </div>
     </header>
   )
 }

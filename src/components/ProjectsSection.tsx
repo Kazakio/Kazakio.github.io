@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { ArrowUpRight, CheckCircle2, Code2, Layers } from 'lucide-react'
+import { ArrowUpRight, CheckCircle2, Code2, Eye, Layers, Sparkles } from 'lucide-react'
 import { Lang, PROJECTS, ProjectCategory, UI_COPY } from '../data/portfolioData'
+import { ScrollReveal } from './ScrollReveal'
 
 interface ProjectsSectionProps {
   lang: Lang
@@ -245,7 +246,7 @@ function MonographDiagram({ id }: { id: (typeof PROJECTS)[number]['schematicId']
 export function ProjectsSection({ lang }: ProjectsSectionProps) {
   const [filter, setFilter] = useState<FilterOption>('all')
   const [selectedId, setSelectedId] = useState<string>(PROJECTS[0].id)
-  const [viewTab, setViewTab] = useState<'architecture' | 'code'>('architecture')
+  const [viewTab, setViewTab] = useState<'visual' | 'schematic' | 'code'>('visual')
 
   const filtered = (
     filter === 'all'
@@ -265,129 +266,235 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         {/* Stealth Editorial Section Header + Full-Width Single-Row Filter Pills */}
-        <div className="mb-10 flex flex-col gap-5">
-          <div className="max-w-3xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em]" style={{ color: 'var(--ink-muted)' }}>
-              {lang === 'en' ? '01 // Selected Works & Labs' : '01 // Projets & Laboratoires'}
-            </p>
-            <h2
-              id="projects-heading"
-              className="font-display mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl"
-              style={{ color: 'var(--ink-primary)' }}
-            >
-              {lang === 'en' ? (
-                <>
-                  Built in the lab,{' '}
-                  <span className="font-editorial text-chrome font-normal italic">
-                    proven in the field.
-                  </span>
-                </>
-              ) : (
-                <>
-                  Conçus en lab,{' '}
-                  <span className="font-editorial text-chrome font-normal italic">
-                    éprouvés sur le terrain.
-                  </span>
-                </>
-              )}
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--ink-secondary)' }}>
-              {UI_COPY.projects.subtitle[lang]}
-            </p>
-          </div>
+        <ScrollReveal>
+          <div className="mb-10 flex flex-col gap-5">
+            <div className="max-w-3xl">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em]" style={{ color: 'var(--signal-info)' }}>
+                {lang === 'en' ? '01 // Selected Works & Labs' : '01 // Projets & Laboratoires'}
+              </p>
+              <h2
+                id="projects-heading"
+                className="font-display mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl"
+                style={{ color: 'var(--ink-primary)' }}
+              >
+                {lang === 'en' ? (
+                  <>
+                    Built in the lab,{' '}
+                    <span className="font-editorial text-chrome font-normal italic">
+                      proven in the field.
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    Conçus en lab,{' '}
+                    <span className="font-editorial text-chrome font-normal italic">
+                      éprouvés sur le terrain.
+                    </span>
+                  </>
+                )}
+              </h2>
+              <p className="mt-2.5 text-sm leading-[1.7] sm:text-base" style={{ color: 'var(--ink-secondary)' }}>
+                {UI_COPY.projects.subtitle[lang]}
+              </p>
+            </div>
 
-          <div
-            role="tablist"
-            aria-label={lang === 'en' ? 'Filter projects by domain' : 'Filtrer les projets par domaine'}
-            className="flex flex-wrap items-center gap-2"
-          >
-            {FILTERS.map((item) => {
-              const active = filter === item.id
-              return (
-                <button
-                  key={item.id}
-                  role="tab"
-                  type="button"
-                  aria-selected={active}
-                  onClick={() => {
-                    setFilter(item.id)
-                    const nextList = (
-                      item.id === 'all'
-                        ? [...PROJECTS]
-                        : item.id === 'github'
-                          ? PROJECTS.filter((p) => Boolean(p.repoUrl))
-                          : PROJECTS.filter((p) => p.category === item.id)
-                    ).sort((a, b) => a.indexNum.localeCompare(b.indexNum))
-                    if (nextList[0] && !nextList.some((p) => p.id === selectedId)) {
-                      setSelectedId(nextList[0].id)
-                    }
-                  }}
-                  className={`min-h-[38px] cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold whitespace-nowrap ${
-                    active ? 'btn-chrome' : 'btn-stealth'
-                  }`}
-                >
-                  {item.label[lang]}
-                </button>
-              )
-            })}
+            <div
+              role="tablist"
+              aria-label={lang === 'en' ? 'Filter projects by domain' : 'Filtrer les projets par domaine'}
+              className="flex flex-wrap items-center gap-2"
+            >
+              {FILTERS.map((item) => {
+                const active = filter === item.id
+                return (
+                  <button
+                    key={item.id}
+                    role="tab"
+                    type="button"
+                    aria-selected={active}
+                    onClick={() => {
+                      setFilter(item.id)
+                      const nextList = (
+                        item.id === 'all'
+                          ? [...PROJECTS]
+                          : item.id === 'github'
+                            ? PROJECTS.filter((p) => Boolean(p.repoUrl))
+                            : PROJECTS.filter((p) => p.category === item.id)
+                      ).sort((a, b) => a.indexNum.localeCompare(b.indexNum))
+                      if (nextList[0] && !nextList.some((p) => p.id === selectedId)) {
+                        setSelectedId(nextList[0].id)
+                      }
+                    }}
+                    className={`min-h-[38px] cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold whitespace-nowrap ${
+                      active ? 'btn-chrome' : 'btn-stealth'
+                    }`}
+                  >
+                    {item.label[lang]}
+                  </button>
+                )
+              })}
+            </div>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Open-Canvas Interactive Dossier Split */}
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Left: Hairline-Ruled Stealth Index with Liquid-Chrome Active Beam */}
-          <div className="divide-y border-y lg:col-span-5" style={{ borderColor: 'var(--border-subtle)' }} role="listbox" aria-label="Engineering projects">
-            {filtered.map((project) => {
-              const active = project.id === loaded.id
-              return (
-                <button
-                  key={project.id}
-                  type="button"
-                  role="option"
-                  aria-selected={active}
-                  onClick={() => {
-                    setSelectedId(project.id)
-                  }}
-                  className="group relative flex w-full cursor-pointer items-start justify-between gap-3 px-4 py-3 text-left transition-colors"
-                  style={{
-                    borderColor: 'var(--border-subtle)',
-                    backgroundColor: active ? 'var(--accent-soft)' : 'transparent',
-                  }}
-                >
-                  {active && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-2 bottom-2 left-0 w-[2.5px] rounded-full"
-                      style={{ background: 'var(--chrome-grad)' }}
-                    />
-                  )}
-                  <div className="flex min-w-0 items-start gap-3">
-                    <span
-                      className="mt-0.5 font-mono text-xs font-semibold"
-                      style={{ color: active ? 'var(--ink-primary)' : 'var(--ink-muted)' }}
+        <ScrollReveal delayMs={70}>
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-10">
+            {/* Phone & Tablet Horizontal Snap-Scroll Visual Selector (< lg) */}
+            <div className="lg:hidden">
+              <div className="mb-2 flex items-center justify-between font-mono text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+                <span>
+                  {lang === 'en' ? 'Tap or swipe to inspect a project' : 'Touchez ou glissez pour explorer un projet'}
+                </span>
+                <span style={{ color: 'var(--signal-info)' }}>
+                  {loaded.indexNum} / {String(filtered.length).padStart(2, '0')}
+                </span>
+              </div>
+              <div
+                className="no-scrollbar flex snap-x snap-mandatory gap-2.5 overflow-x-auto pb-2"
+                role="listbox"
+                aria-label="Engineering projects carousel"
+              >
+                {filtered.map((project) => {
+                  const active = project.id === loaded.id
+                  const isPnetLab = project.id === 'virtualized-soc-lab'
+                  return (
+                    <button
+                      key={`mob-card-${project.id}`}
+                      type="button"
+                      role="option"
+                      aria-selected={active}
+                      onClick={() => setSelectedId(project.id)}
+                      className="flex w-[224px] shrink-0 snap-start cursor-pointer items-center gap-2.5 rounded-xl border p-2.5 text-left transition-all sm:w-[248px]"
+                      style={{
+                        borderColor: active ? 'var(--signal-info)' : 'var(--border-subtle)',
+                        backgroundColor: active ? 'var(--accent-soft)' : 'var(--bg-surface)',
+                      }}
                     >
-                      {project.indexNum}
-                    </span>
-                    <div className="min-w-0">
-                      <p
-                        className="font-display text-sm font-bold leading-snug transition-colors group-hover:text-[var(--ink-primary)] sm:text-[15px]"
-                        style={{ color: active ? 'var(--ink-primary)' : 'var(--ink-secondary)' }}
-                      >
-                        {project.title[lang]}
-                      </p>
-                      <p className="mt-0.5 truncate text-xs" style={{ color: 'var(--ink-muted)' }}>
-                        {project.context[lang]}
-                      </p>
-                    </div>
-                  </div>
+                      {project.image && (
+                        <div
+                          className="h-12 w-12 shrink-0 overflow-hidden rounded-lg border"
+                          style={{
+                            borderColor: active ? 'var(--signal-info)' : 'var(--border-subtle)',
+                            backgroundColor: isPnetLab ? '#28353d' : 'var(--bg-canvas)',
+                          }}
+                        >
+                          <img
+                            src={project.image}
+                            alt=""
+                            aria-hidden="true"
+                            loading="lazy"
+                            draggable={false}
+                            className={`pointer-events-none h-full w-full select-none ${
+                              isPnetLab ? 'object-contain p-0.5' : 'object-cover'
+                            }`}
+                          />
+                        </div>
+                      )}
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-1 font-mono text-[10px]">
+                          <span style={{ color: active ? 'var(--signal-info)' : 'var(--ink-muted)' }}>
+                            {project.indexNum}
+                          </span>
+                          {project.repoUrl && (
+                            <span style={{ color: 'var(--signal-ok)' }}>GitHub</span>
+                          )}
+                        </div>
+                        <p
+                          className="font-display mt-0.5 line-clamp-2 text-xs font-bold leading-snug"
+                          style={{ color: active ? 'var(--ink-primary)' : 'var(--ink-secondary)' }}
+                        >
+                          {project.title[lang]}
+                        </p>
+                      </div>
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
 
-                  <div className="flex shrink-0 flex-col items-end gap-1">
-                    <span className="font-mono text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-                      {formatProjectPeriod(project.period, lang)}
-                    </span>
+            {/* Desktop Visual Hairline-Ruled Index with Miniature Studio Thumbnails (lg+) */}
+            <div className="hidden divide-y border-y lg:col-span-5 lg:block" style={{ borderColor: 'var(--border-subtle)' }} role="listbox" aria-label="Engineering projects">
+              {filtered.map((project) => {
+                const active = project.id === loaded.id
+                const isPnetLab = project.id === 'virtualized-soc-lab'
+                return (
+                  <button
+                    key={project.id}
+                    type="button"
+                    role="option"
+                    aria-selected={active}
+                    onClick={() => {
+                      setSelectedId(project.id)
+                    }}
+                    className="group relative flex w-full cursor-pointer items-center justify-between gap-3 px-3.5 py-3 text-left transition-all duration-200"
+                    style={{
+                      borderColor: 'var(--border-subtle)',
+                      backgroundColor: active ? 'var(--accent-soft)' : 'transparent',
+                    }}
+                  >
+                    {active && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute top-2 bottom-2 left-0 w-[3px] rounded-full"
+                        style={{ background: 'linear-gradient(180deg, var(--signal-info), var(--signal-ok))' }}
+                      />
+                    )}
+                    <div className="flex min-w-0 items-center gap-3">
+                      {project.image ? (
+                        <div
+                          className="h-11 w-14 shrink-0 overflow-hidden rounded-lg border transition-transform duration-300 group-hover:scale-[1.03]"
+                          style={{
+                            borderColor: active ? 'var(--signal-info)' : 'var(--border-subtle)',
+                            backgroundColor: isPnetLab ? '#28353d' : 'var(--bg-canvas)',
+                          }}
+                        >
+                          <img
+                            src={project.image}
+                            alt=""
+                            aria-hidden="true"
+                            loading="lazy"
+                            draggable={false}
+                            className={`pointer-events-none h-full w-full select-none ${
+                              isPnetLab ? 'object-contain p-0.5' : 'object-cover'
+                            }`}
+                          />
+                        </div>
+                      ) : (
+                        <span
+                          className="font-mono text-xs font-semibold"
+                          style={{ color: active ? 'var(--signal-info)' : 'var(--ink-muted)' }}
+                        >
+                          {project.indexNum}
+                        </span>
+                      )}
+
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span
+                            className="font-mono text-[10.5px] font-semibold"
+                            style={{ color: active ? 'var(--signal-info)' : 'var(--ink-muted)' }}
+                          >
+                            {project.indexNum}
+                          </span>
+                          <span className="font-mono text-[10.5px]" style={{ color: 'var(--ink-muted)' }}>
+                            {formatProjectPeriod(project.period, lang)}
+                          </span>
+                        </div>
+                        <p
+                          className="font-display mt-0.5 text-sm font-bold leading-snug transition-colors group-hover:text-[var(--ink-primary)] sm:text-[15px]"
+                          style={{ color: active ? 'var(--ink-primary)' : 'var(--ink-secondary)' }}
+                        >
+                          {project.title[lang]}
+                        </p>
+                        <p className="mt-0.5 truncate text-xs" style={{ color: 'var(--ink-muted)' }}>
+                          {project.tagline[lang]}
+                        </p>
+                      </div>
+                    </div>
+
                     {project.repoUrl && (
                       <span
-                        className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[9.5px] font-semibold uppercase"
+                        className="inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 font-mono text-[9.5px] font-semibold uppercase"
                         style={{
                           borderColor: 'var(--border-strong)',
                           color: 'var(--signal-ok)',
@@ -397,183 +504,243 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
                         GitHub
                       </span>
                     )}
-                  </div>
-                </button>
-              )
-            })}
-          </div>
-
-          {/* Right: Smoked Obsidian Glass Technical Dossier Sheet */}
-          <div className="obsidian-glass flex flex-col justify-between overflow-hidden rounded-2xl lg:sticky lg:top-24 lg:col-span-7 lg:self-start">
-            <div>
-              {/* Sheet Header */}
-              <div
-                className="flex flex-wrap items-center justify-between gap-2 border-b px-5 py-3.5 sm:px-6"
-                style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface-2)' }}
-              >
-                <div className="flex items-center gap-2 font-mono text-xs">
-                  <span className="h-2 w-2 rounded-full" style={{ backgroundColor: 'var(--signal-ok)' }} />
-                  <span className="font-semibold" style={{ color: 'var(--accent)' }}>
-                    Dossier {loaded.indexNum}
-                  </span>
-                  <span style={{ color: 'var(--border-strong)' }}>/</span>
-                  <span style={{ color: 'var(--ink-secondary)' }}>{loaded.status[lang]}</span>
-                </div>
-
-                <div className="inline-flex rounded-full border p-0.5" style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--bg-surface)' }}>
-                  <button
-                    type="button"
-                    onClick={() => setViewTab('architecture')}
-                    className="inline-flex min-h-[30px] cursor-pointer items-center gap-1.5 rounded-full px-3 font-mono text-[11px] font-semibold"
-                    style={{
-                      backgroundColor: viewTab === 'architecture' ? 'var(--accent)' : 'transparent',
-                      color: viewTab === 'architecture' ? 'var(--accent-ink)' : 'var(--ink-secondary)',
-                    }}
-                  >
-                    <Layers className="h-3 w-3" />
-                    <span>{lang === 'en' ? 'Architecture' : 'Architecture'}</span>
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setViewTab('code')}
-                    className="inline-flex min-h-[30px] cursor-pointer items-center gap-1.5 rounded-full px-3 font-mono text-[11px] font-semibold"
-                    style={{
-                      backgroundColor: viewTab === 'code' ? 'var(--accent)' : 'transparent',
-                      color: viewTab === 'code' ? 'var(--accent-ink)' : 'var(--ink-secondary)',
-                    }}
-                  >
-                    <Code2 className="h-3 w-3" />
-                    <span>{loaded.codeLabel}</span>
-                  </button>
-                </div>
-              </div>
+                )
+              })}
+            </div>
 
-              {/* Clean Stealth Blueprint Schematic or Real PNETLab Lab Capture Banner */}
-              <div className="stealth-grid border-b px-4 py-4 sm:px-6" style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-canvas)' }}>
-                {loaded.id === 'virtualized-soc-lab' && loaded.image ? (
-                  <div className="space-y-2">
-                    <div className="overflow-hidden rounded-xl border" style={{ borderColor: 'var(--border-strong)', backgroundColor: '#28353d' }}>
-                      <img
-                        src={loaded.image}
-                        alt={
-                          lang === 'en'
-                            ? 'Real PNETLab 4-switch SOC topology built at ARES IT SERVICES MAROC'
-                            : 'Topologie PNETLab réelle à 4 switchs réalisée chez ARES IT SERVICES MAROC'
-                        }
-                        draggable={false}
-                        className="pointer-events-none mx-auto h-auto max-h-[260px] w-full object-contain select-none"
-                      />
-                    </div>
-                    <p className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px]" style={{ color: 'var(--ink-muted)' }}>
-                      <span>PNETLAB CAPTURE // FORTIGATE · DMZ · CORE · SOC · TEST</span>
-                      <span style={{ color: 'var(--signal-ok)' }}>ARES IT SERVICES MAROC (PFE)</span>
-                    </p>
+            {/* Right: Smoked Obsidian Glass Project Dossier Sheet */}
+            <div className="obsidian-glass flex flex-col justify-between overflow-hidden rounded-2xl lg:sticky lg:top-24 lg:col-span-7 lg:self-start">
+              <div>
+                {/* Sheet Header + 3-Mode View Switcher */}
+                <div
+                  className="flex flex-wrap items-center justify-between gap-2 border-b px-5 py-3.5 sm:px-6"
+                  style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface-2)' }}
+                >
+                  <div className="flex items-center gap-2 font-mono text-xs">
+                    <span className="live-pulse h-2 w-2 rounded-full" style={{ backgroundColor: 'var(--signal-ok)' }} />
+                    <span className="font-semibold" style={{ color: 'var(--signal-info)' }}>
+                      Dossier {loaded.indexNum}
+                    </span>
+                    <span style={{ color: 'var(--border-strong)' }}>/</span>
+                    <span style={{ color: 'var(--ink-secondary)' }}>{loaded.status[lang]}</span>
                   </div>
-                ) : (
-                  <MonographDiagram id={loaded.schematicId} />
-                )}
-              </div>
 
-              {/* Body */}
-              <div className="p-5 sm:p-7">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="font-display text-xl font-extrabold sm:text-2xl" style={{ color: 'var(--ink-primary)' }}>
-                    {loaded.title[lang]}
-                  </h3>
-                  <span className="font-mono text-xs" style={{ color: 'var(--ink-muted)' }}>
-                    {formatProjectPeriod(loaded.period, lang)}
-                  </span>
-                </div>
-
-                {viewTab === 'architecture' ? (
-                  <div className="mt-4 space-y-5">
-                    <p className="text-sm leading-relaxed sm:text-base" style={{ color: 'var(--ink-secondary)' }}>
-                      {loaded.description[lang]}
-                    </p>
-
-                    <div className="border-t pt-4" style={{ borderColor: 'var(--border-subtle)' }}>
-                      <p className="font-mono text-xs font-semibold uppercase" style={{ color: 'var(--accent)' }}>
-                        {UI_COPY.projects.architecture[lang]}
-                      </p>
-                      <p className="mt-1.5 text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                        {loaded.architectureNotes[lang]}
-                      </p>
-                    </div>
-
-                    <div className="border-t pt-4" style={{ borderColor: 'var(--border-subtle)' }}>
-                      <p className="font-mono text-xs font-semibold uppercase" style={{ color: 'var(--signal-ok)' }}>
-                        {UI_COPY.projects.outcomes[lang]}
-                      </p>
-                      <ul className="mt-2.5 space-y-2">
-                        {loaded.outcomes.map((outcome, idx) => (
-                          <li key={idx} className="flex items-start gap-2.5 text-sm leading-relaxed" style={{ color: 'var(--ink-primary)' }}>
-                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" style={{ color: 'var(--signal-ok)' }} />
-                            <span>{outcome[lang]}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="mt-4 space-y-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-semibold" style={{ color: 'var(--accent)' }}>
-                        {loaded.codeLabel}
-                      </span>
-                      <span className="font-mono text-[10px] uppercase tracking-wider" style={{ color: 'var(--ink-muted)' }}>
-                        {lang === 'en' ? 'Read-Only Excerpt' : 'Extrait Lecture Seule'}
-                      </span>
-                    </div>
-
-                    <pre
-                      className="overflow-x-auto rounded-xl border p-4 font-mono text-xs leading-relaxed"
+                  <div className="inline-flex max-w-full flex-wrap rounded-full border p-0.5" style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--bg-surface)' }}>
+                    <button
+                      type="button"
+                      onClick={() => setViewTab('visual')}
+                      className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-full px-3 font-mono text-[11px] font-semibold transition-colors"
                       style={{
-                        backgroundColor: 'var(--bg-canvas)',
-                        borderColor: 'var(--border-subtle)',
-                        color: 'var(--ink-primary)',
+                        backgroundColor: viewTab === 'visual' ? 'var(--accent)' : 'transparent',
+                        color: viewTab === 'visual' ? 'var(--accent-ink)' : 'var(--ink-secondary)',
                       }}
                     >
-                      <code>{loaded.codeSnippet}</code>
-                    </pre>
+                      <Eye className="h-3 w-3" />
+                      <span>{lang === 'en' ? 'Visual' : 'Visuel'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setViewTab('schematic')}
+                      className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-full px-3 font-mono text-[11px] font-semibold transition-colors"
+                      style={{
+                        backgroundColor: viewTab === 'schematic' ? 'var(--accent)' : 'transparent',
+                        color: viewTab === 'schematic' ? 'var(--accent-ink)' : 'var(--ink-secondary)',
+                      }}
+                    >
+                      <Layers className="h-3 w-3" />
+                      <span>{lang === 'en' ? 'Diagram' : 'Schéma'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setViewTab('code')}
+                      className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-full px-3 font-mono text-[11px] font-semibold transition-colors"
+                      style={{
+                        backgroundColor: viewTab === 'code' ? 'var(--accent)' : 'transparent',
+                        color: viewTab === 'code' ? 'var(--accent-ink)' : 'var(--ink-secondary)',
+                      }}
+                    >
+                      <Code2 className="h-3 w-3" />
+                      <span className="max-w-[96px] truncate sm:max-w-[120px]">{loaded.codeLabel}</span>
+                    </button>
                   </div>
+                </div>
+
+                {/* Top Visual Stage: Bespoke Studio Image / Real PNETLab Capture OR Clean Blueprint Schematic */}
+                <div
+                  key={`stage-${loaded.id}-${viewTab === 'schematic' ? 'schematic' : 'visual'}`}
+                  className="panel-swap stealth-grid border-b px-4 py-4 sm:px-6"
+                  style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-canvas)' }}
+                >
+                  {viewTab !== 'schematic' && loaded.image ? (
+                    <div className="space-y-2">
+                      <div
+                        className="relative overflow-hidden rounded-xl border"
+                        style={{
+                          borderColor: 'var(--border-strong)',
+                          backgroundColor: loaded.id === 'virtualized-soc-lab' ? '#28353d' : '#090b10',
+                        }}
+                      >
+                        <img
+                          src={loaded.image}
+                          alt={
+                            loaded.id === 'virtualized-soc-lab'
+                              ? lang === 'en'
+                                ? 'Real PNETLab 4-switch SOC topology built at ARES IT SERVICES MAROC'
+                                : 'Topologie PNETLab réelle à 4 switchs réalisée chez ARES IT SERVICES MAROC'
+                              : loaded.title[lang]
+                          }
+                          draggable={false}
+                          className={`pointer-events-none mx-auto w-full select-none ${
+                            loaded.id === 'virtualized-soc-lab'
+                              ? 'h-auto max-h-[255px] object-contain'
+                              : 'h-[205px] object-cover sm:h-[225px]'
+                          }`}
+                        />
+                        {loaded.id !== 'virtualized-soc-lab' && (
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0"
+                            style={{
+                              background:
+                                'linear-gradient(180deg, rgba(9,11,16,0.05) 0%, rgba(9,11,16,0) 48%, rgba(9,11,16,0.72) 100%)',
+                            }}
+                          />
+                        )}
+                        <div className="pointer-events-none absolute right-3 bottom-2.5 left-3 flex items-center justify-between gap-2">
+                          <span className="rounded-full border border-white/15 bg-black/60 px-2.5 py-0.5 font-mono text-[10px] font-medium text-white/90 backdrop-blur-md">
+                            {loaded.context[lang]}
+                          </span>
+                          <span className="rounded-full border border-white/15 bg-black/60 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#34d399] backdrop-blur-md">
+                            {formatProjectPeriod(loaded.period, lang)}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <MonographDiagram id={loaded.schematicId} />
+                  )}
+                </div>
+
+                {/* Body */}
+                <div key={`body-${loaded.id}-${viewTab}`} className="panel-swap p-5 sm:p-7">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="font-display text-xl font-extrabold sm:text-2xl" style={{ color: 'var(--ink-primary)' }}>
+                      {loaded.title[lang]}
+                    </h3>
+                    <span className="font-mono text-xs" style={{ color: 'var(--ink-muted)' }}>
+                      {formatProjectPeriod(loaded.period, lang)}
+                    </span>
+                  </div>
+
+                  {viewTab !== 'code' ? (
+                    <div className="mt-4 space-y-5">
+                      {/* Commercial / Plain-Language Impact Callout for Non-Technical & Hiring Readers */}
+                      {loaded.plainImpact && (
+                        <div className="impact-callout rounded-xl px-4 py-3.5">
+                          <p
+                            className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em]"
+                            style={{ color: 'var(--signal-info)' }}
+                          >
+                            <Sparkles className="h-3.5 w-3.5" style={{ color: 'var(--signal-ok)' }} />
+                            <span>
+                              {lang === 'en' ? 'In Plain Terms — What I Helped Build' : 'En Clair — Ce Que J’ai Contribué À Bâtir'}
+                            </span>
+                          </p>
+                          <p className="mt-1.5 text-sm leading-[1.7] font-medium sm:text-[15px]" style={{ color: 'var(--ink-primary)' }}>
+                            {loaded.plainImpact[lang]}
+                          </p>
+                        </div>
+                      )}
+
+                      <p className="text-sm leading-[1.75] sm:text-[15px]" style={{ color: 'var(--ink-secondary)' }}>
+                        {loaded.description[lang]}
+                      </p>
+
+                      <div className="border-t pt-4" style={{ borderColor: 'var(--border-subtle)' }}>
+                        <p className="font-mono text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--signal-info)' }}>
+                          {UI_COPY.projects.architecture[lang]}
+                        </p>
+                        <p className="mt-1.5 text-sm leading-[1.7]" style={{ color: 'var(--ink-secondary)' }}>
+                          {loaded.architectureNotes[lang]}
+                        </p>
+                      </div>
+
+                      <div className="border-t pt-4" style={{ borderColor: 'var(--border-subtle)' }}>
+                        <p className="font-mono text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--signal-ok)' }}>
+                          {UI_COPY.projects.outcomes[lang]}
+                        </p>
+                        <ul className="mt-2.5 space-y-2.5">
+                          {loaded.outcomes.map((outcome, idx) => (
+                            <li key={idx} className="flex items-start gap-2.5 text-sm leading-[1.65]" style={{ color: 'var(--ink-primary)' }}>
+                              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" style={{ color: 'var(--signal-ok)' }} />
+                              <span>{outcome[lang]}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="mt-4 space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-xs font-semibold" style={{ color: 'var(--signal-info)' }}>
+                          {loaded.codeLabel}
+                        </span>
+                        <span className="font-mono text-[10px] uppercase tracking-wider" style={{ color: 'var(--ink-muted)' }}>
+                          {lang === 'en' ? 'Read-Only Excerpt' : 'Extrait Lecture Seule'}
+                        </span>
+                      </div>
+
+                      <pre
+                        className="overflow-x-auto rounded-xl border p-4 font-mono text-xs leading-relaxed"
+                        style={{
+                          backgroundColor: 'var(--bg-canvas)',
+                          borderColor: 'var(--border-subtle)',
+                          color: 'var(--ink-primary)',
+                        }}
+                      >
+                        <code>{loaded.codeSnippet}</code>
+                      </pre>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Stack Tags & Live GitHub Repo Footer */}
+              <div
+                className="flex flex-wrap items-center justify-between gap-3 border-t px-5 py-3.5 sm:px-6"
+                style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface-2)' }}
+              >
+                <div className="flex flex-wrap gap-1.5">
+                  {loaded.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-full border px-2.5 py-0.5 font-mono text-[11px]"
+                      style={{
+                        backgroundColor: 'var(--bg-surface)',
+                        borderColor: 'var(--border-subtle)',
+                        color: 'var(--ink-secondary)',
+                      }}
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+                {loaded.repoUrl && (
+                  <a
+                    href={loaded.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-stealth inline-flex min-h-[32px] shrink-0 items-center gap-1 rounded-full px-3 font-mono text-[11px] font-semibold"
+                  >
+                    <span>{lang === 'en' ? 'GitHub Repo' : 'Dépôt GitHub'}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
                 )}
               </div>
             </div>
-
-            {/* Stack Tags & Live GitHub Repo Footer */}
-            <div
-              className="flex flex-wrap items-center justify-between gap-3 border-t px-5 py-3.5 sm:px-6"
-              style={{ borderColor: 'var(--border-subtle)', backgroundColor: 'var(--bg-surface-2)' }}
-            >
-              <div className="flex flex-wrap gap-1.5">
-                {loaded.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-full border px-2.5 py-0.5 font-mono text-[11px]"
-                    style={{
-                      backgroundColor: 'var(--bg-surface)',
-                      borderColor: 'var(--border-subtle)',
-                      color: 'var(--ink-secondary)',
-                    }}
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-              {loaded.repoUrl && (
-                <a
-                  href={loaded.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-stealth inline-flex min-h-[32px] shrink-0 items-center gap-1 rounded-full px-3 font-mono text-[11px] font-semibold"
-                >
-                  <span>{lang === 'en' ? 'GitHub Repo' : 'Dépôt GitHub'}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              )}
-            </div>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   )

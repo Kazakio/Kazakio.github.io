@@ -237,7 +237,7 @@ export function ConsoleDrawer({
       onClick={onClose}
     >
       <div
-        className="modal-enter obsidian-glass flex max-h-[84vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl"
+        className="modal-enter obsidian-glass flex max-h-[86dvh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div
@@ -308,7 +308,7 @@ export function ConsoleDrawer({
               key={cmd}
               type="button"
               onClick={() => executeCommand(cmd)}
-              className="min-h-[30px] cursor-pointer rounded-full border px-2.5 py-1 font-mono text-[11px] transition-colors hover:border-[#E4EAF5]"
+              className="min-h-[36px] cursor-pointer rounded-full border px-3 py-1 font-mono text-[11px] transition-colors hover:border-[#E4EAF5]"
               style={{
                 borderColor: 'rgba(228, 234, 245, 0.2)',
                 color: '#CFD6E3',
@@ -337,7 +337,7 @@ export function ConsoleDrawer({
             onChange={(e) => setInput(e.target.value)}
             placeholder="help"
             aria-label="Enter console command"
-            className="w-full bg-transparent text-xs focus:outline-none"
+            className="w-full bg-transparent text-base focus:outline-none sm:text-xs"
             style={{ color: '#F4F6FA' }}
           />
         </form>

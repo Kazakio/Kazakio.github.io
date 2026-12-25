@@ -46,6 +46,7 @@ export interface ProjectItem {
   status: BilingualText
   title: BilingualText
   tagline: BilingualText
+  plainImpact?: BilingualText
   description: BilingualText
   architectureNotes: BilingualText
   outcomes: BilingualText[]
@@ -200,8 +201,8 @@ export const PROFILE: ProfileData = {
     fr: 'Concevoir des réseaux segmentés, des systèmes durcis et des labs SOC observables.',
   },
   summary: {
-    en: 'Bachelor student in Computer Networks & Security at EURELEC Casablanca, DTS graduate in Digital Infrastructure (Systems & Networks, CMC), and current Systems & Networks intern at Soon Tech. From configuring Cisco Catalyst switches and FortiGate firewalls to building Wazuh + ELK SOC labs and open-source security tools, I focus on reliable infrastructure backed by repeatable documentation.',
-    fr: 'Étudiant en Bachelor Informatique Réseaux et Sécurité à EURELEC (Casablanca), titulaire d’un DTS en Infrastructure Digitale (option Systèmes et Réseaux, CMC) et actuellement stagiaire systèmes et réseaux chez Soon Tech. De la configuration de switchs Cisco Catalyst et pare-feu FortiGate aux laboratoires SOC Wazuh + ELK et outils sécurité open-source, je construis des infrastructures fiables appuyées par une documentation rigoureuse.',
+    en: 'I help organizations keep their IT networks fast, segmented, and protected from real cyber threats. Currently pursuing my Bachelor in Computer Networks & Security at EURELEC Casablanca while interning in Systems & Networks at Soon Tech, I turn complex firewall, Cisco, and SOC setups into reliable systems anyone on the team can operate.',
+    fr: 'J’aide les entreprises à garder leurs réseaux rapides, bien isolés et protégés face aux cybermenaces. En Bachelor Informatique Réseaux & Sécurité à EURELEC Casablanca et stagiaire Systèmes & Réseaux chez Soon Tech, je transforme des infrastructures complexes (Cisco, FortiGate, SOC) en systèmes fiables, clairs et documentés.',
   },
   philosophyQuote: {
     en: 'When facing a problem, I find a solution, apply it, and once validated, document it so it gets resolved even faster next time.',
@@ -540,6 +541,7 @@ export const PROJECTS: ProjectItem[] = [
     id: 'netpath-diff',
     indexNum: '01',
     featured: true,
+    image: '/images/work-firewall-path.jpg',
     category: 'networking',
     period: '2026',
     context: {
@@ -554,6 +556,10 @@ export const PROJECTS: ProjectItem[] = [
     tagline: {
       en: 'Offline Batfish-style L3 reachability prover catching newly exposed lateral paths before applying firewall edits.',
       fr: 'Traceur L3 hors ligne détectant toute nouvelle exposition latérale avant d’appliquer un changement pare-feu.',
+    },
+    plainImpact: {
+      en: 'Before an engineer edits a company firewall, I built this tool to automatically test every network path—catching accidental data exposures before they ever reach production.',
+      fr: 'Avant qu’un ingénieur ne modifie un pare-feu d’entreprise, cet outil vérifie automatiquement chaque chemin réseau pour empêcher toute ouverture accidentelle vers des serveurs sensibles.',
     },
     description: {
       en: 'Built a zero-dependency Python multi-hop reachability engine that parses folders of Cisco IOS and FortiGate configs, infers the L3 neighbor graph from interface subnets, traces flows via LPM + ACL/zone policies, and diffs before/after snapshots to catch newly exposed paths or broken flows.',
@@ -593,6 +599,7 @@ Changes: 1 total | 1 NEWLY EXPOSED | 0 BROKEN
     id: 'ja4-beacon',
     indexNum: '02',
     featured: true,
+    image: '/images/work-ja4-crypto.jpg',
     category: 'soc',
     period: '2026',
     context: {
@@ -607,6 +614,10 @@ Changes: 1 total | 1 NEWLY EXPOSED | 0 BROKEN
     tagline: {
       en: 'Raw binary .pcap reader extracting TLS ClientHello bytes, FoxIO JA4 fingerprints, and periodic encrypted C2 beacons without scapy or tshark.',
       fr: 'Lecteur binaire .pcap extrayant TLS ClientHello, empreintes FoxIO JA4 et balises C2 chiffrées sans scapy ni tshark.',
+    },
+    plainImpact: {
+      en: 'Even when malware hides inside encrypted HTTPS traffic, I developed a lightweight scanner that spots stealth attacker check-ins automatically—without needing costly security appliances.',
+      fr: 'Même lorsqu’un malware se cache dans du trafic HTTPS chiffré, j’ai développé un détecteur léger qui repère automatiquement ses communications récurrentes sans solution payante lourde.',
     },
     description: {
       en: 'Engineered a zero-dependency binary packet parser that reads classic .pcap captures (Ethernet, single/QinQ 802.1Q VLAN, Linux SLL, IPv4/IPv6, TCP/UDP), extracts TLS 1.3 ClientHello metadata into FoxIO JA4 fingerprints, and scores encrypted flows for periodic C2 beaconing.',
@@ -647,6 +658,7 @@ Packets parsed: 44 | TLS ClientHellos: 18 | Flows analyzed: 2
     id: 'mcp-guard',
     indexNum: '03',
     featured: true,
+    image: '/images/work-mcp-proxy.jpg',
     category: 'soc',
     period: '2026',
     context: {
@@ -661,6 +673,10 @@ Packets parsed: 44 | TLS ClientHellos: 18 | Flows analyzed: 2
     tagline: {
       en: 'Transparent local firewall for Model Context Protocol servers blocking silent schema rug-pulls, secret leaks, and response prompt injection.',
       fr: 'Pare-feu local transparent pour serveurs MCP bloquant les modifications silencieuses d’outils, fuites de secrets et injections.',
+    },
+    plainImpact: {
+      en: 'When teams connect AI assistants to company tools, I built a safety firewall that stops accidental password or key leaks and prevents third-party plugins from hijacking AI actions.',
+      fr: 'Lorsque des équipes connectent des assistants IA aux outils internes, ce pare-feu local bloque les fuites de mots de passe/clés et empêche tout plugin tiers de détourner l’IA.',
     },
     description: {
       en: 'Designed a zero-dependency stdio JSON-RPC proxy that sits between AI clients and third-party MCP servers to pin tool SHA-256 definitions, block outbound token/SSH-key leaks (DLP), sanitize adversarial prompt injection in tool responses, and write structured JSONL audit logs.',
@@ -701,6 +717,7 @@ mcp-guard manifest check :: server=lab-tools (2 tools)
     id: 'tunnel-audit',
     indexNum: '04',
     featured: true,
+    image: '/images/work-firewall-path.jpg',
     category: 'networking',
     period: '2026',
     context: {
@@ -715,6 +732,10 @@ mcp-guard manifest check :: server=lab-tools (2 tools)
     tagline: {
       en: 'Read-only OS routing-table LPM prover catching IPv6 bypasses, off-tunnel DNS leaks, split overrides, and MTU blackholes.',
       fr: 'Auditeur en lecture seule utilisant le routage LPM réel pour détecter les fuites IPv6, DNS hors tunnel et risques MTU.',
+    },
+    plainImpact: {
+      en: 'Turning a corporate VPN on doesn’t guarantee privacy—I built a safe one-command audit for Windows & Linux that verifies whether company traffic and DNS truly stay encrypted.',
+      fr: 'Activer un VPN d’entreprise ne suffit pas toujours : cet audit en lecture seule prouve sous Windows et Linux si tout le trafic et les requêtes DNS restent bien dans le tunnel.',
     },
     description: {
       en: 'Built a cross-platform read-only VPN posture verifier for Windows and Linux that reads live OS routing tables and DNS interface bindings, evaluates real longest-prefix-match (LPM) and metric tie-breakers, and proves where every IPv4/IPv6/DNS packet actually exits.',
@@ -755,6 +776,7 @@ Findings (3):
     id: 'pqc-cbom-netaudit',
     indexNum: '05',
     featured: true,
+    image: '/images/work-ja4-crypto.jpg',
     category: 'networking',
     period: '2026',
     context: {
@@ -769,6 +791,10 @@ Findings (3):
     tagline: {
       en: 'Zero-dependency NIST FIPS 203 ML-KEM / CNSA 2.0 network readiness auditor and CycloneDX 1.6 CBOM generator.',
       fr: 'Auditeur post-quantique NIST FIPS 203 ML-KEM / CNSA 2.0 sans dépendance et générateur CBOM CycloneDX 1.6.',
+    },
+    plainImpact: {
+      en: 'To help IT teams prepare for next-generation quantum encryption standards, I built a fast checker that grades SSH, HTTPS, and Cisco VPNs from A to F and outputs an audit-ready report.',
+      fr: 'Pour préparer les équipes IT aux nouveaux standards post-quantiques, j’ai créé un scanner qui note les accès SSH, HTTPS et VPN Cisco de A à F et génère un inventaire d’audit.',
     },
     description: {
       en: 'Engineered a pure-Python Post-Quantum Cryptography (PQC) readiness scanner that probes SSH handshakes on the wire, inspects TLS 1.3 endpoints, audits offline Cisco IOS / IPsec VPN configs for Harvest-Now-Decrypt-Later exposure, and exports spec-aligned CycloneDX 1.6 CBOM JSON.',
@@ -825,6 +851,10 @@ Score/Grade : 0/100 (Grade F)  |  Findings: 6
       en: 'Zero-dependency OWASP Agentic ASI01/ASI02 log firewall, MITRE ATT&CK kill-chain correlator, and blast-radius-safe playbooks.',
       fr: 'Pare-feu de journaux OWASP Agentic ASI01/ASI02 sans dépendance, corrélateur MITRE ATT&CK et playbooks sécurisés.',
     },
+    plainImpact: {
+      en: 'Security teams drown in noisy alerts—I built an automated triage filter that groups real attacks, stops hackers from tricking AI tools, and drafts safe fix steps for analyst approval.',
+      fr: 'Face aux milliers d’alertes quotidiennes, j’ai conçu un moteur qui regroupe les vraies attaques, bloque les pièges visant l’IA et prépare des actions de blocage sûres à valider.',
+    },
     description: {
       en: 'Built a zero-dependency Python SOC triage engine that neutralizes adversarial prompt injection inside raw SSH/HTTP/FortiGate/Wazuh logs before any LLM touches them, correlates multi-stage VLAN kill chains, and generates human-approved containment commands.',
       fr: 'Moteur de triage SOC Python sans dépendance neutralisant les injections de prompt adverses dans les journaux bruts avant analyse IA, corrélant les chaînes d’attaque inter-VLAN et générant des playbooks validés par l’analyste.',
@@ -880,6 +910,10 @@ Raw events ingested: 9  ->  Correlated incidents: 2 (alert compression: 9:2)
       en: '4-switch FortiGate + DMZ + Core + SOC + TEST PNETLab topology uniting Wazuh, ELK, TheHive, Zabbix, Grafana, Chatbot-IA, and Kali drills.',
       fr: 'Topologie PNETLab 4 switchs FortiGate + DMZ + Core + SOC + TEST : Wazuh, ELK, TheHive, Zabbix, Grafana, Chatbot-IA et tests Kali.',
     },
+    plainImpact: {
+      en: 'During my internship at ARES IT SERVICES MAROC, I designed and built a complete enterprise-style cyber defense lab from scratch that spots live attacks and alerts analysts immediately.',
+      fr: 'Durant mon stage PFE chez ARES IT SERVICES MAROC, j’ai conçu et déployé de zéro un véritable laboratoire SOC d’entreprise capable de détecter une attaque et d’alerter en temps réel.',
+    },
     description: {
       en: 'Architected and deployed a complete multi-switch Security Operations Center in PNETLab during my internship at ARES IT SERVICES MAROC (CMC Digital Infrastructure capstone). Segmented Internet, DMZ, Core, SOC, and TEST zones behind a FortiGate firewall and validated detection against Kali Linux attacks.',
       fr: 'Architecture et déploiement d’un laboratoire SOC multi-switch complet sous PNETLab lors de mon stage PFE chez ARES IT SERVICES MAROC (CMC). Segmentation Internet, DMZ, Core, SOC et TEST derrière un pare-feu FortiGate avec validation par simulations Kali Linux.',
@@ -923,6 +957,7 @@ def notify_soc_channel(bot_token: str, chat_id: str, event: dict) -> None:
     id: 'usb-field-kit',
     indexNum: '10',
     featured: true,
+    image: '/images/work-usb-kit.jpg',
     category: 'automation',
     period: '2026',
     context: {
@@ -937,6 +972,10 @@ def notify_soc_channel(bot_token: str, chat_id: str, event: dict) -> None:
     tagline: {
       en: 'Purpose-built two-drive technician kit for instant workstation recovery and Cisco/FortiGate console access.',
       fr: 'Double clé USB métier conçue pour le diagnostic poste, la réinstallation rapide et l’accès console réseau.',
+    },
+    plainImpact: {
+      en: 'When a client workstation or office switch goes offline without internet, I carry a custom two-USB emergency kit that lets me repair machines and configure network gear in minutes.',
+      fr: 'Quand un poste client ou un switch tombe en panne hors ligne, ce double kit USB d’urgence me permet de diagnostiquer, réinstaller et reprendre la main sur site en quelques minutes.',
     },
     description: {
       en: 'Built two complementary intervention drives used for fast troubleshooting on client workstations and network hardware without relying on internet availability.',
@@ -973,6 +1012,7 @@ USB-02 [FIRMWARE-CONSOLE]
   {
     id: 'cisco-network-lab',
     indexNum: '07',
+    image: '/images/work-soc-rack.jpg',
     category: 'networking',
     period: '2025 – 2026',
     context: {
@@ -987,6 +1027,10 @@ USB-02 [FIRMWARE-CONSOLE]
     tagline: {
       en: 'Multi-platform topologies and physical Catalyst 3750 switch hardening for CCST Networking readiness.',
       fr: 'Topologies multi-plateformes et durcissement de switch physique Catalyst 3750 en préparation du Cisco CCST.',
+    },
+    plainImpact: {
+      en: 'I built segmented Cisco office networks and automated Python security checks that verify switch hardening from 0/100 to 100/100—eliminating manual setup errors.',
+      fr: 'J’ai configuré des réseaux Cisco segmentés avec des scripts d’audit Python automatisés faisant passer la sécurité des switchs de 0/100 à 100/100 sans oubli manuel.',
     },
     description: {
       en: 'Built and maintained multi-segment network topologies across GNS3, EVE-NG, and PNETLab alongside real hardware configuration on a Cisco Catalyst 3750 via serial PuTTY console.',
@@ -1020,6 +1064,7 @@ Score  : 100/100  |  Grade: A  |  PASS: 19  FAIL: 0
   {
     id: 'ad-redteam-hardening',
     indexNum: '11',
+    image: '/images/work-ai-soc.jpg',
     category: 'systems',
     period: '2025 – 2026',
     context: {
@@ -1034,6 +1079,10 @@ Score  : 100/100  |  Grade: A  |  PASS: 19  FAIL: 0
     tagline: {
       en: 'Windows Server AD DS, DNS, DHCP, and GPO administration paired with Red Team attack-path testing.',
       fr: 'Administration Windows Server (AD DS, DNS, DHCP, GPO) couplée à l’analyse des chemins d’attaque Red Team.',
+    },
+    plainImpact: {
+      en: 'I managed corporate Windows user directories and competed in ethical Red Team exercises so I can lock down employee accounts and block privilege escalation.',
+      fr: 'J’ai administré des annuaires Windows d’entreprise et participé à une compétition Red Team éthique afin de mieux verrouiller les comptes et bloquer les élévations de privilèges.',
     },
     description: {
       en: 'Deployed Windows Server domain controllers with structured OUs, DNS, DHCP, and security-baseline GPOs, and competed in the CMC Active Directory Red Team event to understand privilege escalation paths from an attacker perspective.',
@@ -1066,6 +1115,7 @@ Search-ADAccount -AccountInactive -TimeSpan 90.00:00:00 -UsersOnly |
   {
     id: 'vmware-virtualization',
     indexNum: '12',
+    image: '/images/work-soc-rack.jpg',
     category: 'systems',
     period: '2025 – 2026',
     context: {
@@ -1080,6 +1130,10 @@ Search-ADAccount -AccountInactive -TimeSpan 90.00:00:00 -UsersOnly |
     tagline: {
       en: 'Hypervisor provisioning, iSCSI/NFS shared datastores, snapshot lifecycles, Docker, and Azure foundations.',
       fr: 'Provisionnement d’hyperviseurs, datastores iSCSI/NFS, gestion des snapshots, Docker et notions Azure.',
+    },
+    plainImpact: {
+      en: 'I built virtual server environments with instant snapshot recovery so engineering teams can safely test updates and security tools without risking live business systems.',
+      fr: 'J’ai mis en place des serveurs virtualisés avec points de restauration instantanés afin de tester les mises à jour et outils sécurité sans jamais impacter la production.',
     },
     description: {
       en: 'Built enterprise-style virtualization environments on VMware ESXi and vSphere Client with shared iSCSI/NFS datastores, clean snapshot rollbacks for safe security testing, and Dockerized utility services.',
@@ -1117,6 +1171,7 @@ networks:
   {
     id: 'ops-automation',
     indexNum: '08',
+    image: '/images/work-mcp-proxy.jpg',
     category: 'automation',
     period: '2025 – 2026',
     context: {
@@ -1125,12 +1180,16 @@ networks:
     },
     status: { en: 'Active Toolkit', fr: 'Boîte à Outils' },
     title: {
-      en: 'Python, PowerShell, Bash & n8n Ops Workflows',
-      fr: 'Scripts Python, PowerShell, Bash & Workflows n8n',
+      en: 'Security Preflight Kit & Ops Automation Workflows',
+      fr: 'Security Preflight Kit & Automatisation d’Exploitation',
     },
     tagline: {
-      en: 'Lightweight operational scripts and n8n automations that eliminate repetitive monitoring and support checks.',
-      fr: 'Scripts d’exploitation et workflows n8n pour automatiser la supervision, les alertes et le support.',
+      en: 'Automated pre-push secret gates, Windows host audits, and lightweight Python/PowerShell/n8n workflows.',
+      fr: 'Contrôles anti-fuites automatisés avant push, audits Windows et workflows Python/PowerShell/n8n.',
+    },
+    plainImpact: {
+      en: 'I help teams work faster and safer by automating repetitive checks—catching leaked secrets before code is shared and auditing Windows machines in seconds.',
+      fr: 'J’aide les équipes à gagner du temps en automatisant les contrôles répétitifs : blocage des secrets avant envoi de code et audit rapide des postes Windows.',
     },
     description: {
       en: 'Developed practical automation scripts across Python, PowerShell, and Bash — including Telegram SIEM alerting, scheduled notifications, network connectivity checks, and system resource loggers — complemented by n8n workflows.',
@@ -1762,8 +1821,8 @@ export const UI_COPY = {
   projects: {
     title: { en: 'Engineering Projects & Labs', fr: 'Projets & Laboratoires Techniques' },
     subtitle: {
-      en: 'Hands-on systems, network architecture, SOC detection, and field tooling — each documented with architecture notes and real configuration excerpts.',
-      fr: 'Projets concrets en réseaux, systèmes, supervision SOC et outils terrain — chacun documenté avec son architecture et ses extraits de configuration.',
+      en: 'Real tools and labs I built—each explained first in plain language for decision-makers, then backed by architecture diagrams and live code for engineers.',
+      fr: 'Des outils et labs concrets que j’ai construits : expliqués d’abord simplement pour les recruteurs, puis détaillés avec schémas et code pour les équipes techniques.',
     },
     all: { en: 'All', fr: 'Tous' },
     soc: { en: 'SOC & Security', fr: 'SOC & Sécurité' },
@@ -1776,10 +1835,10 @@ export const UI_COPY = {
     snippet: { en: 'Representative Config / Script', fr: 'Extrait de Configuration / Script' },
   },
   experience: {
-    title: { en: 'Experience, Education & Credentials', fr: 'Parcours, Formation & Certifications' },
+    title: { en: 'Where I’ve Contributed & Trained', fr: 'Parcours Terrain, Formation & Certifications' },
     subtitle: {
-      en: 'Field internships in Casablanca, academic progression from DTS to Bac+3 Bachelor, and verified certifications.',
-      fr: 'Stages terrain à Casablanca, progression académique du DTS au Bachelor Bac+3 et certifications vérifiées.',
+      en: 'Hands-on IT internships in Casablanca supporting real client networks, building SOC labs, and continuously earning industry credentials.',
+      fr: 'Stages terrain à Casablanca auprès d’entreprises réelles, conception de labs SOC et certifications reconnues.',
     },
     timelineHeading: { en: 'Career & Academic Timeline', fr: 'Expériences & Formation' },
     certsHeading: { en: 'Certifications', fr: 'Certifications' },
@@ -1788,10 +1847,10 @@ export const UI_COPY = {
     eduTag: { en: 'Education', fr: 'Formation' },
   },
   skills: {
-    title: { en: 'Technical Capability Matrix', fr: 'Matrice de Compétences Techniques' },
+    title: { en: 'How I Help Teams Succeed', fr: 'Mes Domaines d’Intervention' },
     subtitle: {
-      en: 'Organized by operational domain and practical context — field internships, lab engineering, and automation tooling.',
-      fr: 'Classées par domaine opérationnel et contexte d’utilisation : interventions terrain, laboratoires et automatisation.',
+      en: 'Clear view of what I handle day-to-day—from keeping client offices connected to building automated security checks and SOC labs.',
+      fr: 'Vue claire de ce que je maîtrise au quotidien : réseaux d’entreprise, sécurité défensive, serveurs et automatisation.',
     },
     filterAll: { en: 'All contexts', fr: 'Tous contextes' },
     production: { en: 'Field / Internship', fr: 'Terrain / Stage' },
@@ -1811,10 +1870,10 @@ export const UI_COPY = {
     openExternal: { en: 'Open docs', fr: 'Ouvrir' },
   },
   contact: {
-    title: { en: 'Start a Conversation', fr: 'Prendre Contact' },
+    title: { en: 'Let’s Work Together', fr: 'Travaillons Ensemble' },
     subtitle: {
-      en: 'Open to networking, systems administration, and junior SOC opportunities, technical collaborations, and security projects.',
-      fr: 'Ouvert aux opportunités en réseaux, administration systèmes et SOC junior, ainsi qu’aux collaborations techniques.',
+      en: 'Looking for a dedicated Network, Systems, or Junior SOC team member who documents clearly and ships real solutions? Send me a message below.',
+      fr: 'Vous recherchez un profil Réseaux, Systèmes ou SOC Junior autonome, rigoureux et orienté résultats ? Envoyez-moi un message ci-dessous.',
     },
     copy: { en: 'Copy', fr: 'Copier' },
     copied: { en: 'Copied', fr: 'Copié' },

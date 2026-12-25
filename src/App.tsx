@@ -48,7 +48,7 @@ export default function App() {
     document.documentElement.classList.toggle('light', theme === 'light')
     const metaTheme = document.querySelector('meta[name="theme-color"]')
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#050608' : '#F2F4F7')
+      metaTheme.setAttribute('content', theme === 'dark' ? '#090B10' : '#F4F6FA')
     }
   }, [theme])
 
@@ -252,7 +252,7 @@ export default function App() {
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label={lang === 'en' ? 'Back to top' : 'Retour en haut'}
-          className="btn-stealth no-print fixed right-4 bottom-5 z-30 inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full px-3.5 font-mono text-xs font-semibold shadow-lg sm:right-6 sm:bottom-6"
+          className="btn-stealth no-print fixed right-4 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-30 inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-full px-3.5 font-mono text-xs font-semibold shadow-lg sm:right-6 sm:bottom-6 sm:h-10"
         >
           <ArrowUp className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
           <span className="hidden sm:inline">{lang === 'en' ? 'Top' : 'Haut'}</span>

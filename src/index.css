@@ -8,65 +8,68 @@
 }
 
 /* ==========================================================================
-   KACEM ZAKI (KAZAKI) — V5: OBSIDIAN & LIQUID SILVER STEALTH
-   Default: Deep Matte Obsidian (#050608) + Liquid Chrome Silver (#E2E8F4)
-   Toggle : Gallery Brushed Platinum (#F2F4F7) + Pure Obsidian (#07090D)
+   KACEM ZAKI (KAZAKI) — V5.2: EYE-RESTING OBSIDIAN VELVET & LIQUID SILVER
+   Balanced contrast for effortless reading + subtle cyan/emerald optical accents
    ========================================================================== */
 :root,
 html.dark {
   color-scheme: dark;
-  --bg-canvas: #050608;
-  --bg-surface: #0b0d12;
-  --bg-surface-2: #11151e;
-  --glass-bg: rgba(13, 16, 23, 0.72);
-  --glass-bg-strong: rgba(17, 21, 30, 0.88);
-  --ink-primary: #f4f6fa;
-  --ink-secondary: #a8b2c4;
-  --ink-muted: #768298;
-  --accent: #e4eaf5;
-  --accent-dim: #aeb8cc;
-  --accent-ink: #050608;
-  --accent-soft: rgba(228, 234, 245, 0.08);
-  --border-subtle: rgba(228, 234, 245, 0.09);
-  --border-strong: rgba(228, 234, 245, 0.22);
-  --border-chrome: rgba(255, 255, 255, 0.34);
+  --bg-canvas: #090b10;
+  --bg-surface: #0f131b;
+  --bg-surface-2: #151a25;
+  --glass-bg: rgba(15, 19, 27, 0.78);
+  --glass-bg-strong: rgba(13, 16, 24, 0.90);
+  --ink-primary: #edf1f8;
+  --ink-secondary: #b7c2d6;
+  --ink-muted: #8492aa;
+  --accent: #e4ebf6;
+  --accent-dim: #b4c0d4;
+  --accent-ink: #090b10;
+  --accent-soft: rgba(228, 235, 246, 0.085);
+  --border-subtle: rgba(228, 235, 246, 0.095);
+  --border-strong: rgba(228, 235, 246, 0.20);
+  --border-chrome: rgba(255, 255, 255, 0.30);
   --signal-ok: #34d399;
-  --signal-ok-soft: rgba(52, 211, 153, 0.13);
+  --signal-ok-soft: rgba(52, 211, 153, 0.11);
+  --signal-info: #38bdf8;
+  --signal-info-soft: rgba(56, 189, 248, 0.10);
   --signal-warn: #fbbf24;
   --signal-crit: #fb7185;
-  --fiber-beam: #bae6fd;
-  --grid-line: rgba(228, 234, 245, 0.036);
-  --shadow-obsidian: 0 28px 64px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.11);
-  --chrome-grad: linear-gradient(118deg, #ffffff 0%, #d4dce9 44%, #8d99ae 82%, #f4f7fc 100%);
-  --btn-chrome-bg: linear-gradient(135deg, #ffffff 0%, #d9e0ec 52%, #b8c2d4 100%);
+  --fiber-beam: #7dd3fc;
+  --grid-line: rgba(228, 235, 246, 0.032);
+  --shadow-obsidian: 0 26px 58px -24px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --chrome-grad: linear-gradient(118deg, #ffffff 0%, #d8e4f5 42%, #8dd3f5 76%, #eef4fc 100%);
+  --btn-chrome-bg: linear-gradient(135deg, #f8fbff 0%, #dbe4f2 55%, #c1cfe2 100%);
 }
 
 html.light {
   color-scheme: light;
-  --bg-canvas: #f2f4f7;
+  --bg-canvas: #f4f6fa;
   --bg-surface: #ffffff;
-  --bg-surface-2: #e9edf3;
-  --glass-bg: rgba(255, 255, 255, 0.82);
-  --glass-bg-strong: rgba(255, 255, 255, 0.94);
-  --ink-primary: #07090d;
-  --ink-secondary: #374151;
-  --ink-muted: #5b6577;
-  --accent: #0c111a;
+  --bg-surface-2: #eaeff6;
+  --glass-bg: rgba(255, 255, 255, 0.86);
+  --glass-bg-strong: rgba(255, 255, 255, 0.95);
+  --ink-primary: #0f172a;
+  --ink-secondary: #3b475c;
+  --ink-muted: #617087;
+  --accent: #0f172a;
   --accent-dim: #334155;
   --accent-ink: #f8fafc;
-  --accent-soft: rgba(12, 17, 26, 0.06);
-  --border-subtle: rgba(12, 17, 26, 0.10);
-  --border-strong: rgba(12, 17, 26, 0.24);
-  --border-chrome: rgba(12, 17, 26, 0.42);
+  --accent-soft: rgba(15, 23, 42, 0.06);
+  --border-subtle: rgba(15, 23, 42, 0.095);
+  --border-strong: rgba(15, 23, 42, 0.22);
+  --border-chrome: rgba(15, 23, 42, 0.36);
   --signal-ok: #059669;
-  --signal-ok-soft: rgba(5, 150, 105, 0.10);
+  --signal-ok-soft: rgba(5, 150, 105, 0.09);
+  --signal-info: #0284c7;
+  --signal-info-soft: rgba(2, 132, 199, 0.08);
   --signal-warn: #b45309;
   --signal-crit: #be123c;
-  --fiber-beam: #0f172a;
-  --grid-line: rgba(12, 17, 26, 0.045);
-  --shadow-obsidian: 0 24px 52px -24px rgba(7, 9, 13, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --chrome-grad: linear-gradient(118deg, #07090d 0%, #3d485c 48%, #0f172a 100%);
-  --btn-chrome-bg: linear-gradient(135deg, #161c28 0%, #07090d 100%);
+  --fiber-beam: #0284c7;
+  --grid-line: rgba(15, 23, 42, 0.04);
+  --shadow-obsidian: 0 22px 48px -24px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --chrome-grad: linear-gradient(118deg, #0f172a 0%, #1e40af 52%, #047857 100%);
+  --btn-chrome-bg: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
 }
 
 @layer base {
@@ -77,18 +80,27 @@ html.light {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    overscroll-behavior-x: none;
   }
 
   body {
     margin: 0;
     min-height: 100vh;
+    min-height: 100dvh;
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
     overflow-x: hidden;
+    overscroll-behavior-x: none;
     user-select: none;
     -webkit-user-select: none;
     -webkit-touch-callout: none;
-    transition: background-color 220ms ease, color 220ms ease;
+    transition: background-color 240ms ease, color 240ms ease;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
 
   input,
@@ -109,12 +121,11 @@ html.light {
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--signal-info);
     outline-offset: 2px;
   }
 }
 
-/* Display & Editorial Typography */
 .font-display {
   font-family: var(--font-display);
 }
@@ -123,7 +134,7 @@ html.light {
   font-family: var(--font-editorial);
 }
 
-/* Shimmering Liquid Chrome Metallic Text */
+/* Soft Shimmering Liquid-Chrome & Ice-Silver Text */
 .text-chrome {
   background: var(--chrome-grad);
   -webkit-background-clip: text;
@@ -131,7 +142,7 @@ html.light {
   color: transparent;
 }
 
-/* Stealth Architectural Optical Grid */
+/* Eye-Resting Architectural Optical Grid */
 .stealth-grid {
   background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
@@ -139,62 +150,96 @@ html.light {
   background-size: 56px 56px;
 }
 
-/* Ambient Smoked-Obsidian Radial Aura */
+/* Soft Calm Atmospheric Aura */
 .obsidian-aura {
   background:
-    radial-gradient(62% 48% at 74% 18%, rgba(228, 234, 245, 0.085) 0%, transparent 68%),
-    radial-gradient(45% 42% at 18% 72%, rgba(186, 230, 253, 0.045) 0%, transparent 65%);
+    radial-gradient(60% 46% at 76% 18%, rgba(56, 189, 248, 0.085) 0%, transparent 66%),
+    radial-gradient(48% 42% at 16% 74%, rgba(52, 211, 153, 0.065) 0%, transparent 64%);
 }
 
 html.light .obsidian-aura {
   background:
-    radial-gradient(60% 48% at 74% 16%, rgba(15, 23, 42, 0.045) 0%, transparent 70%),
-    radial-gradient(45% 42% at 18% 72%, rgba(15, 23, 42, 0.03) 0%, transparent 65%);
+    radial-gradient(60% 46% at 76% 16%, rgba(2, 132, 199, 0.06) 0%, transparent 68%),
+    radial-gradient(48% 42% at 16% 74%, rgba(5, 150, 105, 0.05) 0%, transparent 64%);
 }
 
 @layer components {
-  /* Smoked Obsidian Glass Monolith Surface */
   .obsidian-glass {
     background: var(--glass-bg);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     border: 1px solid var(--border-subtle);
     box-shadow: var(--shadow-obsidian);
+    transition: border-color 220ms ease, box-shadow 240ms ease, transform 220ms ease;
   }
 
-  /* Liquid Chrome Primary Button */
+  .impact-callout {
+    background: linear-gradient(120deg, var(--signal-info-soft) 0%, var(--signal-ok-soft) 100%);
+    border: 1px solid var(--border-strong);
+  }
+
   .btn-chrome {
     background: var(--btn-chrome-bg);
     color: var(--accent-ink);
     border: 1px solid var(--border-chrome);
-    box-shadow: 0 10px 28px -10px rgba(228, 234, 245, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.65);
-    transition: transform 160ms ease, filter 160ms ease, box-shadow 180ms ease;
+    box-shadow: 0 10px 26px -10px rgba(186, 230, 253, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), filter 160ms ease, box-shadow 200ms ease;
   }
 
   .btn-chrome:hover {
-    transform: translateY(-1px);
-    filter: brightness(1.06);
-    box-shadow: 0 14px 34px -10px rgba(228, 234, 245, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+    box-shadow: 0 16px 32px -12px rgba(125, 211, 252, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.85);
   }
 
   html.light .btn-chrome {
-    box-shadow: 0 12px 26px -10px rgba(7, 9, 13, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    box-shadow: 0 12px 26px -10px rgba(15, 23, 42, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.20);
   }
 
-  /* Smoked Hairline Glass Button */
   .btn-stealth {
     background: var(--glass-bg);
     backdrop-filter: blur(12px);
     color: var(--ink-primary);
     border: 1px solid var(--border-strong);
-    transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+    transition: border-color 180ms ease, background-color 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .btn-stealth:hover {
-    border-color: var(--accent);
+    border-color: var(--signal-info);
     background: var(--accent-soft);
     transform: translateY(-1px);
   }
+}
+
+/* Scroll-Triggered Smooth Entrance Choreography */
+.reveal-block {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Smooth Tab Content Crossfade */
+@keyframes panelFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel-swap {
+  animation: panelFade 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Optical Fiber Packet Animations */
@@ -237,11 +282,11 @@ html.light .obsidian-aura {
 }
 
 .stealth-2 {
-  animation: stealthRise 640ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+  animation: stealthRise 640ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
 }
 
 .stealth-3 {
-  animation: stealthRise 720ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both;
+  animation: stealthRise 720ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
 }
 
 @keyframes modalRise {
@@ -256,7 +301,7 @@ html.light .obsidian-aura {
 }
 
 .modal-enter {
-  animation: modalRise 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: modalRise 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes radarSpin {
@@ -269,25 +314,48 @@ html.light .obsidian-aura {
 }
 
 .arch-orbit {
-  animation: radarSpin 38s linear infinite;
+  animation: radarSpin 42s linear infinite;
   transform-origin: center;
+}
+
+@keyframes softPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.35);
+  }
+}
+
+.live-pulse {
+  animation: softPulse 2.6s ease-in-out infinite;
 }
 
 .no-scrollbar {
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .reveal-block {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .panel-swap,
   .signal-edge,
   .signal-edge-fast,
   .stealth-1,
   .stealth-2,
   .stealth-3,
   .modal-enter,
-  .arch-orbit {
+  .arch-orbit,
+  .live-pulse {
     animation: none !important;
   }
 }
