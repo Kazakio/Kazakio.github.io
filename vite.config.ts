@@ -34,11 +34,40 @@ function productionCspPlugin(): Plugin {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), productionCspPlugin()],
-  esbuild: {
-    drop: ['debugger'],
-  },
   build: {
     sourcemap: false,
+    minify: 'terser',
+    terserOptions: {
+      compress: {
+        passes: 3,
+        drop_console: true,
+        drop_debugger: true,
+        pure_getters: true,
+        unsafe_arrows: true,
+      },
+      mangle: {
+        toplevel: true,
+      },
+      format: {
+        comments: false,
+      },
+    },
+    rollupOptions: {
+      output: {
+        entryFileNames: 'assets/c-[hash].js',
+        chunkFileNames: 'assets/m-[hash].js',
+        assetFileNames: 'assets/r-[hash][extname]',
+        manualChunks(id) {
+          if (id.includes('node_modules/react') || id.includes('node_modules/react-dom')) {
+            return 'v-core'
+          }
+          if (id.includes('node_modules/lucide-react')) {
+            return 'v-icons'
+          }
+          return undefined
+        },
+      },
+    },
   },
   server: {
     port: 5173,

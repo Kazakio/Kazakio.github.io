@@ -1,8 +1,9 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { ArrowUp, Terminal } from 'lucide-react'
+import { ArrowUp, Mail, Terminal } from 'lucide-react'
 import { Lang, PROFILE } from './data/portfolioData'
 import { StealthNav } from './components/StealthNav'
 import { Hero } from './components/Hero'
+import { evaluateRuntimeIntegrity, GuardViolation } from './security/guard'
 
 const ProjectsSection = lazy(() =>
   import('./components/ProjectsSection').then((m) => ({ default: m.ProjectsSection })),
@@ -18,6 +19,9 @@ const EducationSection = lazy(() =>
 )
 const CertificationsSection = lazy(() =>
   import('./components/CertificationsSection').then((m) => ({ default: m.CertificationsSection })),
+)
+const CtaBanner = lazy(() =>
+  import('./components/CtaBanner').then((m) => ({ default: m.CtaBanner })),
 )
 const SkillsMatrix = lazy(() =>
   import('./components/SkillsMatrix').then((m) => ({ default: m.SkillsMatrix })),
@@ -44,26 +48,8 @@ const SECTION_IDS = [
   'contact',
 ]
 
-const ALLOWED_HOSTS = new Set(['kazakio.github.io', 'localhost', '127.0.0.1', '[::1]'])
-
-function isAuthorizedHost(): boolean {
-  if (typeof window === 'undefined') return true
-  const host = window.location.hostname.toLowerCase()
-  return host === '' || ALLOWED_HOSTS.has(host)
-}
-
-function isEmbeddedInFrame(): boolean {
-  if (typeof window === 'undefined') return false
-  try {
-    return window.self !== window.top
-  } catch {
-    return true
-  }
-}
-
 export default function App() {
-  const [unauthorizedOrigin] = useState<boolean>(() => !isAuthorizedHost())
-  const [framedEmbed] = useState<boolean>(() => isEmbeddedInFrame())
+  const [violation] = useState<GuardViolation>(() => evaluateRuntimeIntegrity())
   const [lang, setLang] = useState<Lang>(() => {
     const saved = localStorage.getItem('kazaki-lang')
     return saved === 'fr' ? 'fr' : 'en'
@@ -170,21 +156,33 @@ export default function App() {
       if (!isEditable(e.target)) e.preventDefault()
     }
 
+    const handleSelectStart = (e: Event) => {
+      if (!isEditable(e.target)) e.preventDefault()
+    }
+
+    const handleBeforePrint = () => {
+      triggerShield()
+    }
+
     window.addEventListener('keydown', handleKey)
     window.addEventListener('keyup', handleKeyUp)
+    window.addEventListener('beforeprint', handleBeforePrint)
     document.addEventListener('contextmenu', handleContextMenu)
     document.addEventListener('copy', handleCopyOrCut)
     document.addEventListener('cut', handleCopyOrCut)
     document.addEventListener('dragstart', handleDragStart)
+    document.addEventListener('selectstart', handleSelectStart)
 
     return () => {
       window.clearTimeout(shieldTimer)
       window.removeEventListener('keydown', handleKey)
       window.removeEventListener('keyup', handleKeyUp)
+      window.removeEventListener('beforeprint', handleBeforePrint)
       document.removeEventListener('contextmenu', handleContextMenu)
       document.removeEventListener('copy', handleCopyOrCut)
       document.removeEventListener('cut', handleCopyOrCut)
       document.removeEventListener('dragstart', handleDragStart)
+      document.removeEventListener('selectstart', handleSelectStart)
     }
   }, [])
 
@@ -223,7 +221,7 @@ export default function App() {
     }
   }, [])
 
-  if (unauthorizedOrigin || framedEmbed) {
+  if (violation) {
     return (
       <div
         className="flex min-h-screen items-center justify-center p-6 text-center"
@@ -231,15 +229,15 @@ export default function App() {
       >
         <div className="obsidian-glass max-w-lg rounded-2xl p-8">
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em]" style={{ color: 'var(--signal-crit)' }}>
-            {unauthorizedOrigin ? 'Unauthorized Mirror Detected' : 'Protected Portfolio Frame Guard'}
+            {violation === 'frame' ? 'Protected Portfolio Frame Guard' : 'Unauthorized Copy Blocked'}
           </p>
           <h1 className="font-display mt-3 text-2xl font-extrabold" style={{ color: 'var(--ink-primary)' }}>
             Official Portfolio of Kacem Zaki (Kazaki)
           </h1>
           <p className="mt-3 text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-            {unauthorizedOrigin
-              ? 'This portfolio design and content are protected (© 2027 Kacem Zaki — All Rights Reserved) and authorized exclusively at https://kazakio.github.io/.'
-              : 'For security against clickjacking and unauthorized framing, please open this portfolio directly in your browser.'}
+            {violation === 'frame'
+              ? 'For security against clickjacking and unauthorized framing, please open this portfolio directly in your browser.'
+              : 'This portfolio design and content are protected (© 2027 Kacem Zaki — All Rights Reserved). Offline archives, SaveWeb2ZIP copies, and unauthorized mirrors are prohibited.'}
           </p>
           <a
             href="https://kazakio.github.io/"
@@ -293,6 +291,9 @@ export default function App() {
         </Suspense>
         <Suspense fallback={<div className="min-h-[540px]" aria-hidden="true" />}>
           <CertificationsSection lang={lang} />
+        </Suspense>
+        <Suspense fallback={<div className="min-h-[260px]" aria-hidden="true" />}>
+          <CtaBanner lang={lang} />
         </Suspense>
         <Suspense fallback={<div className="min-h-[480px]" aria-hidden="true" />}>
           <SkillsMatrix lang={lang} />
@@ -390,15 +391,26 @@ export default function App() {
       )}
 
       {showTopBtn && (
-        <button
-          type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          aria-label={lang === 'en' ? 'Back to top' : 'Retour en haut'}
-          className="btn-stealth no-print fixed right-4 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-30 inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-full px-3.5 font-mono text-xs font-semibold shadow-lg sm:right-6 sm:bottom-6 sm:h-10"
-        >
-          <ArrowUp className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
-          <span className="hidden sm:inline">{lang === 'en' ? 'Top' : 'Haut'}</span>
-        </button>
+        <div className="no-print fixed right-4 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-30 flex items-center gap-2 sm:right-6 sm:bottom-6">
+          {activeSection !== 'contact' && (
+            <a
+              href="#contact"
+              className="btn-chrome inline-flex h-11 items-center gap-1.5 rounded-full px-4 text-xs font-bold shadow-lg sm:h-10"
+            >
+              <Mail className="h-3.5 w-3.5" />
+              <span>{lang === 'en' ? 'Contact Me' : 'Contacter'}</span>
+            </a>
+          )}
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            aria-label={lang === 'en' ? 'Back to top' : 'Retour en haut'}
+            className="btn-stealth inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-full px-3.5 font-mono text-xs font-semibold shadow-lg sm:h-10"
+          >
+            <ArrowUp className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
+            <span className="hidden sm:inline">{lang === 'en' ? 'Top' : 'Haut'}</span>
+          </button>
+        </div>
       )}
     </div>
   )

@@ -306,11 +306,19 @@ export function Hero({ lang, theme }: HeroProps) {
               </div>
             </div>
 
-            {/* Liquid-Chrome Primary & Stealth Glass CTAs */}
-            <div className="mt-5 flex flex-wrap items-center gap-3">
+            {/* Liquid-Chrome Primary & Direct Action CTAs */}
+            <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:gap-3">
+              <a
+                href="#contact"
+                className="btn-chrome inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 py-2 text-sm font-bold sm:px-6"
+              >
+                <span>{lang === 'en' ? 'Contact / Hire Me' : 'Me Contacter'}</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+
               <a
                 href="#projects"
-                className="btn-chrome inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 py-2 text-sm font-bold"
+                className="btn-stealth inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold"
               >
                 <span>{UI_COPY.hero.viewProjects[lang]}</span>
                 <ArrowDownRight className="h-4 w-4" />
@@ -318,9 +326,9 @@ export function Hero({ lang, theme }: HeroProps) {
 
               <a
                 href="#soc-lab"
-                className="btn-stealth inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold"
+                className="btn-stealth inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold"
               >
-                <span>{lang === 'en' ? 'SOC Lab & CIDR Tool' : 'Lab SOC & Outil CIDR'}</span>
+                <span>{lang === 'en' ? 'SOC Lab' : 'Lab SOC'}</span>
               </a>
 
               <a
@@ -330,7 +338,7 @@ export function Hero({ lang, theme }: HeroProps) {
                 className="inline-flex min-h-[44px] items-center gap-1.5 px-2 text-sm font-semibold underline-offset-4 hover:underline"
                 style={{ color: 'var(--accent)' }}
               >
-                <span>{lang === 'en' ? 'GitHub Repos' : 'Dépôts GitHub'}</span>
+                <span>{lang === 'en' ? 'GitHub' : 'GitHub'}</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>

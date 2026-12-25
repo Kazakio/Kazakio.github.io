@@ -1,3 +1,33 @@
+User-agent: HTTrack
+Disallow: /
+
+User-agent: WebCopier
+Disallow: /
+
+User-agent: SaveWeb2ZIP
+Disallow: /
+
+User-agent: Teleport
+Disallow: /
+
+User-agent: Teleport Pro
+Disallow: /
+
+User-agent: WebZIP
+Disallow: /
+
+User-agent: SiteSnagger
+Disallow: /
+
+User-agent: Offline Explorer
+Disallow: /
+
+User-agent: CyotekWebCopy
+Disallow: /
+
+User-agent: Wget
+Disallow: /
+
 User-agent: *
 Allow: /
 
