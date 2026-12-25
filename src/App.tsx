@@ -1,8 +1,9 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { ArrowUp, Mail, Terminal } from 'lucide-react'
-import { Lang, PROFILE } from './data/portfolioData'
+import { Lang, PROFILE } from './data/heroData'
 import { StealthNav } from './components/StealthNav'
 import { Hero } from './components/Hero'
+import { DeferredSection } from './components/DeferredSection'
 import { evaluateRuntimeIntegrity, GuardViolation } from './security/guard'
 
 const ProjectsSection = lazy(() =>
@@ -277,33 +278,33 @@ export default function App() {
 
       <main id="main-content" className="no-print">
         <Hero lang={lang} theme={theme} />
-        <Suspense fallback={<div className="min-h-[620px]" aria-hidden="true" />}>
+        <DeferredSection id="projects" minHeight="680px">
           <ProjectsSection lang={lang} />
-        </Suspense>
-        <Suspense fallback={<div className="min-h-[540px]" aria-hidden="true" />}>
+        </DeferredSection>
+        <DeferredSection id="soc-lab" minHeight="560px">
           <SocTopologySimulator lang={lang} />
-        </Suspense>
-        <Suspense fallback={<div className="min-h-[420px]" aria-hidden="true" />}>
+        </DeferredSection>
+        <DeferredSection id="experience" minHeight="440px">
           <ExperienceSection lang={lang} />
-        </Suspense>
-        <Suspense fallback={<div className="min-h-[420px]" aria-hidden="true" />}>
+        </DeferredSection>
+        <DeferredSection id="education" minHeight="460px">
           <EducationSection lang={lang} />
-        </Suspense>
-        <Suspense fallback={<div className="min-h-[540px]" aria-hidden="true" />}>
+        </DeferredSection>
+        <DeferredSection id="certifications" minHeight="580px">
           <CertificationsSection lang={lang} />
-        </Suspense>
-        <Suspense fallback={<div className="min-h-[260px]" aria-hidden="true" />}>
+        </DeferredSection>
+        <DeferredSection id="cta" minHeight="280px">
           <CtaBanner lang={lang} />
-        </Suspense>
-        <Suspense fallback={<div className="min-h-[480px]" aria-hidden="true" />}>
+        </DeferredSection>
+        <DeferredSection id="skills" minHeight="520px">
           <SkillsMatrix lang={lang} />
-        </Suspense>
-        <Suspense fallback={<div className="min-h-[480px]" aria-hidden="true" />}>
+        </DeferredSection>
+        <DeferredSection id="runbooks" minHeight="520px">
           <FieldNotesSection lang={lang} />
-        </Suspense>
-        <Suspense fallback={<div className="min-h-[460px]" aria-hidden="true" />}>
+        </DeferredSection>
+        <DeferredSection id="contact" minHeight="480px">
           <ContactSection lang={lang} />
-        </Suspense>
+        </DeferredSection>
       </main>
 
       <footer

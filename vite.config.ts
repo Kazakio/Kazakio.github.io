@@ -19,21 +19,38 @@ const PRODUCTION_CSP = [
   'upgrade-insecure-requests',
 ].join('; ')
 
-function productionCspPlugin(): Plugin {
+function productionCspAndInlineCssPlugin(): Plugin {
   return {
-    name: 'inject-production-csp',
+    name: 'production-csp-and-inline-css',
+    enforce: 'post',
     transformIndexHtml(html, ctx) {
       if (!ctx.bundle) return html
-      return html.replace(
+
+      let out = html.replace(
         '<meta name="referrer"',
         `<meta http-equiv="Content-Security-Policy" content="${PRODUCTION_CSP}" />\n    <meta name="referrer"`,
       )
+
+      // Inline the tiny single CSS bundle into <head> so there are ZERO render-blocking CSS requests
+      for (const [fileName, chunk] of Object.entries(ctx.bundle)) {
+        if (fileName.endsWith('.css') && chunk.type === 'asset' && typeof chunk.source === 'string') {
+          const linkPattern = new RegExp(
+            `<link[^>]+rel="stylesheet"[^>]+href="/${fileName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*>`,
+          )
+          if (linkPattern.test(out)) {
+            out = out.replace(linkPattern, `<style>${chunk.source}</style>`)
+            delete ctx.bundle[fileName]
+          }
+        }
+      }
+
+      return out
     },
   }
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), productionCspPlugin()],
+  plugins: [react(), tailwindcss(), productionCspAndInlineCssPlugin()],
   build: {
     sourcemap: false,
     minify: 'terser',

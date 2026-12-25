@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowDownRight, ArrowUpRight, Radio } from 'lucide-react'
-import { Lang, METHODOLOGY, PROFILE, UI_COPY } from '../data/portfolioData'
+import { HERO_COPY, Lang, METHODOLOGY, PROFILE } from '../data/heroData'
 import { ObsidianFiberStage } from './ObsidianFiberStage'
 import { ScrollReveal } from './ScrollReveal'
 
@@ -107,7 +107,7 @@ export function Hero({ lang, theme }: HeroProps) {
       <div className="relative z-10 mx-auto max-w-[1280px] px-4 pt-4 pb-12 sm:px-6 sm:pt-5 sm:pb-16 lg:px-8 lg:pt-6">
         {/* Stealth Top Telemetry Hairline */}
         <div
-          className="stealth-1 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b pb-2.5 font-mono text-[11px] tracking-wide"
+          className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b pb-2.5 font-mono text-[11px] tracking-wide"
           style={{ borderColor: 'var(--border-subtle)', color: 'var(--ink-muted)' }}
         >
           <span className="inline-flex items-center gap-2">
@@ -124,7 +124,7 @@ export function Hero({ lang, theme }: HeroProps) {
         {/* MAIN FLAGSHIP ABOVE-THE-FOLD ASYMMETRIC STAGE */}
         <div className="mt-5 grid grid-cols-1 items-center gap-8 lg:mt-6 lg:grid-cols-12 lg:gap-10">
           {/* LEFT 7 COLS: Monumental Liquid-Chrome Typography + Live Unboxed Optical Bus + CTAs */}
-          <div className="stealth-2 lg:col-span-7">
+          <div className="lg:col-span-7">
             <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em]" style={{ color: 'var(--signal-info)' }}>
               <Radio className="h-3.5 w-3.5" style={{ color: 'var(--signal-ok)' }} />
               <span>
@@ -320,7 +320,7 @@ export function Hero({ lang, theme }: HeroProps) {
                 href="#projects"
                 className="btn-stealth inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold"
               >
-                <span>{UI_COPY.hero.viewProjects[lang]}</span>
+                <span>{HERO_COPY.viewProjects[lang]}</span>
                 <ArrowDownRight className="h-4 w-4" />
               </a>
 
@@ -345,7 +345,7 @@ export function Hero({ lang, theme }: HeroProps) {
           </div>
 
           {/* RIGHT 5 COLS: Smoked-Glass Specular Arch Monolith + Shiny Silver-Grey Portrait */}
-          <figure className="stealth-3 relative mx-auto w-full max-w-[270px] sm:max-w-[340px] lg:col-span-5 lg:ml-auto lg:mr-0 lg:max-w-[360px]">
+          <figure className="relative mx-auto w-full max-w-[270px] sm:max-w-[340px] lg:col-span-5 lg:ml-auto lg:mr-0 lg:max-w-[360px]">
             {/* Subtle luminous silver aura directly behind arch */}
             <div
               aria-hidden="true"

@@ -1,5 +1,5 @@
 import { ArrowRight, ArrowUpRight, Mail, ShieldCheck } from 'lucide-react'
-import { Lang, PROFILE } from '../data/portfolioData'
+import { Lang, PROFILE } from '../data/heroData'
 import { ScrollReveal } from './ScrollReveal'
 
 interface CtaBannerProps {

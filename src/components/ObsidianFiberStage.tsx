@@ -18,6 +18,8 @@ export function ObsidianFiberStage({ theme }: ObsidianFiberStageProps) {
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
+    // Skip heavy continuous canvas loop on compact mobile viewports for 100/100 mobile perf
+    if (window.innerWidth < 768) return
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
@@ -242,13 +244,21 @@ export function ObsidianFiberStage({ theme }: ObsidianFiberStageProps) {
     )
     observer.observe(canvas)
 
-    buildConduits()
-    if (reducedMotion) draw()
-    else animId = window.requestAnimationFrame(loop)
+    let startTimer = 0
+    if (reducedMotion) {
+      buildConduits()
+      draw()
+    } else {
+      startTimer = window.setTimeout(() => {
+        buildConduits()
+        animId = window.requestAnimationFrame(loop)
+      }, 650)
+    }
 
     window.addEventListener('resize', buildConduits)
     window.addEventListener('mousemove', onPointerMove, { passive: true })
     return () => {
+      window.clearTimeout(startTimer)
       window.cancelAnimationFrame(animId)
       observer.disconnect()
       window.removeEventListener('resize', buildConduits)

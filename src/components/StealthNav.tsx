@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, Menu, Moon, Sun, Terminal, X } from 'lucide-react'
-import { Lang, UI_COPY } from '../data/portfolioData'
+import { Lang, NAV_COPY } from '../data/heroData'
 
 interface StealthNavProps {
   lang: Lang
@@ -11,7 +11,7 @@ interface StealthNavProps {
   onOpenConsole: () => void
 }
 
-const NAV_ITEMS: Array<{ id: string; num: string; key: keyof typeof UI_COPY.nav }> = [
+const NAV_ITEMS: Array<{ id: string; num: string; key: keyof typeof NAV_COPY }> = [
   { id: 'overview', num: '00', key: 'overview' },
   { id: 'projects', num: '01', key: 'projects' },
   { id: 'soc-lab', num: '02', key: 'socLab' },
@@ -117,7 +117,7 @@ export function StealthNav({
                     <span className="font-mono text-[10px]" style={{ color: active ? 'var(--signal-info)' : 'var(--ink-muted)' }}>
                       {item.num}
                     </span>
-                    <span className="hover:text-[var(--ink-primary)]">{UI_COPY.nav[item.key][lang]}</span>
+                    <span className="hover:text-[var(--ink-primary)]">{NAV_COPY[item.key][lang]}</span>
                     {active && (
                       <span
                         aria-hidden="true"
@@ -173,7 +173,7 @@ export function StealthNav({
             href="#contact"
             className="btn-chrome hidden h-8 cursor-pointer items-center gap-1 rounded-full px-3 text-xs font-bold whitespace-nowrap min-[430px]:inline-flex sm:h-9 sm:px-4"
           >
-            <span>{UI_COPY.nav.contact[lang]}</span>
+            <span>{NAV_COPY.contact[lang]}</span>
             <ArrowUpRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
           </a>
 
@@ -213,7 +213,7 @@ export function StealthNav({
               <span className="font-mono text-[10px]" style={{ color: active ? 'var(--accent)' : 'var(--ink-muted)' }}>
                 {item.num}
               </span>
-              <span>{UI_COPY.nav[item.key][lang]}</span>
+              <span>{NAV_COPY[item.key][lang]}</span>
             </a>
           )
         })}
@@ -244,7 +244,7 @@ export function StealthNav({
                         {item.num}
                       </span>
                       <span className="font-display text-base font-bold" style={{ color: active ? 'var(--ink-primary)' : 'var(--ink-secondary)' }}>
-                        {UI_COPY.nav[item.key][lang]}
+                        {NAV_COPY[item.key][lang]}
                       </span>
                     </span>
                   </a>
