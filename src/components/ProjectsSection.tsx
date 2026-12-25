@@ -526,42 +526,43 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
                     <span style={{ color: 'var(--ink-secondary)' }}>{loaded.status[lang]}</span>
                   </div>
 
-                  <div className="inline-flex max-w-full flex-wrap rounded-full border p-0.5" style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--bg-surface)' }}>
+                  <div className="grid w-full grid-cols-3 rounded-full border p-0.5 sm:inline-flex sm:w-auto" style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--bg-surface)' }}>
                     <button
                       type="button"
                       onClick={() => setViewTab('visual')}
-                      className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-full px-3 font-mono text-[11px] font-semibold transition-colors"
+                      className="inline-flex min-h-[34px] cursor-pointer items-center justify-center gap-1.5 rounded-full px-2.5 font-mono text-[11px] font-semibold transition-colors sm:px-3"
                       style={{
                         backgroundColor: viewTab === 'visual' ? 'var(--accent)' : 'transparent',
                         color: viewTab === 'visual' ? 'var(--accent-ink)' : 'var(--ink-secondary)',
                       }}
                     >
-                      <Eye className="h-3 w-3" />
+                      <Eye className="h-3 w-3 shrink-0" />
                       <span>{lang === 'en' ? 'Visual' : 'Visuel'}</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => setViewTab('schematic')}
-                      className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-full px-3 font-mono text-[11px] font-semibold transition-colors"
+                      className="inline-flex min-h-[34px] cursor-pointer items-center justify-center gap-1.5 rounded-full px-2.5 font-mono text-[11px] font-semibold transition-colors sm:px-3"
                       style={{
                         backgroundColor: viewTab === 'schematic' ? 'var(--accent)' : 'transparent',
                         color: viewTab === 'schematic' ? 'var(--accent-ink)' : 'var(--ink-secondary)',
                       }}
                     >
-                      <Layers className="h-3 w-3" />
+                      <Layers className="h-3 w-3 shrink-0" />
                       <span>{lang === 'en' ? 'Diagram' : 'Schéma'}</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => setViewTab('code')}
-                      className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-full px-3 font-mono text-[11px] font-semibold transition-colors"
+                      className="inline-flex min-h-[34px] cursor-pointer items-center justify-center gap-1.5 rounded-full px-2.5 font-mono text-[11px] font-semibold transition-colors sm:px-3"
                       style={{
                         backgroundColor: viewTab === 'code' ? 'var(--accent)' : 'transparent',
                         color: viewTab === 'code' ? 'var(--accent-ink)' : 'var(--ink-secondary)',
                       }}
                     >
-                      <Code2 className="h-3 w-3" />
-                      <span className="max-w-[96px] truncate sm:max-w-[120px]">{loaded.codeLabel}</span>
+                      <Code2 className="h-3 w-3 shrink-0" />
+                      <span className="sm:hidden">Code</span>
+                      <span className="hidden max-w-[120px] truncate sm:inline">{loaded.codeLabel}</span>
                     </button>
                   </div>
                 </div>
@@ -607,11 +608,11 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
                             }}
                           />
                         )}
-                        <div className="pointer-events-none absolute right-3 bottom-2.5 left-3 flex items-center justify-between gap-2">
-                          <span className="rounded-full border border-white/15 bg-black/60 px-2.5 py-0.5 font-mono text-[10px] font-medium text-white/90 backdrop-blur-md">
+                        <div className="pointer-events-none absolute right-2.5 bottom-2.5 left-2.5 flex items-center justify-between gap-2 sm:right-3 sm:left-3">
+                          <span className="max-w-[76%] truncate rounded-full border border-white/15 bg-black/65 px-2.5 py-0.5 font-mono text-[10px] font-medium text-white/90 backdrop-blur-md">
                             {loaded.context[lang]}
                           </span>
-                          <span className="rounded-full border border-white/15 bg-black/60 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#34d399] backdrop-blur-md">
+                          <span className="shrink-0 rounded-full border border-white/15 bg-black/65 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#34d399] backdrop-blur-md">
                             {formatProjectPeriod(loaded.period, lang)}
                           </span>
                         </div>
