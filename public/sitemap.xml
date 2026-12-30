@@ -1,13 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset
   xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
   xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
 >
   <url>
     <loc>https://kazakio.github.io/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kazakio.github.io/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kazakio.github.io/fr/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kazakio.github.io/" />
     <image:image>
       <image:loc>https://kazakio.github.io/images/kacem-zaki-silver.png</image:loc>
       <image:title>Kacem Zaki (Kazaki) — Networks, Systems and SOC Cybersecurity</image:title>
@@ -17,8 +21,75 @@
       <image:title>Kacem Zaki (Kazaki) Portfolio Preview</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://kazakio.github.io/images/pnetlab-soc-topology.jpg</image:loc>
-      <image:title>Virtualized Enterprise SOC Laboratory Topology in PNETLab — ARES IT SERVICES MAROC</image:title>
+      <image:loc>https://kazakio.github.io/images/certs/cert-ibm-netsec.jpg</image:loc>
+      <image:title>IBM Computer Networks and Network Security Certificate — Kacem Zaki</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://kazakio.github.io/images/certs/cert-google-ai.jpg</image:loc>
+      <image:title>Google AI Fundamentals Certificate — Kacem Zaki</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kazakio.github.io/images/certs/cert-google-techsupport.jpg</image:loc>
+      <image:title>Google Technical Support Fundamentals Certificate — Kacem Zaki</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kazakio.github.io/fr/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kazakio.github.io/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kazakio.github.io/fr/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kazakio.github.io/" />
+    <image:image>
+      <image:loc>https://kazakio.github.io/images/kacem-zaki-silver.webp</image:loc>
+      <image:title>Kacem Zaki (Kazaki) — Réseaux, Systèmes et Cybersécurité SOC Casablanca</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kazakio.github.io/soc-lab/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://kazakio.github.io/images/pnetlab-soc-topology.jpg</image:loc>
+      <image:title>Enterprise PNETLab 4-Switch SOC Lab Topology — FortiGate, Wazuh, ELK &amp; TheHive</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kazakio.github.io/projects/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://kazakio.github.io/images/work-firewall-path.webp</image:loc>
+      <image:title>netpath-diff — Multi-Hop Cisco IOS and FortiGate Reachability Diff</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kazakio.github.io/images/work-ja4-crypto.webp</image:loc>
+      <image:title>ja4-beacon and pqc-cbom-netaudit — TLS JA4 and Post-Quantum Cryptography Auditors</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kazakio.github.io/images/work-mcp-proxy.webp</image:loc>
+      <image:title>mcp-guard — Stdio JSON-RPC Security Firewall Proxy for MCP Servers</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kazakio.github.io/runbooks/cisco-catalyst-3750-hardening/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kazakio.github.io/runbooks/wazuh-fortigate-telegram-alerts/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://kazakio.github.io/runbooks/post-quantum-ssh-cisco-vpn-ml-kem/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
 </urlset>

@@ -2,17 +2,15 @@
 
 > Official portfolio of Kacem Zaki (Kazaki), Computer Networks & Security Bachelor (Bac+3) student at EURELEC Casablanca and Systems & Networks Intern at Soon Tech (Casablanca, Morocco). Specializing in Cisco switching, FortiGate firewalls, VLAN segmentation, Wazuh/ELK/TheHive SOC operations, and open-source defensive security tooling.
 
-## Core Portfolio Sections
+## Dedicated Static Guides & Indexable Pages
 
-- [Overview & Optical Defense Path](https://kazakio.github.io/#overview): Profile summary, live Casablanca GMT telemetry, and engineering doctrine.
-- [Projects & Open-Source Security Tools](https://kazakio.github.io/#projects): 12 documented projects including 8 public GitHub repositories, plain-language impact summaries, architecture diagrams, and CLI excerpts.
-- [Interactive SOC Lab & IPv4 CIDR Tool](https://kazakio.github.io/#soc-lab): Multi-VLAN SOC simulator, real ARES IT SERVICES MAROC PNETLab topology capture, and Cisco wildcard/CIDR calculator.
-- [Professional Experience](https://kazakio.github.io/#experience): Systems & Networks internship at SOON TECH and Digital Infrastructure & SOC capstone internship at ARES IT SERVICES MAROC.
-- [Academic Formation & Degrees](https://kazakio.github.io/#education): Bachelor in Computer Networks & Security (EURELEC Casablanca, 2026–2027), DTS Digital Infrastructure Systems & Networks (CMC Rabat-Salé-Kénitra, 2024–2026), Scientific Baccalaureate (2023–2024).
-- [Verified Certifications & Badges](https://kazakio.github.io/#certifications): IBM, Google, Cisco Networking Academy, and DigiGirlz FSAC credentials with interactive high-resolution inspection and direct issuer verification links.
-- [Technical Capabilities](https://kazakio.github.io/#skills): Networking, SOC Security, Linux/Windows Systems Administration, Virtualization/Cloud, Scripting/Automation, and Field Operations.
-- [Field Runbooks & Technical References](https://kazakio.github.io/#runbooks): Documented Cisco Catalyst, Wazuh/Telegram, Field USB Kit, and Post-Quantum ML-KEM runbooks plus curated Medium & official vendor guides.
-- [Direct Contact](https://kazakio.github.io/#contact): Direct message form and verified public contact channels (`kacemzaaki@gmail.com`).
+- [Interactive Portfolio (English)](https://kazakio.github.io/): Full interactive portfolio with optical defense path, live SOC simulator, IPv4 CIDR/Cisco wildcard calculator, verified certificates Lightbox, and direct contact form.
+- [Portfolio Français (French Landing Page)](https://kazakio.github.io/fr/): Full French overview covering internships (SOON TECH, ARES IT SERVICES MAROC), academic formation (EURELEC, CMC), and verified certifications.
+- [Enterprise PNETLab SOC Lab Case Study](https://kazakio.github.io/soc-lab/): 4-switch PNETLab topology (FortiGate, DMZ Web/DNS, Core, SOC-Switch with Wazuh/ELK/TheHive/Zabbix/Grafana/Chatbot-IA, TEST-Switch with Kali-Linux/Vuln-Target) and architecture FAQ.
+- [Open-Source Networking & Security Tools (8 Repos)](https://kazakio.github.io/projects/): Plain-language and technical guide to all 8 CI-tested GitHub repositories (`netpath-diff`, `ja4-beacon`, `mcp-guard`, `tunnel-audit`, `pqc-cbom-netaudit`, `soc-shield-triage`, `network-security-labs`, `security-preflight-kit`).
+- [Runbook: Cisco Catalyst 3750 Hardening Checklist](https://kazakio.github.io/runbooks/cisco-catalyst-3750-hardening/): Serial console onboarding, SSHv2 RSA 2048 lock, access VLAN assignment, and sticky MAC port security.
+- [Runbook: FortiGate & Wazuh SIEM Alerts to Telegram & TheHive](https://kazakio.github.io/runbooks/wazuh-fortigate-telegram-alerts/): Noise-filtered Wazuh `level >= 8` alerting hook and isolated Kali Nmap/Hydra drill validation.
+- [Runbook: Auditing OpenSSH & Cisco IPsec VPNs for NIST FIPS 203 ML-KEM](https://kazakio.github.io/runbooks/post-quantum-ssh-cisco-vpn-ml-kem/): Hybrid `mlkem768x25519-sha256` SSH checks, retiring IKEv1/3DES/DH-Group-2, and CycloneDX 1.6 CBOM generation.
 
 ## Open-Source GitHub Repositories
 

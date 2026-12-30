@@ -52,6 +52,8 @@ const SECTION_IDS = [
 export default function App() {
   const [violation] = useState<GuardViolation>(() => evaluateRuntimeIntegrity())
   const [lang, setLang] = useState<Lang>(() => {
+    const queryLang = new URLSearchParams(window.location.search).get('lang')
+    if (queryLang === 'fr' || queryLang === 'en') return queryLang
     const saved = localStorage.getItem('kazaki-lang')
     return saved === 'fr' ? 'fr' : 'en'
   })
@@ -384,6 +386,31 @@ export default function App() {
             </button>
           </div>
         </div>
+
+        <nav
+          aria-label={lang === 'en' ? 'Guides and site directory' : 'Guides et pages du site'}
+          className="mx-auto mt-6 flex max-w-[1280px] flex-wrap items-center gap-x-5 gap-y-2 border-t px-4 pt-5 font-mono text-[11px] sm:px-6 lg:px-8"
+          style={{ borderColor: 'var(--border-subtle)', color: 'var(--ink-muted)' }}
+        >
+          <a href="/fr/" className="transition-colors hover:text-[var(--signal-info)]">
+            {lang === 'en' ? 'Version Française (FR)' : 'Page Française (FR)'}
+          </a>
+          <a href="/soc-lab/" className="transition-colors hover:text-[var(--signal-info)]">
+            {lang === 'en' ? 'SOC Lab Case Study' : 'Étude Lab SOC'}
+          </a>
+          <a href="/projects/" className="transition-colors hover:text-[var(--signal-info)]">
+            {lang === 'en' ? 'Open-Source Tools (8)' : 'Outils Open-Source (8)'}
+          </a>
+          <a href="/runbooks/cisco-catalyst-3750-hardening/" className="transition-colors hover:text-[var(--signal-info)]">
+            Cisco 3750 Hardening
+          </a>
+          <a href="/runbooks/wazuh-fortigate-telegram-alerts/" className="transition-colors hover:text-[var(--signal-info)]">
+            Wazuh + Telegram
+          </a>
+          <a href="/runbooks/post-quantum-ssh-cisco-vpn-ml-kem/" className="transition-colors hover:text-[var(--signal-info)]">
+            Post-Quantum ML-KEM
+          </a>
+        </nav>
       </footer>
 
       {consoleOpen && (

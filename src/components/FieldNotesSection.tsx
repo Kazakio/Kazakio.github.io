@@ -121,6 +121,26 @@ export function FieldNotesSection({ lang }: FieldNotesSectionProps) {
                   </div>
                 ))}
               </div>
+
+              {(activeRunbook.id === 'rb-catalyst-hardening' ||
+                activeRunbook.id === 'rb-wazuh-telegram' ||
+                activeRunbook.id === 'rb-pqc-readiness') && (
+                <div className="mt-5 border-t pt-4" style={{ borderColor: 'var(--border-subtle)' }}>
+                  <a
+                    href={
+                      activeRunbook.id === 'rb-catalyst-hardening'
+                        ? '/runbooks/cisco-catalyst-3750-hardening/'
+                        : activeRunbook.id === 'rb-wazuh-telegram'
+                          ? '/runbooks/wazuh-fortigate-telegram-alerts/'
+                          : '/runbooks/post-quantum-ssh-cisco-vpn-ml-kem/'
+                    }
+                    className="btn-stealth inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-4 font-mono text-[11px] font-semibold"
+                  >
+                    <span>{lang === 'en' ? 'Open standalone guide page' : 'Ouvrir la fiche dédiée'}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" style={{ color: 'var(--signal-info)' }} />
+                  </a>
+                </div>
+              )}
             </div>
           </div>
         </ScrollReveal>
