@@ -72,7 +72,8 @@ li{margin-bottom:8px}
 .faq dd{margin:6px 0 0;color:var(--sec)}
 footer{border-top:1px solid var(--line);background:var(--surf);padding:28px 0 36px;color:var(--mut);font-size:12.5px}
 .foot-nav{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11.5px}
-@media(max-width:640px){.links.hide-sm{display:none}}
+@media(max-width:640px){.links.hide-sm{display:none}.nav{padding:0 14px;gap:10px}.brand{font-size:14px;gap:8px}.brand .chrome{display:none}.nav .btn{min-height:36px;padding:0 13px;font-size:12px}}
+html,body{overflow-x:hidden}
 @media print{body *{display:none!important}body::after{content:"Protected Portfolio — © 2027 Kacem Zaki (Kazaki) · https://kazakio.github.io/";display:block!important;padding:48px;font-family:system-ui,sans-serif;text-align:center;color:#111}}
 `.trim()
 
